@@ -12,7 +12,7 @@ JADX 1.5.7, Android SDK Build Tools 36.0.0 and EROFS tools 1.9.4.
 - Native EROFS extraction from exact vendor.img and odm.img passed for
   every required file, using dump.erofs --cat.
 - 69 unique donor files verified.
-- Generated all three APKs from original inputs and 14 patch files.
+- Generated all three APKs from original inputs and the original 14 logical patch groups.
   Every DEX matched the reference hash; all APK entry contents matched
   the stable release. All APKs passed apksigner and zipalign verification.
 - Built and validated all 79 module payload entries; all native files
@@ -56,3 +56,14 @@ and SELinux Enforcing. The original ROM framework and cameraserver hashes
 were unchanged. A new complete camera-mode regression was not performed
 following this restoration. No experimental no-JAR or ROM-reuse patches
 are included in the stable source project.
+
+## Hybrid patch format verification
+
+Migrated the three original Smali patch groups to 26 class-level unified
+Diff files, with separate metadata for each DEX. All 26 passed Git's
+patch applicability check against the pinned donor disassembly. The
+strict built-in reader passed insertion, deletion, context mismatch,
+range and path tests. All nine source tests passed. A complete offline
+Windows build using the new patch format reproduced all 3,873 APK
+entries and all 76 other module payloads exactly. The reference stable
+module and the phone installation were not changed.

@@ -1,0 +1,11 @@
+--- a/com/oneplus/widget/RotateRelativeLayout.smali
++++ b/com/oneplus/widget/RotateRelativeLayout.smali
+@@ -101,7 +101,7 @@
+ # static fields
+ .field public static final Companion:Lcom/oneplus/widget/RotateRelativeLayout$Companion;
+ 
+-.field private static final ENABLE_LOG:Z = false
++.field private static final ENABLE_LOG:Z
+ 
+ .field private static final TAG:Ljava/lang/String;
+ 

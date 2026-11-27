@@ -135,8 +135,11 @@ multiple competing camera modules. Read [module/README.txt](module/README.txt).
 
 ## Repository layout
 
-- `patches/`: minimal Smali line edits and binary byte edits with exact
-  preimage/output hashes. No complete DEX files or native libraries.
+- `patches/smali/`: standard unified diffs grouped by APK, DEX and
+  feature/class; per-DEX metadata records exact input and output hashes.
+- `patches/native/`: binary byte edits with exact preimage/output hashes.
+- `patches/manifests/`: binary AndroidManifest.xml edits.
+  No complete DEX files or native libraries are included.
 - `sources.json`: exact source paths, SHA-256 hashes, patches and APK entry
   hashes.
 - `module/`: text-only module scripts, metadata, permission configuration
@@ -185,3 +188,21 @@ The module retains its own compatible HTA skeleton and private DSP assets
 for PictureProcessing: an identical copy in a different ROM location is not
 necessarily readable by the app or discoverable by FastRPC. This keeps the
 stable payload independent of optional duplicate libraries in a target ROM.
+
+## Patch format
+
+Smali changes are ordinary unified diffs, reviewable on GitHub and compatible
+with `git apply` from the disassembled DEX directory. The builder uses a
+strict Python unified-diff reader, so Git and external patch utilities are
+not required to build. Each class and the complete DEX are verified before
+and after patching; fuzzy matching is intentionally disabled.
+
+Feature patches are named by purpose. Classes containing interdependent
+changes remain grouped rather than introducing order-sensitive edits.
+The `dex-field-normalization/` directory contains field-declaration
+differences needed to reproduce the reference DEX byte-for-byte; these
+are distinct from the private DSP asset fix.
+
+Native ELF and compiled manifest patches retain JSON offsets, replacement
+bytes and exact file hashes. See the per-DEX `metadata.json` files and
+`sources.json` for the application order and checksum references.

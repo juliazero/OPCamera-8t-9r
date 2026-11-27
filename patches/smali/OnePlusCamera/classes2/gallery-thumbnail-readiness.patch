@@ -1,0 +1,1058 @@
+--- a/com/oneplus/camera/ui/ThumbnailIconImpl.smali
++++ b/com/oneplus/camera/ui/ThumbnailIconImpl.smali
+@@ -11948,16 +11948,31 @@
+     .annotation runtime Lcom/oneplus/base/AccessOnDependencyThread;
+     .end annotation
+ 
++    invoke-direct {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->portIsGalleryReady()Z
++
++    move-result v0
++
++    if-nez v0, :cond_e
++
++    const-string v0, "OPCameraPort"
++
++    const-string v1, "Gallery blocked: photo is not final"
++
++    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
++
++    return-void
++
+     .line 2759
++    :cond_e
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->captureModesPanel:Lcom/oneplus/camera/ui/CaptureModesPanel;
+ 
+-    if-eqz v0, :cond_12
++    if-eqz v0, :cond_20
+ 
+     invoke-static {v0}, Lcom/oneplus/camera/ui/CaptureModesPanelKt;->isCollapsed(Lcom/oneplus/camera/ui/CaptureModesPanel;)Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_12
++    if-nez v0, :cond_20
+ 
+     .line 2761
+     iget-object p0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -11969,16 +11984,16 @@
+     return-void
+ 
+     .line 2764
+-    :cond_12
++    :cond_20
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->thumbnailIconView:Landroid/widget/ImageView;
+ 
+-    if-eqz v0, :cond_24
++    if-eqz v0, :cond_32
+ 
+     invoke-virtual {v0}, Landroid/widget/ImageView;->isEnabled()Z
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_24
++    if-nez v0, :cond_32
+ 
+     .line 2766
+     iget-object p0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -11990,7 +12005,7 @@
+     return-void
+ 
+     .line 2771
+-    :cond_24
++    :cond_32
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->ongoingCaptureHandles:Ljava/util/HashSet;
+ 
+     check-cast v0, Ljava/util/Collection;
+@@ -12005,7 +12020,7 @@
+ 
+     const/4 v2, 0x0
+ 
+-    if-eqz v0, :cond_f7
++    if-eqz v0, :cond_105
+ 
+     .line 2773
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->ongoingCaptureHandles:Ljava/util/HashSet;
+@@ -12022,14 +12037,14 @@
+ 
+     move-result v3
+ 
+-    if-nez v3, :cond_41
++    if-nez v3, :cond_4f
+ 
+     move-object v3, v2
+ 
+-    goto :goto_6a
++    goto :goto_78
+ 
+     .line 4266
+-    :cond_41
++    :cond_4f
+     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+ 
+     move-result-object v3
+@@ -12039,12 +12054,12 @@
+ 
+     move-result v4
+ 
+-    if-nez v4, :cond_4c
+-
+-    goto :goto_6a
++    if-nez v4, :cond_5a
++
++    goto :goto_78
+ 
+     .line 4268
+-    :cond_4c
++    :cond_5a
+     move-object v4, v3
+ 
+     check-cast v4, Lcom/oneplus/camera/CaptureHandle;
+@@ -12055,7 +12070,7 @@
+     move-result-wide v4
+ 
+     .line 4270
+-    :cond_53
++    :cond_61
+     invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+ 
+     move-result-object v6
+@@ -12072,22 +12087,22 @@
+ 
+     cmp-long v9, v4, v7
+ 
+-    if-gez v9, :cond_64
++    if-gez v9, :cond_72
+ 
+     move-object v3, v6
+ 
+     move-wide v4, v7
+ 
+     .line 4276
+-    :cond_64
++    :cond_72
+     invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+ 
+     move-result v6
+ 
+-    if-nez v6, :cond_53
++    if-nez v6, :cond_61
+ 
+     .line 2773
+-    :goto_6a
++    :goto_78
+     check-cast v3, Lcom/oneplus/camera/CaptureHandle;
+ 
+     .line 2774
+@@ -12101,7 +12116,7 @@
+ 
+     check-cast v0, Ljava/util/ArrayList;
+ 
+-    if-eqz v0, :cond_f7
++    if-eqz v0, :cond_105
+ 
+     .line 2775
+     move-object v4, v0
+@@ -12114,82 +12129,82 @@
+ 
+     check-cast v4, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;
+ 
+-    if-eqz v4, :cond_89
++    if-eqz v4, :cond_97
+ 
+     invoke-virtual {v4}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isReported()Z
+ 
+     move-result v4
+ 
+-    if-eq v4, v1, :cond_f7
++    if-eq v4, v1, :cond_105
+ 
+     .line 2777
+-    :cond_89
++    :cond_97
+     iget-object v4, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->latestThumbnailInfo:Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;
+ 
+-    if-eqz v4, :cond_92
++    if-eqz v4, :cond_a0
+ 
+     invoke-virtual {v4}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getCaptureHandle()Lcom/oneplus/camera/CaptureHandle;
+ 
+     move-result-object v4
+ 
+-    goto :goto_93
+-
+-    :cond_92
++    goto :goto_a1
++
++    :cond_a0
+     move-object v4, v2
+ 
+-    :goto_93
++    :goto_a1
+     const-wide/16 v5, 0x0
+ 
+-    if-eqz v4, :cond_9c
++    if-eqz v4, :cond_aa
+ 
+     .line 2778
+     invoke-virtual {v4}, Lcom/oneplus/camera/CaptureHandle;->getCaptureTime()J
+ 
+     move-result-wide v7
+ 
+-    goto :goto_9d
+-
+-    :cond_9c
++    goto :goto_ab
++
++    :cond_aa
+     move-wide v7, v5
+ 
+-    :goto_9d
+-    if-eqz v3, :cond_a3
++    :goto_ab
++    if-eqz v3, :cond_b1
+ 
+     .line 2779
+     invoke-virtual {v3}, Lcom/oneplus/camera/CaptureHandle;->getCaptureTime()J
+ 
+     move-result-wide v5
+ 
+-    :cond_a3
+-    if-eqz v3, :cond_aa
++    :cond_b1
++    if-eqz v3, :cond_b8
+ 
+     .line 2780
+     invoke-virtual {v3}, Lcom/oneplus/camera/CaptureHandle;->getMediaType()Lcom/oneplus/camera/next/media/MediaType;
+ 
+     move-result-object v9
+ 
+-    goto :goto_ab
+-
+-    :cond_aa
++    goto :goto_b9
++
++    :cond_b8
+     move-object v9, v2
+ 
+-    :goto_ab
++    :goto_b9
+     sget-object v10, Lcom/oneplus/camera/next/media/MediaType;->PHOTO:Lcom/oneplus/camera/next/media/MediaType;
+ 
+-    if-ne v9, v10, :cond_f7
++    if-ne v9, v10, :cond_105
+ 
+     invoke-static {v3, v4}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+ 
+     move-result v9
+ 
+-    if-nez v9, :cond_b9
++    if-nez v9, :cond_c7
+ 
+     cmp-long v9, v5, v7
+ 
+-    if-lez v9, :cond_f7
++    if-lez v9, :cond_105
+ 
+     .line 2782
+-    :cond_b9
++    :cond_c7
+     iget-object p0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+ 
+     new-instance v1, Ljava/lang/StringBuilder;
+@@ -12241,7 +12256,7 @@
+     return-void
+ 
+     .line 2789
+-    :cond_f7
++    :cond_105
+     new-instance v0, Lkotlin/jvm/internal/Ref$ObjectRef;
+ 
+     invoke-direct {v0}, Lkotlin/jvm/internal/Ref$ObjectRef;-><init>()V
+@@ -12257,7 +12272,7 @@
+ 
+     const/4 v6, 0x2
+ 
+-    if-eqz v3, :cond_124
++    if-eqz v3, :cond_132
+ 
+     iget-object v3, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->secureModeThumbInfoList:Ljava/util/LinkedList;
+ 
+@@ -12265,7 +12280,7 @@
+ 
+     move-result v3
+ 
+-    if-eqz v3, :cond_124
++    if-eqz v3, :cond_132
+ 
+     .line 2792
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -12290,10 +12305,10 @@
+     return-void
+ 
+     .line 2796
+-    :cond_124
++    :cond_132
+     iget-object v3, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->latestThumbnailInfo:Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;
+ 
+-    if-nez v3, :cond_13d
++    if-nez v3, :cond_14b
+ 
+     .line 2798
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -12317,33 +12332,33 @@
+ 
+     return-void
+ 
+-    :cond_13d
+-    if-eqz v3, :cond_144
++    :cond_14b
++    if-eqz v3, :cond_152
+ 
+     .line 2804
+     invoke-virtual {v3}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getContentUri()Landroid/net/Uri;
+ 
+     move-result-object v3
+ 
+-    goto :goto_145
+-
+-    :cond_144
++    goto :goto_153
++
++    :cond_152
+     move-object v3, v2
+ 
+-    :goto_145
++    :goto_153
+     iput-object v3, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element:Ljava/lang/Object;
+ 
+     .line 2805
+     iget-object v3, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->latestThumbnailInfo:Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;
+ 
+-    if-eqz v3, :cond_14f
++    if-eqz v3, :cond_15d
+ 
+     invoke-virtual {v3}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getTransitionThumbnailImage()Landroid/graphics/Bitmap;
+ 
+     move-result-object v2
+ 
+     .line 2809
+-    :cond_14f
++    :cond_15d
+     invoke-direct {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->checkOnePlusGalleryActionExist()Z
+ 
+     move-result v3
+@@ -12356,11 +12371,11 @@
+ 
+     const/16 v8, 0x1e
+ 
+-    if-eqz v3, :cond_1cb
++    if-eqz v3, :cond_1d9
+ 
+     sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+ 
+-    if-ne v3, v8, :cond_1cb
++    if-ne v3, v8, :cond_1d9
+ 
+     .line 2812
+     iget-object v3, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -12398,31 +12413,31 @@
+ 
+     move-result v3
+ 
+-    if-eqz v3, :cond_1b4
++    if-eqz v3, :cond_1c2
+ 
+     invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->isSecureMode()Z
+ 
+     move-result v3
+ 
+-    if-nez v3, :cond_1b4
++    if-nez v3, :cond_1c2
+ 
+     iget-object v3, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->filmstripInOutAnimationView:Lcom/oneplus/camera/widget/ThumbnailImageTransitionView;
+ 
+-    if-eqz v3, :cond_1b4
++    if-eqz v3, :cond_1c2
+ 
+     .line 2815
+     invoke-direct {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->startEnterTransition()Z
+ 
+     move-result v3
+ 
+-    if-nez v3, :cond_291
++    if-nez v3, :cond_29f
+ 
+     .line 2817
+     iget-object v3, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element:Ljava/lang/Object;
+ 
+     check-cast v3, Landroid/net/Uri;
+ 
+-    if-nez v3, :cond_1ab
++    if-nez v3, :cond_1b9
+ 
+     .line 2819
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -12437,22 +12452,22 @@
+     return-void
+ 
+     .line 2823
+-    :cond_1ab
++    :cond_1b9
+     iget-object v0, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element:Ljava/lang/Object;
+ 
+     check-cast v0, Landroid/net/Uri;
+ 
+     invoke-direct {p0, v0, v2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->launchOnePlusGallery(Landroid/net/Uri;Landroid/graphics/Bitmap;)V
+ 
+-    goto/16 :goto_291
++    goto/16 :goto_29f
+ 
+     .line 2828
+-    :cond_1b4
++    :cond_1c2
+     iget-object v3, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element:Ljava/lang/Object;
+ 
+     check-cast v3, Landroid/net/Uri;
+ 
+-    if-nez v3, :cond_1c2
++    if-nez v3, :cond_1d0
+ 
+     .line 2830
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -12465,37 +12480,37 @@
+     return-void
+ 
+     .line 2834
+-    :cond_1c2
++    :cond_1d0
+     iget-object v0, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element:Ljava/lang/Object;
+ 
+     check-cast v0, Landroid/net/Uri;
+ 
+     invoke-direct {p0, v0, v2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->launchOnePlusGallery(Landroid/net/Uri;Landroid/graphics/Bitmap;)V
+ 
+-    goto/16 :goto_291
++    goto/16 :goto_29f
+ 
+     .line 2837
+-    :cond_1cb
++    :cond_1d9
+     invoke-direct {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->checkAllies1GalleryPackageExist()Z
+ 
+     move-result v3
+ 
+-    if-nez v3, :cond_25c
++    if-nez v3, :cond_26a
+ 
+     invoke-direct {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->checkOnePlusGalleryActionExist()Z
+ 
+     move-result v3
+ 
+-    if-eqz v3, :cond_1dd
++    if-eqz v3, :cond_1eb
+ 
+     sget v3, Landroid/os/Build$VERSION;->SDK_INT:I
+ 
+-    if-le v3, v8, :cond_1dd
+-
+-    goto/16 :goto_25c
++    if-le v3, v8, :cond_1eb
++
++    goto/16 :goto_26a
+ 
+     .line 2851
+-    :cond_1dd
++    :cond_1eb
+     new-instance v2, Landroid/content/Intent;
+ 
+     invoke-direct {v2}, Landroid/content/Intent;-><init>()V
+@@ -12505,13 +12520,13 @@
+ 
+     const-string v4, "*"
+ 
+-    if-eqz v3, :cond_205
++    if-eqz v3, :cond_213
+ 
+     invoke-virtual {v3}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isReported()Z
+ 
+     move-result v3
+ 
+-    if-ne v3, v1, :cond_205
++    if-ne v3, v1, :cond_213
+ 
+     .line 2854
+     invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->getMediaType()Lcom/oneplus/camera/next/media/MediaType;
+@@ -12526,24 +12541,24 @@
+ 
+     aget v3, v5, v3
+ 
+-    if-eq v3, v1, :cond_202
+-
+-    if-eq v3, v6, :cond_1ff
+-
+-    goto :goto_21a
+-
+-    :cond_1ff
++    if-eq v3, v1, :cond_210
++
++    if-eq v3, v6, :cond_20d
++
++    goto :goto_228
++
++    :cond_20d
+     const-string v4, "video/*"
+ 
+-    goto :goto_21a
+-
+-    :cond_202
++    goto :goto_228
++
++    :cond_210
+     const-string v4, "image/*"
+ 
+-    goto :goto_21a
++    goto :goto_228
+ 
+     .line 2862
+-    :cond_205
++    :cond_213
+     sget-object v3, Lcom/oneplus/camera/ui/ThumbnailIcon;->Companion:Lcom/oneplus/camera/ui/ThumbnailIcon$Companion;
+ 
+     invoke-virtual {v3}, Lcom/oneplus/camera/ui/ThumbnailIcon$Companion;->getPROP_MEDIA_INFO()Lcom/oneplus/base/PropertyKey;
+@@ -12556,19 +12571,19 @@
+ 
+     check-cast v3, Lcom/oneplus/camera/media/MediaInfo;
+ 
+-    if-eqz v3, :cond_21a
++    if-eqz v3, :cond_228
+ 
+     invoke-interface {v3}, Lcom/oneplus/camera/media/MediaInfo;->getMimeType()Ljava/lang/String;
+ 
+     move-result-object v3
+ 
+-    if-eqz v3, :cond_21a
++    if-eqz v3, :cond_228
+ 
+     move-object v4, v3
+ 
+     .line 2863
+-    :cond_21a
+-    :goto_21a
++    :cond_228
++    :goto_228
+     iget-object v0, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element:Ljava/lang/Object;
+ 
+     check-cast v0, Landroid/net/Uri;
+@@ -12583,76 +12598,76 @@
+ 
+     const/16 v1, 0x1d
+ 
+-    if-lt v0, v1, :cond_247
++    if-lt v0, v1, :cond_255
+ 
+     .line 2870
+     invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->isSecureMode()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_233
++    if-eqz v0, :cond_241
+ 
+     const-string v0, "android.provider.action.REVIEW_SECURE"
+ 
+-    goto :goto_235
+-
+-    :cond_233
++    goto :goto_243
++
++    :cond_241
+     const-string v0, "android.provider.action.REVIEW"
+ 
+-    :goto_235
++    :goto_243
+     invoke-virtual {v2, v0}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+ 
+     .line 2876
+-    :try_start_238
++    :try_start_246
+     invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
+ 
+     move-result-object v0
+ 
+     invoke-virtual {v0, v2}, Lcom/oneplus/camera/CameraActivity;->startActivity(Landroid/content/Intent;)V
+-    :try_end_23f
+-    .catchall {:try_start_238 .. :try_end_23f} :catchall_240
++    :try_end_24d
++    .catchall {:try_start_246 .. :try_end_24d} :catchall_24e
+ 
+     return-void
+ 
+     .line 2881
+-    :catchall_240
++    :catchall_24e
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+ 
+     const-string v1, "onThumbnailIconClick() - No activity supports REVIEW action"
+ 
+     invoke-static {v0, v1}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    :cond_247
++    :cond_255
+     const-string v0, "android.intent.action.VIEW"
+ 
+     .line 2886
+     invoke-virtual {v2, v0}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+ 
+     .line 2889
+-    :try_start_24c
++    :try_start_25a
+     invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
+ 
+     move-result-object v0
+ 
+     invoke-virtual {v0, v2}, Lcom/oneplus/camera/CameraActivity;->startActivity(Landroid/content/Intent;)V
+-    :try_end_253
+-    .catchall {:try_start_24c .. :try_end_253} :catchall_254
+-
+-    goto :goto_291
++    :try_end_261
++    .catchall {:try_start_25a .. :try_end_261} :catchall_262
++
++    goto :goto_29f
+ 
+     .line 2893
+-    :catchall_254
++    :catchall_262
+     iget-object p0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+ 
+     const-string v0, "onThumbnailIconClick() - No activity supports VIEW action"
+ 
+     invoke-static {p0, v0}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto :goto_291
++    goto :goto_29f
+ 
+     .line 2839
+-    :cond_25c
+-    :goto_25c
++    :cond_26a
++    :goto_26a
+     iget-object v3, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+ 
+     new-instance v6, Ljava/lang/StringBuilder;
+@@ -12684,7 +12699,7 @@
+ 
+     check-cast v3, Landroid/net/Uri;
+ 
+-    if-nez v3, :cond_28a
++    if-nez v3, :cond_298
+ 
+     .line 2842
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -12697,15 +12712,15 @@
+     return-void
+ 
+     .line 2846
+-    :cond_28a
++    :cond_298
+     iget-object v0, v0, Lkotlin/jvm/internal/Ref$ObjectRef;->element:Ljava/lang/Object;
+ 
+     check-cast v0, Landroid/net/Uri;
+ 
+     invoke-direct {p0, v0, v2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->launchAllies1Gallery(Landroid/net/Uri;Landroid/graphics/Bitmap;)V
+ 
+-    :cond_291
+-    :goto_291
++    :cond_29f
++    :goto_29f
+     return-void
+ .end method
+ 
+@@ -12922,10 +12937,29 @@
+ 
+     invoke-static {p1, p3}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto :goto_f0
++    goto :goto_102
+ 
+     :cond_bf
+-    if-eqz v2, :cond_c9
++    if-eqz p3, :cond_d1
++
++    invoke-virtual {p2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isTemporaryMedia()Z
++
++    move-result v3
++
++    if-nez v3, :cond_d1
++
++    invoke-virtual {p2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isSaving()Z
++
++    move-result v3
++
++    if-nez v3, :cond_d1
++
++    invoke-virtual {p2, p3}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->setThumbnailImageFromPostview(Landroid/graphics/Bitmap;)V
++
++    goto :goto_ff
++
++    :cond_d1
++    if-eqz v2, :cond_db
+ 
+     .line 2946
+     iget-object p1, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -12934,35 +12968,35 @@
+ 
+     invoke-static {p1, p3}, Lcom/oneplus/base/Log;->d(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto :goto_f0
+-
+-    :cond_c9
+-    if-eqz p3, :cond_ed
++    goto :goto_102
++
++    :cond_db
++    if-eqz p3, :cond_ff
+ 
+     .line 2954
+     invoke-virtual {p2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getCaptureHandle()Lcom/oneplus/camera/CaptureHandle;
+ 
+     move-result-object v2
+ 
+-    if-eqz v2, :cond_ed
++    if-eqz v2, :cond_ff
+ 
+     invoke-virtual {p2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getThumbnailImageFromPostview()Landroid/graphics/Bitmap;
+ 
+     move-result-object v2
+ 
+-    if-nez v2, :cond_ed
++    if-nez v2, :cond_ff
+ 
+     invoke-virtual {p2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getPostviewDecodingToken()Ljava/lang/Object;
+ 
+     move-result-object v2
+ 
+-    if-nez v2, :cond_ed
++    if-nez v2, :cond_ff
+ 
+     invoke-virtual {p2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getMediaIndex()I
+ 
+     move-result v2
+ 
+-    if-nez v2, :cond_ed
++    if-nez v2, :cond_ff
+ 
+     .line 2956
+     iget-object v2, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -12975,14 +13009,15 @@
+     invoke-virtual {p2, p3}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->setThumbnailImageFromPostview(Landroid/graphics/Bitmap;)V
+ 
+     .line 2961
+-    :cond_ed
++    :cond_ff
++    :goto_ff
+     invoke-direct {p0, p1, p4}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->reportLatestThumbnailInfo(ZZ)V
+ 
+     .line 2966
+-    :goto_f0
++    :goto_102
+     iget-object p1, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->quickSharingThumbnailInfo:Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;
+ 
+-    if-ne p2, p1, :cond_132
++    if-ne p2, p1, :cond_144
+ 
+     .line 2968
+     new-instance p1, Lcom/oneplus/camera/ui/ThumbnailIconImpl$onThumbnailImageDecodedFromFile$endAction$1;
+@@ -12996,14 +13031,14 @@
+ 
+     move-result-object p3
+ 
+-    if-nez p3, :cond_129
++    if-nez p3, :cond_13b
+ 
+     .line 2975
+     invoke-static {p0, p2, v0, v1, v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->buildDrawableForQuickSharingPreview$default(Lcom/oneplus/camera/ui/ThumbnailIconImpl;Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;Landroid/graphics/Bitmap;ILjava/lang/Object;)Landroid/graphics/drawable/Drawable;
+ 
+     move-result-object p2
+ 
+-    if-eqz p2, :cond_11f
++    if-eqz p2, :cond_131
+ 
+     .line 2976
+     iget-object p3, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -13015,12 +13050,12 @@
+     .line 2977
+     iget-object p3, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->quickSharingPreviewTransitionView:Lcom/oneplus/camera/widget/ThumbnailImageTransitionView;
+ 
+-    if-eqz p3, :cond_115
++    if-eqz p3, :cond_127
+ 
+     invoke-virtual {p3, p2}, Lcom/oneplus/camera/widget/ThumbnailImageTransitionView;->updateThumbnailImage(Landroid/graphics/drawable/Drawable;)Z
+ 
+     .line 2978
+-    :cond_115
++    :cond_127
+     invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->getDispatcher()Lcom/oneplus/threading/Dispatcher;
+ 
+     move-result-object p0
+@@ -13029,10 +13064,10 @@
+ 
+     invoke-virtual {p0, p2, p1}, Lcom/oneplus/threading/Dispatcher;->post(Lcom/oneplus/threading/DispatcherPriority;Lkotlin/jvm/functions/Function0;)J
+ 
+-    goto :goto_132
++    goto :goto_144
+ 
+     .line 2979
+-    :cond_11f
++    :cond_131
+     check-cast p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;
+ 
+     .line 2980
+@@ -13042,10 +13077,10 @@
+ 
+     invoke-static {p0, p1}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto :goto_132
++    goto :goto_144
+ 
+     .line 2984
+-    :cond_129
++    :cond_13b
+     invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->getDispatcher()Lcom/oneplus/threading/Dispatcher;
+ 
+     move-result-object p0
+@@ -13054,8 +13089,8 @@
+ 
+     invoke-virtual {p0, p2, p1}, Lcom/oneplus/threading/Dispatcher;->post(Lcom/oneplus/threading/DispatcherPriority;Lkotlin/jvm/functions/Function0;)J
+ 
+-    :cond_132
+-    :goto_132
++    :cond_144
++    :goto_144
+     return-void
+ .end method
+ 
+@@ -13487,6 +13522,114 @@
+     :cond_45
+     :goto_45
+     return-void
++.end method
++
++.method private final portIsGalleryReady()Z
++    .registers 6
++
++    iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->latestThumbnailInfo:Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;
++
++    if-eqz v0, :cond_5e
++
++    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getMediaType()Lcom/oneplus/camera/next/media/MediaType;
++
++    move-result-object v1
++
++    sget-object v2, Lcom/oneplus/camera/next/media/MediaType;->PHOTO:Lcom/oneplus/camera/next/media/MediaType;
++
++    if-ne v1, v2, :cond_5e
++
++    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isTemporaryMedia()Z
++
++    move-result v1
++
++    if-nez v1, :cond_60
++
++    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isPending()Z
++
++    move-result v1
++
++    if-nez v1, :cond_60
++
++    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isSaving()Z
++
++    move-result v1
++
++    if-nez v1, :cond_60
++
++    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getContentUri()Landroid/net/Uri;
++
++    move-result-object v1
++
++    if-eqz v1, :cond_60
++
++    invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->isSecureMode()Z
++
++    move-result v2
++
++    if-nez v2, :cond_5e
++
++    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getCaptureHandle()Lcom/oneplus/camera/CaptureHandle;
++
++    move-result-object v2
++
++    if-eqz v2, :cond_5e
++
++    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getBurstId()Ljava/lang/String;
++
++    move-result-object v2
++
++    if-nez v2, :cond_5e
++
++    iget-object v2, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->fileManager:Lcom/oneplus/camera/io/FileManager;
++
++    if-eqz v2, :cond_60
++
++    sget-object v3, Lcom/oneplus/camera/io/FileManager;->Companion:Lcom/oneplus/camera/io/FileManager$Companion;
++
++    invoke-virtual {v3}, Lcom/oneplus/camera/io/FileManager$Companion;->getPROP_LATEST_MEDIA_INFO()Lcom/oneplus/base/PropertyKey;
++
++    move-result-object v3
++
++    invoke-interface {v2, v3}, Lcom/oneplus/camera/io/FileManager;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++
++    move-result-object v3
++
++    check-cast v3, Lcom/oneplus/camera/media/MediaInfo;
++
++    if-eqz v3, :cond_60
++
++    invoke-interface {v3}, Lcom/oneplus/camera/media/MediaInfo;->isTemporary()Z
++
++    move-result v4
++
++    if-nez v4, :cond_60
++
++    invoke-interface {v3}, Lcom/oneplus/camera/media/MediaInfo;->isPending()Z
++
++    move-result v4
++
++    if-nez v4, :cond_60
++
++    invoke-interface {v3}, Lcom/oneplus/camera/media/MediaInfo;->getContentUri()Landroid/net/Uri;
++
++    move-result-object v4
++
++    invoke-virtual {v1, v4}, Landroid/net/Uri;->equals(Ljava/lang/Object;)Z
++
++    move-result v4
++
++    if-eqz v4, :cond_60
++
++    :cond_5e
++    const/4 v0, 0x1
++
++    return v0
++
++    :cond_60
++    const/4 v0, 0x0
++
++    return v0
+ .end method
+ 
+ .method private final profileShowingCapturingThumbnailImage(Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;)V
+@@ -18835,7 +18978,7 @@
+     .line 4085
+     iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->thumbnailIconView:Landroid/widget/ImageView;
+ 
+-    if-eqz v0, :cond_c6
++    if-eqz v0, :cond_cc
+ 
+     .line 4086
+     iget-object v1, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->latestThumbnailInfo:Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;
+@@ -18862,16 +19005,23 @@
+     move v1, v2
+ 
+     :goto_13
++    if-eqz v1, :cond_19
++
++    invoke-direct {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->portIsGalleryReady()Z
++
++    move-result v1
++
++    :cond_19
+     const-wide/16 v4, 0x0
+ 
+-    if-eqz v1, :cond_66
++    if-eqz v1, :cond_6c
+ 
+     .line 4095
+     invoke-virtual {v0}, Landroid/widget/ImageView;->isEnabled()Z
+ 
+     move-result v1
+ 
+-    if-nez v1, :cond_c6
++    if-nez v1, :cond_cc
+ 
+     .line 4097
+     iget-object v1, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -18896,7 +19046,7 @@
+ 
+     const/high16 v1, 0x3f800000    # 1.0f
+ 
+-    if-eqz p0, :cond_53
++    if-eqz p0, :cond_59
+ 
+     .line 4101
+     invoke-virtual {v0}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
+@@ -18931,10 +19081,10 @@
+     .line 4105
+     invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->start()V
+ 
+-    goto :goto_c6
++    goto :goto_cc
+ 
+     .line 4109
+-    :cond_53
++    :cond_59
+     invoke-virtual {v0}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
+ 
+     move-result-object p0
+@@ -18952,15 +19102,15 @@
+     .line 4110
+     invoke-virtual {v0, v1}, Landroid/widget/ImageView;->setAlpha(F)V
+ 
+-    goto :goto_c6
++    goto :goto_cc
+ 
+     .line 4116
+-    :cond_66
++    :cond_6c
+     invoke-virtual {v0}, Landroid/widget/ImageView;->isEnabled()Z
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_c6
++    if-eqz v1, :cond_cc
+ 
+     .line 4118
+     iget-object v1, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->TAG:Ljava/lang/String;
+@@ -18985,7 +19135,7 @@
+ 
+     const/4 v1, 0x0
+ 
+-    if-eqz p0, :cond_a8
++    if-eqz p0, :cond_ae
+ 
+     .line 4122
+     invoke-virtual {v0}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
+@@ -19028,10 +19178,10 @@
+     .line 4126
+     invoke-virtual {p0}, Landroid/view/ViewPropertyAnimator;->start()V
+ 
+-    goto :goto_c6
++    goto :goto_cc
+ 
+     .line 4130
+-    :cond_a8
++    :cond_ae
+     invoke-virtual {v0}, Landroid/widget/ImageView;->animate()Landroid/view/ViewPropertyAnimator;
+ 
+     move-result-object p0
+@@ -19061,8 +19211,8 @@
+ 
+     invoke-virtual {v0, p0}, Landroid/widget/ImageView;->setAlpha(F)V
+ 
+-    :cond_c6
+-    :goto_c6
++    :cond_cc
++    :goto_cc
+     return-void
+ .end method
+ 

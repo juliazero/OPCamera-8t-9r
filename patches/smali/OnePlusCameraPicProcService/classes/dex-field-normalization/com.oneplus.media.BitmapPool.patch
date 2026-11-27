@@ -1,0 +1,11 @@
+--- a/com/oneplus/media/BitmapPool.smali
++++ b/com/oneplus/media/BitmapPool.smali
+@@ -41,7 +41,7 @@
+ 
+ .field public static final MEDIA_TYPE_VIDEO:I = 0x3
+ 
+-.field private static final PRINT_TRACE_LOG:Z = false
++.field private static final PRINT_TRACE_LOG:Z
+ 
+ 
+ # instance fields

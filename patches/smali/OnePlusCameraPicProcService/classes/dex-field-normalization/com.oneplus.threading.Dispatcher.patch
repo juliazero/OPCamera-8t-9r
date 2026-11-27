@@ -1,0 +1,11 @@
+--- a/com/oneplus/threading/Dispatcher.smali
++++ b/com/oneplus/threading/Dispatcher.smali
+@@ -183,7 +183,7 @@
+ 
+ .field private static final LOWEST_PRIORITY_INDEX:I
+ 
+-.field private static final PRINT_OPERATION_USAGE_LOG:Z = false
++.field private static final PRINT_OPERATION_USAGE_LOG:Z
+ 
+ .field private static final currentDispatcher:Ljava/lang/ThreadLocal;
+     .annotation system Ldalvik/annotation/Signature;

@@ -1,0 +1,141 @@
+--- a/com/oneplus/camera/capturemode/AbstractCaptureMode.smali
++++ b/com/oneplus/camera/capturemode/AbstractCaptureMode.smali
+@@ -3399,41 +3399,41 @@
+ 
+     move-result v0
+ 
+-    if-nez v0, :cond_18
++    if-nez v0, :cond_19
+ 
+     .line 2354
+     iget-object p0, p0, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->TAG:Ljava/lang/String;
+ 
+-    const-string v0, "setupTopHints() - Waiting for camera list ready"
++    const-string/jumbo v0, "setupTopHints() - Waiting for camera list ready"
+ 
+     invoke-static {p0, v0}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     return-void
+ 
+     .line 2357
+-    :cond_18
++    :cond_19
+     iget-object v0, p0, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->attachToCameraOperation:Lcom/oneplus/threading/UniqueDispatcherOperation;
+ 
+     invoke-virtual {v0}, Lcom/oneplus/threading/UniqueDispatcherOperation;->isScheduled()Z
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_28
++    if-eqz v0, :cond_2a
+ 
+     .line 2359
+     iget-object p0, p0, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->TAG:Ljava/lang/String;
+ 
+-    const-string v0, "setupTopHints() - Waiting for attaching camera"
++    const-string/jumbo v0, "setupTopHints() - Waiting for attaching camera"
+ 
+     invoke-static {p0, v0}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+ 
+     return-void
+ 
+     .line 2362
+-    :cond_28
++    :cond_2a
+     iget-object v0, p0, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->topHintPanel:Lcom/oneplus/camera/ui/hint/TopHintPanel;
+ 
+-    if-eqz v0, :cond_ac
++    if-eqz v0, :cond_b1
+ 
+     .line 2365
+     iget-object v1, p0, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->topHints:Ljava/util/ArrayList;
+@@ -3446,12 +3446,12 @@
+ 
+     xor-int/lit8 v1, v1, 0x1
+ 
+-    if-eqz v1, :cond_42
++    if-eqz v1, :cond_45
+ 
+     .line 2367
+     iget-object v1, p0, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->TAG:Ljava/lang/String;
+ 
+-    const-string v2, "setupTopHints() - Release old hints"
++    const-string/jumbo v2, "setupTopHints() - Release old hints"
+ 
+     invoke-static {v1, v2}, Lcom/oneplus/base/Log;->d(Ljava/lang/String;Ljava/lang/String;)V
+ 
+@@ -3459,7 +3459,7 @@
+     invoke-direct {p0}, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->clearTopHints()V
+ 
+     .line 2372
+-    :cond_42
++    :cond_45
+     iget-object v1, p0, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->topHints:Ljava/util/ArrayList;
+ 
+     invoke-virtual {p0}, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->onPrepareTopHints()Ljava/util/List;
+@@ -3477,7 +3477,7 @@
+ 
+     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    const-string v3, "setupTopHints() - "
++    const-string/jumbo v3, "setupTopHints() - "
+ 
+     invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+@@ -3506,12 +3506,12 @@
+ 
+     move-result-object v1
+ 
+-    :goto_74
++    :goto_78
+     invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+ 
+     move-result v2
+ 
+-    if-eqz v2, :cond_ac
++    if-eqz v2, :cond_b1
+ 
+     invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+ 
+@@ -3533,24 +3533,24 @@
+ 
+     move-result v4
+ 
+-    if-eqz v4, :cond_95
++    if-eqz v4, :cond_99
+ 
+     .line 2380
+     iget-object v2, p0, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->topHintHandles:Ljava/util/HashSet;
+ 
+     invoke-virtual {v2, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+ 
+-    goto :goto_74
++    goto :goto_78
+ 
+     .line 2382
+-    :cond_95
++    :cond_99
+     iget-object v3, p0, Lcom/oneplus/camera/capturemode/AbstractCaptureMode;->TAG:Ljava/lang/String;
+ 
+     new-instance v4, Ljava/lang/StringBuilder;
+ 
+     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+ 
+-    const-string v5, "setupTopHints() - Failed to add top hint "
++    const-string/jumbo v5, "setupTopHints() - Failed to add top hint "
+ 
+     invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+ 
+@@ -3562,9 +3562,9 @@
+ 
+     invoke-static {v3, v2}, Lcom/oneplus/base/Log;->e(Ljava/lang/String;Ljava/lang/String;)V
+ 
+-    goto :goto_74
+-
+-    :cond_ac
++    goto :goto_78
++
++    :cond_b1
+     return-void
+ .end method
+ 

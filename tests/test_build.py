@@ -38,6 +38,12 @@ class PatchTests(unittest.TestCase):
                 self.assertEqual(s["output_sha256"],cfg["entries"][n])
                 if p["kind"]=="smali":
                     self.assertEqual(s["output_sha256"],s["reference_sha256"])
+                    for edit in s["files"]:
+                        self.assertNotIn("edits",edit)
+                        diff=build.ROOT/edit["patch"]
+                        self.assertEqual(diff.suffix,".patch")
+                        self.assertTrue(diff.read_text(encoding="utf8").startswith(
+                            "--- a/"+edit["path"]+"\n+++ b/"+edit["path"]+"\n"))
 
 class PayloadTests(unittest.TestCase):
     def test_full_payload_and_corruption(self):

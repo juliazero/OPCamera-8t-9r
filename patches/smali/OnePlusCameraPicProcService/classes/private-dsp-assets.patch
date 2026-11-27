@@ -1,0 +1,236 @@
+--- a/com/oneplus/camera/pictureprocessing/PictureProcessingService.smali
++++ b/com/oneplus/camera/pictureprocessing/PictureProcessingService.smali
+@@ -143,6 +143,129 @@
+     return-void
+ .end method
+ 
++.method private portPrepareRpcAssets()V
++    .registers 10
++
++    :try_start_0
++    new-instance v0, Ljava/io/File;
++
++    invoke-virtual {p0}, Landroid/app/Service;->getFilesDir()Ljava/io/File;
++
++    move-result-object v1
++
++    const-string v2, "opcamera_rpc"
++
++    invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++
++    invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
++
++    invoke-virtual {p0}, Landroid/app/Service;->getAssets()Landroid/content/res/AssetManager;
++
++    move-result-object v1
++
++    invoke-virtual {v1, v2}, Landroid/content/res/AssetManager;->list(Ljava/lang/String;)[Ljava/lang/String;
++
++    move-result-object v2
++
++    const/4 v3, 0x0
++
++    array-length v4, v2
++
++    :goto_18
++    if-ge v3, v4, :cond_41
++
++    aget-object v5, v2, v3
++
++    new-instance v6, Ljava/io/File;
++
++    invoke-direct {v6, v0, v5}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++
++    const-string v7, "opcamera_rpc/"
++
++    invoke-virtual {v7, v5}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v7
++
++    invoke-virtual {v1, v7}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
++
++    move-result-object v7
++
++    invoke-virtual {v6}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
++
++    move-result-object v6
++
++    const/4 v8, 0x1
++
++    new-array v8, v8, [Ljava/nio/file/CopyOption;
++
++    sget-object v5, Ljava/nio/file/StandardCopyOption;->REPLACE_EXISTING:Ljava/nio/file/StandardCopyOption;
++
++    const/4 v4, 0x0
++
++    aput-object v5, v8, v4
++
++    invoke-static {v7, v6, v8}, Ljava/nio/file/Files;->copy(Ljava/io/InputStream;Ljava/nio/file/Path;[Ljava/nio/file/CopyOption;)J
++
++    invoke-virtual {v7}, Ljava/io/InputStream;->close()V
++
++    add-int/lit8 v3, v3, 0x1
++
++    array-length v4, v2
++
++    goto :goto_18
++
++    :cond_41
++    invoke-virtual {v0}, Ljava/io/File;->getAbsolutePath()Ljava/lang/String;
++
++    move-result-object v0
++
++    const-string v1, "DSP_LIBRARY_PATH"
++
++    invoke-static {v1}, Ljava/lang/System;->getenv(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v2
++
++    if-eqz v2, :cond_57
++
++    const-string v3, ";"
++
++    invoke-virtual {v0, v3}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    invoke-virtual {v0, v2}, Ljava/lang/String;->concat(Ljava/lang/String;)Ljava/lang/String;
++
++    move-result-object v0
++
++    :cond_57
++    const/4 v2, 0x1
++
++    invoke-static {v1, v0, v2}, Landroid/system/Os;->setenv(Ljava/lang/String;Ljava/lang/String;Z)V
++
++    const-string v1, "ADSP_LIBRARY_PATH"
++
++    invoke-static {v1, v0, v2}, Landroid/system/Os;->setenv(Ljava/lang/String;Ljava/lang/String;Z)V
++
++    const-string v1, "OPCameraRPC"
++
++    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    :try_end_65
++    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_65} :catch_66
++
++    return-void
++
++    :catch_66
++    move-exception v0
++
++    const-string v1, "OPCameraRPC"
++
++    const-string v2, "Private DSP asset setup failed"
++
++    invoke-static {v1, v2, v0}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
++
++    return-void
++.end method
++
+ 
+ # virtual methods
+ .method public onBind(Landroid/content/Intent;)Landroid/os/IBinder;
+@@ -166,6 +289,8 @@
+ .method public onCreate()V
+     .registers 5
+ 
++    invoke-direct {p0}, Lcom/oneplus/camera/pictureprocessing/PictureProcessingService;->portPrepareRpcAssets()V
++
+     .line 293
+     sget-object v0, Lcom/oneplus/base/GlobalContext;->Companion:Lcom/oneplus/base/GlobalContext$Companion;
+ 
+@@ -183,7 +308,7 @@
+     const/4 v0, 0x0
+ 
+     .line 303
+-    :try_start_e
++    :try_start_11
+     sget-object v1, Lcom/oneplus/base/HardwarePlatform;->Companion:Lcom/oneplus/base/HardwarePlatform$Companion;
+ 
+     invoke-virtual {v1}, Lcom/oneplus/base/HardwarePlatform$Companion;->getCurrent()Lcom/oneplus/base/HardwarePlatform;
+@@ -198,20 +323,20 @@
+ 
+     move-result v1
+ 
+-    if-ltz v1, :cond_25
++    if-ltz v1, :cond_28
+ 
+     .line 304
+     new-instance v1, Lcom/oneplus/camera/pictureprocessing/Aps20PictureProcessingCore;
+ 
+     invoke-direct {v1, p0}, Lcom/oneplus/camera/pictureprocessing/Aps20PictureProcessingCore;-><init>(Lcom/oneplus/camera/pictureprocessing/PictureProcessingService;)V
+ 
+-    :goto_23
++    :goto_26
+     move-object v0, v1
+ 
+-    goto :goto_61
++    goto :goto_64
+ 
+     .line 305
+-    :cond_25
++    :cond_28
+     sget-object v1, Lcom/oneplus/base/HardwarePlatform;->Companion:Lcom/oneplus/base/HardwarePlatform$Companion;
+ 
+     invoke-virtual {v1}, Lcom/oneplus/base/HardwarePlatform$Companion;->getCurrent()Lcom/oneplus/base/HardwarePlatform;
+@@ -220,7 +345,7 @@
+ 
+     sget-object v2, Lcom/oneplus/base/HardwarePlatform;->SM8150:Lcom/oneplus/base/HardwarePlatform;
+ 
+-    if-ne v1, v2, :cond_3c
++    if-ne v1, v2, :cond_3f
+ 
+     .line 307
+     sget-object v1, Lcom/oneplus/camera/pictureprocessing/PictureProcessingService;->TAG:Ljava/lang/String;
+@@ -234,10 +359,10 @@
+ 
+     invoke-direct {v1, p0}, Lcom/oneplus/camera/pictureprocessing/Aps20PictureProcessingCore;-><init>(Lcom/oneplus/camera/pictureprocessing/PictureProcessingService;)V
+ 
+-    goto :goto_23
++    goto :goto_26
+ 
+     .line 312
+-    :cond_3c
++    :cond_3f
+     sget-object v1, Lcom/oneplus/camera/pictureprocessing/PictureProcessingService;->TAG:Ljava/lang/String;
+ 
+     new-instance v2, Ljava/lang/StringBuilder;
+@@ -261,12 +386,12 @@
+     move-result-object v2
+ 
+     invoke-static {v1, v2}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
+-    :try_end_58
+-    .catchall {:try_start_e .. :try_end_58} :catchall_59
+-
+-    goto :goto_61
+-
+-    :catchall_59
++    :try_end_5b
++    .catchall {:try_start_11 .. :try_end_5b} :catchall_5c
++
++    goto :goto_64
++
++    :catchall_5c
+     move-exception v1
+ 
+     .line 319
+@@ -276,8 +401,8 @@
+ 
+     invoke-static {v2, v3, v1}, Lcom/oneplus/base/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)V
+ 
+-    :goto_61
+-    if-eqz v0, :cond_85
++    :goto_64
++    if-eqz v0, :cond_88
+ 
+     .line 326
+     sget-object v1, Lcom/oneplus/camera/pictureprocessing/PictureProcessingService;->TAG:Ljava/lang/String;
+@@ -311,7 +436,7 @@
+ 
+     iput-object v0, p0, Lcom/oneplus/camera/pictureprocessing/PictureProcessingService;->core:Lcom/oneplus/camera/pictureprocessing/PictureProcessingServiceCore;
+ 
+-    :cond_85
++    :cond_88
+     return-void
+ .end method
+ 

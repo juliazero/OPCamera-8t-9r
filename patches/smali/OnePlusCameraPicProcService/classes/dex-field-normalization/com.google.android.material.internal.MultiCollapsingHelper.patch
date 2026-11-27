@@ -1,0 +1,11 @@
+--- a/com/google/android/material/internal/MultiCollapsingHelper.smali
++++ b/com/google/android/material/internal/MultiCollapsingHelper.smali
+@@ -4,7 +4,7 @@
+ 
+ 
+ # static fields
+-.field private static final DEBUG_DRAW:Z = false
++.field private static final DEBUG_DRAW:Z
+ 
+ .field private static final DEBUG_DRAW_PAINT:Landroid/graphics/Paint;
+ 

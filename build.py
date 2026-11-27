@@ -2,7 +2,7 @@
 """Build a local OPCamera module from verified donor files and patches."""
 from pathlib import Path
 import argparse, hashlib, json, os, secrets, shutil, subprocess, sys, tempfile, zipfile
-from scripts import payload, toolchain as tc
+from scripts import payload, toolchain as tc, unified_diff
 
 ROOT=Path(__file__).resolve().parent
 SOURCES=json.loads((ROOT/"sources.json").read_text(encoding="utf-8-sig"))
@@ -92,11 +92,9 @@ def apply_smali(data,patch,tools,work):
         require(p.resolve().is_relative_to(smali.resolve()),"Invalid patch path")
         original=p.read_text(encoding="utf8")
         require(sha(original.encode())==edit["input_sha256"],"Smali preimage mismatch: "+edit["path"])
-        lines=original.splitlines(keepends=True);last=len(lines)
-        for off,count,new in reversed(edit["edits"]):
-            require(0<=off<=off+count<=last,"Overlapping or invalid Smali edits")
-            lines[off:off+count]=new;last=off
-        patched="".join(lines)
+        diff_path=(ROOT/edit["patch"]).resolve()
+        require(diff_path.is_relative_to((ROOT/"patches"/"smali").resolve()),"Invalid diff path")
+        patched=unified_diff.apply(original,diff_path.read_text(encoding="utf8"),edit["path"])
         require(sha(patched.encode())==edit["output_sha256"],"Smali output mismatch: "+edit["path"])
         p.write_text(patched,encoding="utf8",newline="\n")
     output=work/"patched.dex"
@@ -222,4 +220,3 @@ if __name__=="__main__":
     except (ValueError,OSError,subprocess.CalledProcessError,zipfile.BadZipFile) as e:
         print("Build failed:",e,file=sys.stderr)
         sys.exit(1)
-

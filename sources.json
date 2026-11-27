@@ -125,7 +125,7 @@
         "sha256": "aa046e52349c39823092549e8225f4d1e3e099fac71c9d0a713a24ea86206e05"
       },
       "output_sha256": "170b922bedc1a63da369e05b9be25ac355930df57a7c89ce3d7bc424bd04db85",
-      "patch": "patches/lib64_hw_camera.qcom.so.json"
+      "patch": "patches/native/lib64_hw_camera.qcom.so.json"
     },
     "system/vendor/lib64/hw/com.qti.chi.override.so": {
       "source": {
@@ -134,7 +134,7 @@
         "sha256": "dc0d34dbf47df5426debccc62375ce104e6cb94c5c536433c848a1772ea2d9ec"
       },
       "output_sha256": "433c19810baefb1010969a3df42b09eca67d6dcbb91bb533cea07cffdce02d01",
-      "patch": "patches/lib64_hw_com.qti.chi.override.so.json"
+      "patch": "patches/native/lib64_hw_com.qti.chi.override.so.json"
     },
     "system/vendor/lib64/libAlgoProcess.so": {
       "source": {
@@ -143,7 +143,7 @@
         "sha256": "d2493a45df26b9a3e99c3ad5c49372384e5287d921a301cae69b09605d137907"
       },
       "output_sha256": "290642e6f10f531f2d3d65b4f1a4606d9f5325b1a98b089a4161403aea642e93",
-      "patch": "patches/lib64_libAlgoProcess.so.json"
+      "patch": "patches/native/lib64_libAlgoProcess.so.json"
     },
     "system/vendor/lib64/libAncSegBaseSdk.so": {
       "source": {
@@ -336,7 +336,7 @@
         "sha256": "53f305b67f36bd68b9488950dc9ba3747275cc42bd01f8b076bfb11553f9a02c"
       },
       "output_sha256": "88d0578c35d29f9c40616ca7c0789c5448e85c6c10bc175b45002d9482f3db79",
-      "patch": "patches/lib64_libaps_frame_registration.so.json"
+      "patch": "patches/native/lib64_libaps_frame_registration.so.json"
     },
     "system/vendor/lib64/libapsdarksight.so": {
       "source": {
@@ -425,7 +425,7 @@
         "sha256": "79098351dee0b50afca90739ce19f9653ba47ae9fa407dedab06d6c2dbf9b9d3"
       },
       "output_sha256": "d664726b57a4a5c71b9db472ad65d964bc2c75c0afdf8dfa76a2e03793730226",
-      "patch": "patches/lib64_libop-bokeh.so.json"
+      "patch": "patches/native/lib64_libop-bokeh.so.json"
     },
     "system/vendor/lib64/libsnpe_adsp.so": {
       "source": {
@@ -506,7 +506,7 @@
         "sha256": "c7141979d2c9f6c548ed7082e1d938b1e24f5ea797a92c968475c5bc39f26038"
       },
       "output_sha256": "c75db3e29b46e8525d98c1a336349d98c4f3331983766c671b20e47b9d984178",
-      "patch": "patches/lib64_libyuv2.so.json"
+      "patch": "patches/native/lib64_libyuv2.so.json"
     },
     "system/vendor/lib64/camera/components/com.oneplus.node.preview.so": {
       "source": {
@@ -515,7 +515,7 @@
         "sha256": "b56588852b37e9719de0e6299885aca7eb55f7a56f38af163f0364748fd9260a"
       },
       "output_sha256": "7a9f02f203921e6cfe734135ed5f43c3a27efb0dad054715aadde2bfa875fb55",
-      "patch": "patches/lib64_camera_components_com.oneplus.node.preview.so.json"
+      "patch": "patches/native/lib64_camera_components_com.oneplus.node.preview.so.json"
     }
   },
   "apks": {
@@ -528,19 +528,19 @@
       "patches": {
         "classes.dex": {
           "kind": "smali",
-          "path": "patches/OnePlusCamera-classes.dex.json"
+          "path": "patches/smali/OnePlusCamera/classes/metadata.json"
         },
         "classes2.dex": {
           "kind": "smali",
-          "path": "patches/OnePlusCamera-classes2.dex.json"
+          "path": "patches/smali/OnePlusCamera/classes2/metadata.json"
         },
         "lib/arm64-v8a/libaiseg.so": {
           "kind": "binary",
-          "path": "patches/OnePlusCamera-lib_arm64-v8a_libaiseg.so.json"
+          "path": "patches/native/OnePlusCamera-lib_arm64-v8a_libaiseg.so.json"
         },
         "AndroidManifest.xml": {
           "kind": "binary",
-          "path": "patches/OnePlusCamera-AndroidManifest.xml.json"
+          "path": "patches/manifests/OnePlusCamera-AndroidManifest.xml.json"
         }
       },
       "remove": [
@@ -3024,11 +3024,11 @@
       "patches": {
         "classes.dex": {
           "kind": "smali",
-          "path": "patches/OnePlusCameraPicProcService-classes.dex.json"
+          "path": "patches/smali/OnePlusCameraPicProcService/classes/metadata.json"
         },
         "AndroidManifest.xml": {
           "kind": "binary",
-          "path": "patches/OnePlusCameraPicProcService-AndroidManifest.xml.json"
+          "path": "patches/manifests/OnePlusCameraPicProcService-AndroidManifest.xml.json"
         }
       },
       "remove": [],
@@ -4522,7 +4522,7 @@
       "patches": {
         "AndroidManifest.xml": {
           "kind": "binary",
-          "path": "patches/OnePlusCameraService-AndroidManifest.xml.json"
+          "path": "patches/manifests/OnePlusCameraService-AndroidManifest.xml.json"
         }
       },
       "remove": [],

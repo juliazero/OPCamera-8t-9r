@@ -1,0 +1,97 @@
+{
+  "input_sha256": "f3afb17b27e6380f298f819830efd093fb5055822030970a53c10a26270e7b50",
+  "output_sha256": "1e5debbd75a0fb64c0d8313374791cd009d63a53b4d98dfd3fe76a1b19b8bb4d",
+  "reference_sha256": "1e5debbd75a0fb64c0d8313374791cd009d63a53b4d98dfd3fe76a1b19b8bb4d",
+  "files": [
+    {
+      "path": "androidx/appcompat/widget/VectorEnabledTintResources.smali",
+      "input_sha256": "479efa020152832f681f61ae2ab4807ae30959b36191e76f091864905b586b58",
+      "output_sha256": "98b0f9cc574284138e73d20fb63178d5bc0094c5039fd126afae751b0a1d4256",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/androidx.appcompat.widget.VectorEnabledTintResources.patch"
+    },
+    {
+      "path": "androidx/core/graphics/TypefaceCompatApi21Impl.smali",
+      "input_sha256": "a23cbd1ee0c828ed82000f6daa37907a0d38f17bcffa64d42c7469e54d01419a",
+      "output_sha256": "c73d6dda0b9874d12188f9c9c8e39e1f80b09e03f6348f59fa4433a4d5f90fd1",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/androidx.core.graphics.TypefaceCompatApi21Impl.patch"
+    },
+    {
+      "path": "androidx/core/view/KeyEventDispatcher.smali",
+      "input_sha256": "63d2627857669d14f68d4eebb560ac8542ad53cf0598f750ff9726a95babe943",
+      "output_sha256": "aa690174cbb5bd334fa85055cf4705e0289fbcc7aab9109b031155f6e2189dd0",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/androidx.core.view.KeyEventDispatcher.patch"
+    },
+    {
+      "path": "androidx/recyclerview/widget/DefaultItemAnimator.smali",
+      "input_sha256": "fb034d39f1fce965316771c19242bc3a44acea18b3ae6d4e2df1d8bc99607922",
+      "output_sha256": "fd25d479e44d78be3f51a729c814cdff4ad61e268691085a92293ea5dee4f0e1",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/androidx.recyclerview.widget.DefaultItemAnimator.patch"
+    },
+    {
+      "path": "androidx/recyclerview/widget/ViewInfoStore.smali",
+      "input_sha256": "a4001b0dd3afd0364129ee6ad4fe730cca6fb2e579d3a88d0c4f1a6daebef0c9",
+      "output_sha256": "a8983dc647889576d1447d4377743a860c26e7adf5cb8ae8e44473bfc2e0be8c",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/androidx.recyclerview.widget.ViewInfoStore.patch"
+    },
+    {
+      "path": "androidx/viewpager/widget/ViewPager.smali",
+      "input_sha256": "a53e01f020869f27f64fd351737bdadca682c2ac066045dea90bbf1026fb961a",
+      "output_sha256": "075446cc3bb24f2ec7a7c6a0db18aaaca530a829c5e946fe1d7f995a0eb7c513",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/androidx.viewpager.widget.ViewPager.patch"
+    },
+    {
+      "path": "com/google/android/material/edgeeffect/RotateRelativeLayout.smali",
+      "input_sha256": "164df2d8af80be31c1aaa6c1ace802a3ca9346d12f6404bab14e23b239b85529",
+      "output_sha256": "9ac2d160e85ab82ade899c55f8d2ef3cffabfaedc742a04252209e383a98e3de",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/com.google.android.material.edgeeffect.RotateRelativeLayout.patch"
+    },
+    {
+      "path": "com/google/android/material/internal/MultiCollapsingHelper.smali",
+      "input_sha256": "0df9f65a7b611cfa85282a1314c38d04c36aa9ba311a93ed2fe01a08873fedd1",
+      "output_sha256": "6cd2c4599a83129b535d6fcbf993ae33dd3d64af5e8e924cd85e6967bc4b0c6c",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/com.google.android.material.internal.MultiCollapsingHelper.patch"
+    },
+    {
+      "path": "com/oneplus/camera/pictureprocessing/PictureProcessingService.smali",
+      "input_sha256": "e82e69dd472a126c05b685049f90e562e368155cf4031b7b0312786ec96d7da8",
+      "output_sha256": "7768e04ff37539c8b579af92a4271b2f726196450b6219f7a5730290eb0edf88",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/private-dsp-assets.patch"
+    },
+    {
+      "path": "com/oneplus/media/BitmapPool.smali",
+      "input_sha256": "9ffe459f9cecb201a16fe969ebcbbd0ed3a7d6708d032187de04fe0d25b5f3ac",
+      "output_sha256": "b22dbf884c13d212d7070e63f9bfa58bbfdd93f594c86fb0d7787b9cb4190e33",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/com.oneplus.media.BitmapPool.patch"
+    },
+    {
+      "path": "com/oneplus/performance/starter/utils/DispatcherLog.smali",
+      "input_sha256": "492753c6f3390d914862fec4b0d43df6909437109ef25b8f32dc55f47235e17e",
+      "output_sha256": "2baaefc8b3f30a355edbdc114b7a15b6a482d00505fbca87b6bdb32d36c9dab7",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/com.oneplus.performance.starter.utils.DispatcherLog.patch"
+    },
+    {
+      "path": "com/oneplus/threading/Dispatcher.smali",
+      "input_sha256": "41c140b6ecc93013b3fc95c8d907a59cc1913e5f292d7efb831beec39bc17e0e",
+      "output_sha256": "60ec4ba9172e283aac7a6b5ad22a9e4e5f655b57a96d41180ffa93c2a82cac03",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/com.oneplus.threading.Dispatcher.patch"
+    },
+    {
+      "path": "com/oneplus/utils/Utils.smali",
+      "input_sha256": "c068564eee01604b743211eeea4f3c2ff2aa796d79a412f725ff0f026fe4db19",
+      "output_sha256": "0c5106e2fff2f04a14c8e990b3ebdbf27f6c6188b4a1799e0a5712c11acdaef4",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/com.oneplus.utils.Utils.patch"
+    },
+    {
+      "path": "com/oneplus/widget/RotateFrameLayout.smali",
+      "input_sha256": "5acaad8741753e7a2835b108b00b8903d539f1e0f3bd161ad3ff90db7f1246af",
+      "output_sha256": "b3135e448028d4b58f8d69ebccd694a9a6d4fdd6e311c387587f9ab238bf5144",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/com.oneplus.widget.RotateFrameLayout.patch"
+    },
+    {
+      "path": "com/oneplus/widget/RotateRelativeLayout.smali",
+      "input_sha256": "0d3eeb3ab3afe17401e556da913bd3a71a15035128ce2cc219c2d31762206d46",
+      "output_sha256": "da074c878cd22480002412a864f5e3844cf9d3090a95ba602bdd49bebd495631",
+      "patch": "patches/smali/OnePlusCameraPicProcService/classes/dex-field-normalization/com.oneplus.widget.RotateRelativeLayout.patch"
+    }
+  ]
+}

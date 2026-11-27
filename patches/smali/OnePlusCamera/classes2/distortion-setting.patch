@@ -1,0 +1,477 @@
+--- a/com/oneplus/camera/settings/SettingsFragment.smali
++++ b/com/oneplus/camera/settings/SettingsFragment.smali
+@@ -533,6 +533,69 @@
+     return-void
+ .end method
+ 
++.method private static portPlaceDistortion(Landroidx/preference/PreferenceCategory;Landroidx/preference/Preference;)V
++    .registers 7
++
++    const-string v0, "WatermarkPreferenceScreen"
++
++    invoke-virtual {p0, v0}, Landroidx/preference/PreferenceCategory;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;
++
++    move-result-object v0
++
++    if-eqz v0, :cond_36
++
++    invoke-virtual {v0}, Landroidx/preference/Preference;->getOrder()I
++
++    move-result v0
++
++    const v4, 0x7fffffff
++
++    if-eq v0, v4, :cond_36
++
++    invoke-virtual {p0}, Landroidx/preference/PreferenceCategory;->getPreferenceCount()I
++
++    move-result v1
++
++    const/4 v2, 0x0
++
++    :goto_16
++    if-ge v2, v1, :cond_33
++
++    invoke-virtual {p0, v2}, Landroidx/preference/PreferenceCategory;->getPreference(I)Landroidx/preference/Preference;
++
++    move-result-object v3
++
++    invoke-virtual {v3}, Landroidx/preference/Preference;->getOrder()I
++
++    move-result v4
++
++    if-lt v4, v0, :cond_30
++
++    const v1, 0x7fffffff
++
++    if-eq v4, v1, :cond_2c
++
++    add-int/lit8 v4, v4, 0x1
++
++    invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setOrder(I)V
++
++    :cond_2c
++    invoke-virtual {p0}, Landroidx/preference/PreferenceCategory;->getPreferenceCount()I
++
++    move-result v1
++
++    :cond_30
++    add-int/lit8 v2, v2, 0x1
++
++    goto :goto_16
++
++    :cond_33
++    invoke-virtual {p1, v0}, Landroidx/preference/Preference;->setOrder(I)V
++
++    :cond_36
++    return-void
++.end method
++
+ 
+ # virtual methods
+ .method public onActivityResult(IILandroid/content/Intent;)V
+@@ -1607,7 +1670,7 @@
+     :cond_202
+     check-cast v0, Landroidx/preference/PreferenceCategory;
+ 
+-    if-eqz v0, :cond_292
++    if-eqz v0, :cond_2b1
+ 
+     .line 502
+     iput-object v0, p0, Lcom/oneplus/camera/settings/SettingsFragment;->generalCategory:Landroidx/preference/PreferenceCategory;
+@@ -1657,9 +1720,34 @@
+ 
+     move-result-object v1
+ 
+-    if-eqz v1, :cond_23d
++    if-nez v1, :cond_250
++
++    new-instance v1, Landroidx/preference/SwitchPreference;
++
++    invoke-virtual {v0}, Landroidx/preference/PreferenceCategory;->getContext()Landroid/content/Context;
++
++    move-result-object v5
++
++    invoke-direct {v1, v5}, Landroidx/preference/SwitchPreference;-><init>(Landroid/content/Context;)V
++
++    const-string v5, "IsDistortionCorrectionEnabled"
++
++    invoke-virtual {v1, v5}, Landroidx/preference/Preference;->setKey(Ljava/lang/String;)V
++
++    const v5, 0x7f1201be
++
++    invoke-virtual {v1, v5}, Landroidx/preference/Preference;->setTitle(I)V
++
++    sget-object v5, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
++
++    invoke-virtual {v1, v5}, Landroidx/preference/Preference;->setDefaultValue(Ljava/lang/Object;)V
++
++    invoke-static {v0, v1}, Lcom/oneplus/camera/settings/SettingsFragment;->portPlaceDistortion(Landroidx/preference/PreferenceCategory;Landroidx/preference/Preference;)V
++
++    invoke-virtual {v0, v1}, Landroidx/preference/PreferenceCategory;->addPreference(Landroidx/preference/Preference;)Z
+ 
+     .line 526
++    :cond_250
+     new-instance v5, Lcom/oneplus/camera/settings/SettingsFragment$onPreferenceLoaded$$inlined$let$lambda$9;
+ 
+     invoke-direct {v5, p0}, Lcom/oneplus/camera/settings/SettingsFragment$onPreferenceLoaded$$inlined$let$lambda$9;-><init>(Lcom/oneplus/camera/settings/SettingsFragment;)V
+@@ -1671,7 +1759,6 @@
+     .line 534
+     sget-object v1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+ 
+-    :cond_23d
+     const v1, 0x7f12017c
+ 
+     .line 536
+@@ -1685,7 +1772,7 @@
+ 
+     move-result-object v1
+ 
+-    if-eqz v1, :cond_267
++    if-eqz v1, :cond_286
+ 
+     .line 537
+     new-instance v5, Lcom/oneplus/camera/settings/SettingsFragment$onPreferenceLoaded$$inlined$let$lambda$10;
+@@ -1707,16 +1794,16 @@
+ 
+     move-result v5
+ 
+-    if-eqz v5, :cond_265
++    if-eqz v5, :cond_284
+ 
+     .line 547
+     invoke-virtual {v0, v1}, Landroidx/preference/PreferenceCategory;->removePreference(Landroidx/preference/Preference;)Z
+ 
+     .line 548
+-    :cond_265
++    :cond_284
+     sget-object v1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+ 
+-    :cond_267
++    :cond_286
+     const v1, 0x7f120187
+ 
+     .line 551
+@@ -1730,9 +1817,9 @@
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_292
+-
+-    if-eqz v0, :cond_28a
++    if-eqz v0, :cond_2b1
++
++    if-eqz v0, :cond_2a9
+ 
+     .line 552
+     move-object v1, v0
+@@ -1753,10 +1840,10 @@
+     .line 562
+     sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+ 
+-    goto :goto_292
++    goto :goto_2b1
+ 
+     .line 552
+-    :cond_28a
++    :cond_2a9
+     new-instance p0, Lkotlin/TypeCastException;
+ 
+     const-string p1, "null cannot be cast to non-null type androidx.preference.SwitchPreference"
+@@ -1765,8 +1852,8 @@
+ 
+     throw p0
+ 
+-    :cond_292
+-    :goto_292
++    :cond_2b1
++    :goto_2b1
+     const-string v0, "WatermarkPreferenceScreen"
+ 
+     .line 566
+@@ -1778,14 +1865,14 @@
+ 
+     instance-of v1, v0, Landroidx/preference/PreferenceScreen;
+ 
+-    if-nez v1, :cond_29f
++    if-nez v1, :cond_2be
+ 
+     move-object v0, v3
+ 
+-    :cond_29f
++    :cond_2be
+     check-cast v0, Landroidx/preference/PreferenceScreen;
+ 
+-    if-eqz v0, :cond_2cd
++    if-eqz v0, :cond_2ec
+ 
+     .line 567
+     sget-object v1, Lcom/oneplus/base/HardwarePlatform;->Companion:Lcom/oneplus/base/HardwarePlatform$Companion;
+@@ -1804,7 +1891,7 @@
+ 
+     move-result v5
+ 
+-    if-lt v1, v5, :cond_2bf
++    if-lt v1, v5, :cond_2de
+ 
+     const v1, 0x7f1201bb
+ 
+@@ -1815,9 +1902,9 @@
+ 
+     check-cast v1, Ljava/lang/CharSequence;
+ 
+-    goto :goto_2c8
+-
+-    :cond_2bf
++    goto :goto_2e7
++
++    :cond_2de
+     const v1, 0x7f1201ba
+ 
+     .line 570
+@@ -1828,13 +1915,13 @@
+     check-cast v1, Ljava/lang/CharSequence;
+ 
+     .line 567
+-    :goto_2c8
++    :goto_2e7
+     invoke-virtual {v0, v1}, Landroidx/preference/PreferenceScreen;->setSummary(Ljava/lang/CharSequence;)V
+ 
+     .line 571
+     sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+ 
+-    :cond_2cd
++    :cond_2ec
+     const-string v0, "AboutPreferenceScreen"
+ 
+     .line 574
+@@ -1846,56 +1933,56 @@
+ 
+     instance-of v1, v0, Landroidx/preference/PreferenceScreen;
+ 
+-    if-nez v1, :cond_2da
++    if-nez v1, :cond_2f9
+ 
+     move-object v0, v3
+ 
+-    :cond_2da
++    :cond_2f9
+     check-cast v0, Landroidx/preference/PreferenceScreen;
+ 
+-    if-eqz v0, :cond_312
++    if-eqz v0, :cond_331
+ 
+     .line 578
+-    :try_start_2de
++    :try_start_2fd
+     invoke-virtual {p0}, Lcom/oneplus/camera/settings/SettingsFragment;->getContext()Landroid/content/Context;
+ 
+     move-result-object v1
+ 
+-    if-eqz v1, :cond_2ff
++    if-eqz v1, :cond_31e
+ 
+     invoke-virtual {v1}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+ 
+     move-result-object v1
+ 
+-    if-eqz v1, :cond_2ff
++    if-eqz v1, :cond_31e
+ 
+     .line 579
+     invoke-virtual {p0}, Lcom/oneplus/camera/settings/SettingsFragment;->getContext()Landroid/content/Context;
+ 
+     move-result-object v5
+ 
+-    if-eqz v5, :cond_2ff
++    if-eqz v5, :cond_31e
+ 
+     invoke-virtual {v5}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+ 
+     move-result-object v5
+ 
+-    if-eqz v5, :cond_2ff
++    if-eqz v5, :cond_31e
+ 
+     invoke-virtual {v5, v1, v4}, Landroid/content/pm/PackageManager;->getPackageInfo(Ljava/lang/String;I)Landroid/content/pm/PackageInfo;
+ 
+     move-result-object v1
+ 
+-    if-eqz v1, :cond_2ff
++    if-eqz v1, :cond_31e
+ 
+     iget-object v1, v1, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
+ 
+-    goto :goto_300
+-
+-    :cond_2ff
++    goto :goto_31f
++
++    :cond_31e
+     move-object v1, v3
+ 
+-    :goto_300
++    :goto_31f
+     const v5, 0x7f12015b
+ 
+     new-array v6, v2, [Ljava/lang/Object;
+@@ -1910,20 +1997,20 @@
+     check-cast v1, Ljava/lang/CharSequence;
+ 
+     invoke-virtual {v0, v1}, Landroidx/preference/PreferenceScreen;->setSummary(Ljava/lang/CharSequence;)V
+-    :try_end_310
+-    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_2de .. :try_end_310} :catch_310
++    :try_end_32f
++    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_2fd .. :try_end_32f} :catch_32f
+ 
+     .line 585
+-    :catch_310
++    :catch_32f
+     sget-object v0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+ 
+     .line 588
+-    :cond_312
++    :cond_331
+     invoke-virtual {p0}, Lcom/oneplus/camera/settings/SettingsFragment;->getArguments()Landroid/os/Bundle;
+ 
+     move-result-object v0
+ 
+-    if-eqz v0, :cond_32b
++    if-eqz v0, :cond_34a
+ 
+     const-string v1, "isDebugMode"
+ 
+@@ -1932,7 +2019,7 @@
+ 
+     move-result v1
+ 
+-    if-nez v1, :cond_32a
++    if-nez v1, :cond_349
+ 
+     const-string v1, "isFactoryMode"
+ 
+@@ -1940,18 +2027,18 @@
+ 
+     move-result v0
+ 
+-    if-eqz v0, :cond_329
+-
+-    goto :goto_32a
+-
+-    :cond_329
++    if-eqz v0, :cond_348
++
++    goto :goto_349
++
++    :cond_348
+     move v2, v4
+ 
+-    :cond_32a
+-    :goto_32a
++    :cond_349
++    :goto_349
+     move v4, v2
+ 
+-    :cond_32b
++    :cond_34a
+     const-string v0, "Debug"
+ 
+     .line 591
+@@ -1963,19 +2050,19 @@
+ 
+     instance-of v1, v0, Landroidx/preference/PreferenceCategory;
+ 
+-    if-nez v1, :cond_338
+-
+-    goto :goto_339
+-
+-    :cond_338
++    if-nez v1, :cond_357
++
++    goto :goto_358
++
++    :cond_357
+     move-object v3, v0
+ 
+-    :goto_339
++    :goto_358
+     check-cast v3, Landroidx/preference/PreferenceCategory;
+ 
+-    if-nez v4, :cond_349
+-
+-    if-eqz v3, :cond_349
++    if-nez v4, :cond_368
++
++    if-eqz v3, :cond_368
+ 
+     .line 595
+     move-object v0, v3
+@@ -1988,10 +2075,10 @@
+ 
+     invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+ 
+-    :cond_349
+-    if-eqz v4, :cond_38f
+-
+-    if-eqz v3, :cond_38f
++    :cond_368
++    if-eqz v4, :cond_3ae
++
++    if-eqz v3, :cond_3ae
+ 
+     const-string p1, "EditFeatures"
+ 
+@@ -2002,7 +2089,7 @@
+ 
+     move-result-object p1
+ 
+-    if-eqz p1, :cond_363
++    if-eqz p1, :cond_382
+ 
+     .line 603
+     new-instance v0, Lcom/oneplus/camera/settings/SettingsFragment$onPreferenceLoaded$$inlined$let$lambda$12;
+@@ -2016,7 +2103,7 @@
+     .line 607
+     sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+ 
+-    :cond_363
++    :cond_382
+     const-string p1, "Restart"
+ 
+     .line 608
+@@ -2026,7 +2113,7 @@
+ 
+     move-result-object p1
+ 
+-    if-eqz p1, :cond_379
++    if-eqz p1, :cond_398
+ 
+     .line 609
+     new-instance v0, Lcom/oneplus/camera/settings/SettingsFragment$onPreferenceLoaded$$inlined$let$lambda$13;
+@@ -2040,7 +2127,7 @@
+     .line 618
+     sget-object p1, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+ 
+-    :cond_379
++    :cond_398
+     const-string p1, "RestartProcess"
+ 
+     .line 619
+@@ -2050,7 +2137,7 @@
+ 
+     move-result-object p1
+ 
+-    if-eqz p1, :cond_38f
++    if-eqz p1, :cond_3ae
+ 
+     .line 620
+     new-instance v0, Lcom/oneplus/camera/settings/SettingsFragment$onPreferenceLoaded$$inlined$let$lambda$14;
+@@ -2064,7 +2151,7 @@
+     .line 629
+     sget-object p0, Lkotlin/Unit;->INSTANCE:Lkotlin/Unit;
+ 
+-    :cond_38f
++    :cond_3ae
+     return-void
+ .end method
+ 

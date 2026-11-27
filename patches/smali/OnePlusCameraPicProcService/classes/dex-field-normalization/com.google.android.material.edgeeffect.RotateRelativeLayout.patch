@@ -1,0 +1,11 @@
+--- a/com/google/android/material/edgeeffect/RotateRelativeLayout.smali
++++ b/com/google/android/material/edgeeffect/RotateRelativeLayout.smali
+@@ -7,7 +7,7 @@
+ 
+ 
+ # static fields
+-.field private static final ENABLE_LOG:Z = false
++.field private static final ENABLE_LOG:Z
+ 
+ .field private static final TAG:Ljava/lang/String;
+ 
