@@ -73,7 +73,7 @@ operation verification. The main and PicProc manifests omit the library
 registration, both main DEX hashes are preserved, and the hidden API
 whitelist stays in the module.
 
-The artifact to validate is `dist/OPCamera-v1.0.2-oos-official-only-test.zip`.
+The artifact to validate is `dist/OPCamera-v1.0.2-8T-9R.zip`.
 It is 207,799,440 bytes with SHA-256
 `f025cb2d76923145ebb2eefee6f95105b72d435e7dbafe6caf153058249c3793`.
 All 77 payload checksums passed. Each of its three APKs passed zipalign

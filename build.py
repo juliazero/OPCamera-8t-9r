@@ -182,7 +182,7 @@ def main():
     parser.add_argument("--stock",type=Path,default=ROOT/".work"/"oxygenos-files",help="Cache for verified extracted files")
     parser.add_argument("--cache",type=Path,default=ROOT/".work"/"oos603",help="Cache for verified OTA operations")
     parser.add_argument("--offline",action="store_true",help="Disable all downloads; use a local ZIP or a populated stock cache")
-    parser.add_argument("--output",type=Path,default=ROOT/"dist"/"OPCamera-v1.0.2-oos-official-only-test.zip")
+    parser.add_argument("--output",type=Path,default=ROOT/"dist"/"OPCamera-v1.0.2-8T-9R.zip")
     parser.add_argument("--signing-key",type=Path,help="Existing PKCS12 key with alias opcamera")
     parser.add_argument("--signing-password-file",type=Path,help="Password file for the existing PKCS12 key")
     parser.add_argument("--jdk",type=Path)

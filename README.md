@@ -27,7 +27,7 @@ Add `--offline` to use cached or locally supplied tools with the local
 ZIP. A complete extracted cache also supports `--offline` on its own.
 Use `--help` for tool paths, signing options and an alternative output path.
 
-Output is `dist/OPCamera-v1.0.2-oos-official-only-test.zip`. Keep the
+Output is `dist/OPCamera-v1.0.2-8T-9R.zip`. Keep the
 local signing key in `.keys/` for future APK updates. To upgrade an
 existing installation, use its original signing key.
 
