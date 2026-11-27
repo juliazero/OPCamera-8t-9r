@@ -1,0 +1,16 @@
+--- a/cs.smali
++++ b/cs.smali
+@@ -4,11 +4,11 @@
+ 
+ 
+ # static fields
+-.field public static volatile a:Lcs; = null
++.field public static volatile a:Lcs;
+ 
+ .field static final b:Lcs;
+ 
+-.field private static volatile c:Z = false
++.field private static volatile c:Z
+ 
+ .field private static volatile d:Lcs;
+ 

@@ -1,0 +1,11 @@
+--- a/co/polarr/renderer/o/n.smali
++++ b/co/polarr/renderer/o/n.smali
+@@ -6,7 +6,7 @@
+ # static fields
+ .field public static final TAG:Ljava/lang/String; = "Polarr"
+ 
+-.field private static a:Z = false
++.field private static a:Z
+ 
+ 
+ # direct methods

@@ -1,0 +1,11 @@
+--- a/com/oneplus/performance/starter/utils/DispatcherLog.smali
++++ b/com/oneplus/performance/starter/utils/DispatcherLog.smali
+@@ -4,7 +4,7 @@
+ 
+ 
+ # static fields
+-.field private static sDebug:Z = false
++.field private static sDebug:Z
+ 
+ 
+ # direct methods

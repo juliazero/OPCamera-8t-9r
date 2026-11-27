@@ -1,0 +1,11 @@
+--- a/com/oplus/favorite/OplusFavoriteCallback.smali
++++ b/com/oplus/favorite/OplusFavoriteCallback.smali
+@@ -6,7 +6,7 @@
+ 
+ 
+ # static fields
+-.field protected static final DBG:Z = false
++.field protected static final DBG:Z
+ 
+ 
+ # instance fields

@@ -1,0 +1,11 @@
+--- a/com/oplus/shield/utils/PLog.smali
++++ b/com/oplus/shield/utils/PLog.smali
+@@ -14,7 +14,7 @@
+ # static fields
+ .field private static final LOG_PROPERTY:Ljava/lang/String; = "persist.sys.assert.panic"
+ 
+-.field private static mIsDebug:Z = false
++.field private static mIsDebug:Z
+ 
+ 
+ # direct methods

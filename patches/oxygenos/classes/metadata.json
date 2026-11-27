@@ -1,0 +1,72 @@
+{
+  "input_sha256": "503cca0e387cadff02978e1b5647d4e5e3e4287876510e829639f404649355ad",
+  "files": [
+    {
+      "path": "androidx/appcompat/widget/VectorEnabledTintResources.smali",
+      "input_sha256": "479efa020152832f681f61ae2ab4807ae30959b36191e76f091864905b586b58",
+      "output_sha256": "98b0f9cc574284138e73d20fb63178d5bc0094c5039fd126afae751b0a1d4256",
+      "patch": "patches/oxygenos/classes/androidx.appcompat.widget.VectorEnabledTintResources.patch"
+    },
+    {
+      "path": "androidx/core/graphics/TypefaceCompatApi21Impl.smali",
+      "input_sha256": "a23cbd1ee0c828ed82000f6daa37907a0d38f17bcffa64d42c7469e54d01419a",
+      "output_sha256": "c73d6dda0b9874d12188f9c9c8e39e1f80b09e03f6348f59fa4433a4d5f90fd1",
+      "patch": "patches/oxygenos/classes/androidx.core.graphics.TypefaceCompatApi21Impl.patch"
+    },
+    {
+      "path": "androidx/core/view/KeyEventDispatcher.smali",
+      "input_sha256": "63d2627857669d14f68d4eebb560ac8542ad53cf0598f750ff9726a95babe943",
+      "output_sha256": "aa690174cbb5bd334fa85055cf4705e0289fbcc7aab9109b031155f6e2189dd0",
+      "patch": "patches/oxygenos/classes/androidx.core.view.KeyEventDispatcher.patch"
+    },
+    {
+      "path": "androidx/recyclerview/widget/DefaultItemAnimator.smali",
+      "input_sha256": "fb034d39f1fce965316771c19242bc3a44acea18b3ae6d4e2df1d8bc99607922",
+      "output_sha256": "fd25d479e44d78be3f51a729c814cdff4ad61e268691085a92293ea5dee4f0e1",
+      "patch": "patches/oxygenos/classes/androidx.recyclerview.widget.DefaultItemAnimator.patch"
+    },
+    {
+      "path": "androidx/recyclerview/widget/ViewInfoStore.smali",
+      "input_sha256": "a4001b0dd3afd0364129ee6ad4fe730cca6fb2e579d3a88d0c4f1a6daebef0c9",
+      "output_sha256": "a8983dc647889576d1447d4377743a860c26e7adf5cb8ae8e44473bfc2e0be8c",
+      "patch": "patches/oxygenos/classes/androidx.recyclerview.widget.ViewInfoStore.patch"
+    },
+    {
+      "path": "androidx/viewpager/widget/ViewPager.smali",
+      "input_sha256": "a53e01f020869f27f64fd351737bdadca682c2ac066045dea90bbf1026fb961a",
+      "output_sha256": "075446cc3bb24f2ec7a7c6a0db18aaaca530a829c5e946fe1d7f995a0eb7c513",
+      "patch": "patches/oxygenos/classes/androidx.viewpager.widget.ViewPager.patch"
+    },
+    {
+      "path": "co/polarr/renderer/o/n.smali",
+      "input_sha256": "4f1b54b3f8d532e8758a9a9b9c428b1df730cc3d921e7f98db0257ae06d3a985",
+      "output_sha256": "4cddd48e3caf6ced875f2ba637bd0b353b4e16632867979caf24e31376a03ed2",
+      "patch": "patches/oxygenos/classes/co.polarr.renderer.o.n.patch"
+    },
+    {
+      "path": "com/google/android/material/edgeeffect/RotateRelativeLayout.smali",
+      "input_sha256": "164df2d8af80be31c1aaa6c1ace802a3ca9346d12f6404bab14e23b239b85529",
+      "output_sha256": "9ac2d160e85ab82ade899c55f8d2ef3cffabfaedc742a04252209e383a98e3de",
+      "patch": "patches/oxygenos/classes/com.google.android.material.edgeeffect.RotateRelativeLayout.patch"
+    },
+    {
+      "path": "com/google/android/material/internal/MultiCollapsingHelper.smali",
+      "input_sha256": "f41b9b60db0f3e32b335e18e4c76dd0a528121872ad05de81b59c7159d264fb8",
+      "output_sha256": "c8217221647101954ce7cc86205a326a3858f27f36ca3f3bf97afecffcf8f7f7",
+      "patch": "patches/oxygenos/classes/com.google.android.material.internal.MultiCollapsingHelper.patch"
+    },
+    {
+      "path": "com/oneplus/camera/hardware/OPCameraManager.smali",
+      "input_sha256": "93471d1fc588be8741ac2012d3360426c614fd3f6e19cba60c67fb814c0fe7a5",
+      "output_sha256": "b8f63720e21ec44a597bfac6bf233ca9d255fc63a619852776617bdd53c616fd",
+      "patch": "patches/oxygenos/classes/com.oneplus.camera.hardware.OPCameraManager.patch"
+    },
+    {
+      "path": "cs.smali",
+      "input_sha256": "3de300da312c040ac070bbb07224d3142a75507b9dccf835a78b53ea56475551",
+      "output_sha256": "525f0878acbfd81d37c31b99fff6a0d5c0538765f3cc09324393e0ecb556f606",
+      "patch": "patches/oxygenos/classes/cs.patch"
+    }
+  ],
+  "intermediate_reference_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa"
+}

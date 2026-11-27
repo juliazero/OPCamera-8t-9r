@@ -1,0 +1,11 @@
+--- a/com/oneplus/widget/RotateFrameLayout.smali
++++ b/com/oneplus/widget/RotateFrameLayout.smali
+@@ -100,7 +100,7 @@
+ # static fields
+ .field public static final Companion:Lcom/oneplus/widget/RotateFrameLayout$Companion;
+ 
+-.field private static final ENABLE_LOG:Z = false
++.field private static final ENABLE_LOG:Z
+ 
+ .field private static final TAG:Ljava/lang/String;
+ 

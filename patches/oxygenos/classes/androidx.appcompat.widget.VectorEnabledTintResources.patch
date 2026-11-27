@@ -1,0 +1,11 @@
+--- a/androidx/appcompat/widget/VectorEnabledTintResources.smali
++++ b/androidx/appcompat/widget/VectorEnabledTintResources.smali
+@@ -6,7 +6,7 @@
+ # static fields
+ .field public static final MAX_SDK_WHERE_REQUIRED:I = 0x14
+ 
+-.field private static sCompatVectorFromResourcesEnabled:Z = false
++.field private static sCompatVectorFromResourcesEnabled:Z
+ 
+ 
+ # instance fields

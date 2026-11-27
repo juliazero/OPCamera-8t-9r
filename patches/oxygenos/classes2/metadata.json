@@ -1,0 +1,60 @@
+{
+  "input_sha256": "b3137990574a091bf501a36e2615668f3b7d372f41855d6092f5c68626510f99",
+  "files": [
+    {
+      "path": "com/oneplus/media/BitmapPool.smali",
+      "input_sha256": "9ffe459f9cecb201a16fe969ebcbbd0ed3a7d6708d032187de04fe0d25b5f3ac",
+      "output_sha256": "b22dbf884c13d212d7070e63f9bfa58bbfdd93f594c86fb0d7787b9cb4190e33",
+      "patch": "patches/oxygenos/classes2/com.oneplus.media.BitmapPool.patch"
+    },
+    {
+      "path": "com/oneplus/performance/starter/utils/DispatcherLog.smali",
+      "input_sha256": "492753c6f3390d914862fec4b0d43df6909437109ef25b8f32dc55f47235e17e",
+      "output_sha256": "2baaefc8b3f30a355edbdc114b7a15b6a482d00505fbca87b6bdb32d36c9dab7",
+      "patch": "patches/oxygenos/classes2/com.oneplus.performance.starter.utils.DispatcherLog.patch"
+    },
+    {
+      "path": "com/oneplus/threading/Dispatcher.smali",
+      "input_sha256": "8bb0689ca38d5e6396b14bb3d0913e12b8f32c693714f8286e26a5fc0ad26b6f",
+      "output_sha256": "6f5ea1d4612aea881e072491c1215ae94115e9148590bceb8d5c999a05fa60c6",
+      "patch": "patches/oxygenos/classes2/com.oneplus.threading.Dispatcher.patch"
+    },
+    {
+      "path": "com/oneplus/utils/Utils.smali",
+      "input_sha256": "c068564eee01604b743211eeea4f3c2ff2aa796d79a412f725ff0f026fe4db19",
+      "output_sha256": "0c5106e2fff2f04a14c8e990b3ebdbf27f6c6188b4a1799e0a5712c11acdaef4",
+      "patch": "patches/oxygenos/classes2/com.oneplus.utils.Utils.patch"
+    },
+    {
+      "path": "com/oneplus/widget/RotateFrameLayout.smali",
+      "input_sha256": "5acaad8741753e7a2835b108b00b8903d539f1e0f3bd161ad3ff90db7f1246af",
+      "output_sha256": "b3135e448028d4b58f8d69ebccd694a9a6d4fdd6e311c387587f9ab238bf5144",
+      "patch": "patches/oxygenos/classes2/com.oneplus.widget.RotateFrameLayout.patch"
+    },
+    {
+      "path": "com/oneplus/widget/RotateRelativeLayout.smali",
+      "input_sha256": "0d3eeb3ab3afe17401e556da913bd3a71a15035128ce2cc219c2d31762206d46",
+      "output_sha256": "da074c878cd22480002412a864f5e3844cf9d3090a95ba602bdd49bebd495631",
+      "patch": "patches/oxygenos/classes2/com.oneplus.widget.RotateRelativeLayout.patch"
+    },
+    {
+      "path": "com/oplus/favorite/OplusFavoriteCallback.smali",
+      "input_sha256": "039c1778fc0e68ce490783cdfb84b554e431e9f4cf600f16d9c91fffafa6c814",
+      "output_sha256": "3e002a2b79bb2a1ad52822f3df8c5cb988d4531dbe6b73a0cd57d3b5a6a02b6b",
+      "patch": "patches/oxygenos/classes2/com.oplus.favorite.OplusFavoriteCallback.patch"
+    },
+    {
+      "path": "com/oplus/shield/utils/PLog.smali",
+      "input_sha256": "cf4602a03b34924069df996ad8635fcbcf33248d7071141ca463a2f3a3b16bd0",
+      "output_sha256": "c0703374a81ca33ea901e3de6701d7d7ccaaf2da748b30e035f537df079f30b6",
+      "patch": "patches/oxygenos/classes2/com.oplus.shield.utils.PLog.patch"
+    },
+    {
+      "path": "com/oplus/statistics/util/LogUtil.smali",
+      "input_sha256": "045dbe4a80e7dc8b446f59ed19a6472c8ec60a99986c74b7b8f5fac95b0bab9f",
+      "output_sha256": "63c1ecae7a77507366986a644112dc824063d9fcae9a18f038aee921028875c4",
+      "patch": "patches/oxygenos/classes2/com.oplus.statistics.util.LogUtil.patch"
+    }
+  ],
+  "intermediate_reference_sha256": "b72da21821ba36fc5ab30f0d3881f70da10793cec7d6a3df034a2e7de4ad50d8"
+}

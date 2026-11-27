@@ -1,0 +1,556 @@
+{
+  "name": "KB2003_14.0.0.603(EX01)",
+  "url": "https://gauss-opexcostmanual-sg.allawnofs.com/remove-321c974e5931c5438d3cf3b7104102ac/component-ota/24/10/09/c6654c8a15d7487bb5a5c87708ad46af.zip",
+  "zip_size": 5145580524,
+  "manifest_sha256": "15f7469401f1e6a86e169420a669b8b6aee52acce215eb7832aa98f5cb0e936b",
+  "files": [
+    {
+      "source": "system/system/framework/oplus-fwk.jar",
+      "missing": true,
+      "derp_sha256": "6e9a78abd83151df48d5438bf2602a96f7ec2c145b799278fda1f875fc7aafa6"
+    },
+    {
+      "source": "odm/lib64/hta_lib/libhta_hexagon_runtime.so",
+      "stock_path": "odm/lib64/hta_lib/libhta_hexagon_runtime.so",
+      "sha256": "5bab4c4a8c47570489389a3af2b039fe2771c142f152fa2e95817ac777f815b8",
+      "match": true,
+      "size": 7938896,
+      "derp_sha256": "5bab4c4a8c47570489389a3af2b039fe2771c142f152fa2e95817ac777f815b8"
+    },
+    {
+      "source": "odm/lib64/libaiboost.so",
+      "stock_path": "odm/lib64/libaiboost.so",
+      "sha256": "14cbb85902aebf1dd78fca46891d739fb4d25922f50ec1d9fab8b127cc7dad1c",
+      "match": false,
+      "size": 7528192,
+      "derp_sha256": "7f149f5d70229a8626888ee3032f0cf785bf7262d48566dca8ac5a65c77fc64a",
+      "compat_patch": "patches/oxygenos/native/libaiboost.so.json"
+    },
+    {
+      "source": "odm/lib64/libaiboost_hexagon.so",
+      "stock_path": "odm/lib64/libaiboost_hexagon.so",
+      "sha256": "fc93b873494bc606db204eaecc8e6435e557c4f4770a66b6e8c4fbf1d202b0b2",
+      "match": false,
+      "size": 101176,
+      "derp_sha256": "6a389e551fcd820e2df0a4167da79f0338404433ba20cc60e71de712907696ec",
+      "compat_patch": "patches/oxygenos/native/libaiboost_hexagon.so.json"
+    },
+    {
+      "source": "odm/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk_platform.so",
+      "stock_path": "odm/lib64/vendor.oplus.hardware.cammidasservice-V1-ndk_platform.so",
+      "sha256": "53bf191290c9018be4d921956fb196d4a600dc18e0bf3db1122eff9767207df2",
+      "match": true,
+      "size": 51288,
+      "derp_sha256": "53bf191290c9018be4d921956fb196d4a600dc18e0bf3db1122eff9767207df2"
+    },
+    {
+      "source": "product/etc/permissions/com.oneplus.camera.service.xml",
+      "derp_sha256": "c9b4b5c7701bc97fade722b8580b0ce64799389eeafdb4cfe69ea1049be9b61e",
+      "generated_config": "patches/oxygenos/config/com.oneplus.camera.service.xml"
+    },
+    {
+      "source": "product/etc/permissions/com.oneplus.camera.xml",
+      "derp_sha256": "a5536b0d922e866b5b6f168bfebd32aed5e7b07f3c005c05f652af6ebfd8aa40",
+      "generated_config": "patches/oxygenos/config/com.oneplus.camera.xml"
+    },
+    {
+      "source": "product/priv-app/OnePlusCamera/lib/arm64/libsnpe_dsp_v66_domains_v2_skel.so",
+      "stock_path": "my_product/priv-app/OnePlusCamera/lib/arm64/libsnpe_dsp_v66_domains_v2_skel.so",
+      "sha256": "4f2b7c5983a89be3ce1e031b402970bb653c79f1704850d1df47828e57e54d97",
+      "match": true,
+      "size": 1373234,
+      "derp_sha256": "4f2b7c5983a89be3ce1e031b402970bb653c79f1704850d1df47828e57e54d97"
+    },
+    {
+      "source": "vendor/etc/camera/depth.dlc",
+      "stock_path": "vendor/etc/camera/depth.dlc",
+      "sha256": "223d248d8a07d9641d203947a786030929e4e2865201e03d60d51066158e7975",
+      "match": true,
+      "size": 7388975,
+      "derp_sha256": "223d248d8a07d9641d203947a786030929e4e2865201e03d60d51066158e7975"
+    },
+    {
+      "source": "vendor/etc/camera/model.data",
+      "stock_path": "vendor/etc/camera/model.data",
+      "sha256": "f141c6ed9f322f2aad8e5da281047a6a71d956a70d8fa39f126bc5f3302b9e2d",
+      "match": true,
+      "size": 4603567,
+      "derp_sha256": "f141c6ed9f322f2aad8e5da281047a6a71d956a70d8fa39f126bc5f3302b9e2d"
+    },
+    {
+      "source": "vendor/etc/camera/segment.dlc",
+      "stock_path": "vendor/etc/camera/segment.dlc",
+      "sha256": "8895283e4b4be19152627d1794c09b38d4c3574525fba67a94d53fe093a91dfa",
+      "match": true,
+      "size": 2882845,
+      "derp_sha256": "8895283e4b4be19152627d1794c09b38d4c3574525fba67a94d53fe093a91dfa"
+    },
+    {
+      "source": "odm/lib/rfsa/adsp/hta_lib/libhta_dsp_skel.so",
+      "stock_path": "odm/lib/rfsa/adsp/hta_lib/libhta_dsp_skel.so",
+      "sha256": "d497a094cadc16016e5fc56d881c72f47a8852ef14ba65d38d4a2ceaf440acec",
+      "match": true,
+      "size": 190780,
+      "derp_sha256": "d497a094cadc16016e5fc56d881c72f47a8852ef14ba65d38d4a2ceaf440acec"
+    },
+    {
+      "source": "vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
+      "stock_path": "vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
+      "sha256": "0d86d3aaa2423260149e56bac1f36b5cf4dd0119ed43d6ab86298f4b1ddb51d1",
+      "match": true,
+      "size": 91544,
+      "derp_sha256": "0d86d3aaa2423260149e56bac1f36b5cf4dd0119ed43d6ab86298f4b1ddb51d1"
+    },
+    {
+      "source": "vendor/lib64/hw/camera.qcom.so",
+      "stock_path": "vendor/lib64/hw/camera.qcom.so",
+      "sha256": "aa046e52349c39823092549e8225f4d1e3e099fac71c9d0a713a24ea86206e05",
+      "match": true,
+      "size": 8905624,
+      "derp_sha256": "aa046e52349c39823092549e8225f4d1e3e099fac71c9d0a713a24ea86206e05"
+    },
+    {
+      "source": "vendor/lib64/hw/com.qti.chi.override.so",
+      "stock_path": "vendor/lib64/hw/com.qti.chi.override.so",
+      "sha256": "4e474286d43ee252298ccd712d0b20ae87d30614e5e706e72124b959bd31c0dd",
+      "match": false,
+      "size": 3848488,
+      "derp_sha256": "dc0d34dbf47df5426debccc62375ce104e6cb94c5c536433c848a1772ea2d9ec",
+      "compat_patch": "patches/oxygenos/native/com.qti.chi.override.so.json"
+    },
+    {
+      "source": "vendor/lib64/libAlgoProcess.so",
+      "stock_path": "vendor/lib64/libAlgoProcess.so",
+      "sha256": "d0f1f3264e599e9c5c2c58f74c47beba6061250f6717b84b340ccd927807ba0f",
+      "match": false,
+      "size": 1746056,
+      "derp_sha256": "d2493a45df26b9a3e99c3ad5c49372384e5287d921a301cae69b09605d137907"
+    },
+    {
+      "source": "vendor/lib64/libAncSegBaseSdk.so",
+      "stock_path": "vendor/lib64/libAncSegBaseSdk.so",
+      "sha256": "e846233b6eea04210177d44b9405dfbbe328d6be46302f897c07276f30fea1d3",
+      "match": true,
+      "size": 4487064,
+      "derp_sha256": "e846233b6eea04210177d44b9405dfbbe328d6be46302f897c07276f30fea1d3"
+    },
+    {
+      "source": "vendor/lib64/libFaceBeautyLiteCap.so",
+      "stock_path": "vendor/lib64/libFaceBeautyLiteCap.so",
+      "sha256": "bf728b04c7337fc1b3baa08349d3fbbd1644c508014afc4dc3b726efd5a4bfd3",
+      "match": true,
+      "size": 4008560,
+      "derp_sha256": "bf728b04c7337fc1b3baa08349d3fbbd1644c508014afc4dc3b726efd5a4bfd3"
+    },
+    {
+      "source": "vendor/lib64/libOPPO_Front_SCPortrait.so",
+      "stock_path": "vendor/lib64/libOPPO_Front_SCPortrait.so",
+      "sha256": "eedf26af983e4f3f94e8e4b134f56d121fc3d4bea22081cfcae9f4551562bcda",
+      "match": true,
+      "size": 12723656,
+      "derp_sha256": "eedf26af983e4f3f94e8e4b134f56d121fc3d4bea22081cfcae9f4551562bcda"
+    },
+    {
+      "source": "vendor/lib64/libOPPO_SCPortrait.so",
+      "stock_path": "vendor/lib64/libOPPO_SCPortrait.so",
+      "sha256": "eedf26af983e4f3f94e8e4b134f56d121fc3d4bea22081cfcae9f4551562bcda",
+      "match": true,
+      "size": 12723656,
+      "derp_sha256": "eedf26af983e4f3f94e8e4b134f56d121fc3d4bea22081cfcae9f4551562bcda"
+    },
+    {
+      "source": "vendor/lib64/libPlatformValidatorShared.so",
+      "stock_path": "vendor/lib64/libPlatformValidatorShared.so",
+      "sha256": "ddf7817e8ad5e6e8a613608ca73dbca07558385c267a0f0dc3d5200c5af084f2",
+      "match": true,
+      "size": 207888,
+      "derp_sha256": "ddf7817e8ad5e6e8a613608ca73dbca07558385c267a0f0dc3d5200c5af084f2"
+    },
+    {
+      "source": "vendor/lib64/libSNPE.so",
+      "stock_path": "vendor/lib64/libSNPE.so",
+      "sha256": "96c21bf93895afb1ba62416c4b7341439aeec679bfd81567bf8464ec5b5758fb",
+      "match": true,
+      "size": 7919568,
+      "derp_sha256": "96c21bf93895afb1ba62416c4b7341439aeec679bfd81567bf8464ec5b5758fb"
+    },
+    {
+      "source": "vendor/lib64/libSonyIMX471RmscLibrary.so",
+      "stock_path": "vendor/lib64/libSonyIMX471RmscLibrary.so",
+      "sha256": "0263a10f224b9dd37a98523496bc17f286fdf6603bf8039ffefd31a60c8c284d",
+      "match": true,
+      "size": 75616,
+      "derp_sha256": "0263a10f224b9dd37a98523496bc17f286fdf6603bf8039ffefd31a60c8c284d"
+    },
+    {
+      "source": "vendor/lib64/libSuperSensor.so",
+      "stock_path": "vendor/lib64/libSuperSensor.so",
+      "sha256": "8ac6f681a0bb8af878ef7818086efb91ca6feb9102890cab90dd921416161080",
+      "match": true,
+      "size": 484152,
+      "derp_sha256": "8ac6f681a0bb8af878ef7818086efb91ca6feb9102890cab90dd921416161080"
+    },
+    {
+      "source": "vendor/lib64/libSuperSensorFallback.so",
+      "stock_path": "vendor/lib64/libSuperSensorFallback.so",
+      "sha256": "3bab3bfbbe82204332ed16f7e3cf5c8d3af374092748a4c0de4548df567f6210",
+      "match": true,
+      "size": 1707568,
+      "derp_sha256": "3bab3bfbbe82204332ed16f7e3cf5c8d3af374092748a4c0de4548df567f6210"
+    },
+    {
+      "source": "vendor/lib64/libSuperSensorProcessor.so",
+      "stock_path": "vendor/lib64/libSuperSensorProcessor.so",
+      "sha256": "72d8c9dcff993486d190d075001f99a6d93a0c4ae44c581cb9ab9e7d7d2f50f0",
+      "match": true,
+      "size": 436184,
+      "derp_sha256": "72d8c9dcff993486d190d075001f99a6d93a0c4ae44c581cb9ab9e7d7d2f50f0"
+    },
+    {
+      "source": "vendor/lib64/libSuperSensorProcessorCWrapper.so",
+      "stock_path": "vendor/lib64/libSuperSensorProcessorCWrapper.so",
+      "sha256": "f1d83f832feab1ff2069bd1b20b8deb54fcd1828c3fd86dcbc30c7bf95c50822",
+      "match": true,
+      "size": 18176,
+      "derp_sha256": "f1d83f832feab1ff2069bd1b20b8deb54fcd1828c3fd86dcbc30c7bf95c50822"
+    },
+    {
+      "source": "vendor/lib64/libVDBlurless.so",
+      "stock_path": "vendor/lib64/libVDBlurless.so",
+      "sha256": "cbc441b32a004980b4a1cda36e6cdb10daca41df0a75e077fa00375dc9aa14c4",
+      "match": true,
+      "size": 2197496,
+      "derp_sha256": "cbc441b32a004980b4a1cda36e6cdb10daca41df0a75e077fa00375dc9aa14c4"
+    },
+    {
+      "source": "vendor/lib64/libVDDualCameraBlurlessAPI.so",
+      "stock_path": "vendor/lib64/libVDDualCameraBlurlessAPI.so",
+      "sha256": "a347eb4a138f0f5d09f6befcc21b319b7563b2bc0da8d46d06102ce036d73500",
+      "match": true,
+      "size": 2520792,
+      "derp_sha256": "a347eb4a138f0f5d09f6befcc21b319b7563b2bc0da8d46d06102ce036d73500"
+    },
+    {
+      "source": "vendor/lib64/libVDFusionBlurlessAPI_v2.so",
+      "stock_path": "vendor/lib64/libVDFusionBlurlessAPI_v2.so",
+      "sha256": "86b1670cfb6e873469074f14b82ed7fdd7901f714f5ad9d3b714e08bd09fa505",
+      "match": true,
+      "size": 2126072,
+      "derp_sha256": "86b1670cfb6e873469074f14b82ed7fdd7901f714f5ad9d3b714e08bd09fa505"
+    },
+    {
+      "source": "vendor/lib64/libVDSuperPhotoAPI.so",
+      "stock_path": "vendor/lib64/libVDSuperPhotoAPI.so",
+      "sha256": "9addf7139e2dddf7479a0167be1dbf69fa8aaf6f671cf6783dcb2b803c56cb7f",
+      "match": true,
+      "size": 3131848,
+      "derp_sha256": "9addf7139e2dddf7479a0167be1dbf69fa8aaf6f671cf6783dcb2b803c56cb7f"
+    },
+    {
+      "source": "vendor/lib64/lib_bokehlib.so",
+      "stock_path": "vendor/lib64/lib_bokehlib.so",
+      "sha256": "3b84b5a9619b6c37eed5996325bb7a8f8aa11644d020dcf6aceae225f9d9002f",
+      "match": true,
+      "size": 9498064,
+      "derp_sha256": "3b84b5a9619b6c37eed5996325bb7a8f8aa11644d020dcf6aceae225f9d9002f"
+    },
+    {
+      "source": "vendor/lib64/lib_oneplus_vivideffect.so",
+      "stock_path": "vendor/lib64/lib_oneplus_vivideffect.so",
+      "sha256": "44884baf2cc12039eae4c02a31451283a4ab1518137281345536f91ff3059213",
+      "match": true,
+      "size": 210904,
+      "derp_sha256": "44884baf2cc12039eae4c02a31451283a4ab1518137281345536f91ff3059213"
+    },
+    {
+      "source": "vendor/lib64/lib_oneplus_watermark.so",
+      "stock_path": "vendor/lib64/lib_oneplus_watermark.so",
+      "sha256": "b8ccf30f84301ef062509d198f3dca3deec2ff5b8d0b883ba5284b5987a5fa39",
+      "match": true,
+      "size": 9914776,
+      "derp_sha256": "b8ccf30f84301ef062509d198f3dca3deec2ff5b8d0b883ba5284b5987a5fa39"
+    },
+    {
+      "source": "vendor/lib64/libalCFR.so",
+      "stock_path": "vendor/lib64/libalCFR.so",
+      "sha256": "b3b3e96f0ec735626ca5dc64ccd300a760629396e6c47f95d9d52736a516186e",
+      "match": true,
+      "size": 620712,
+      "derp_sha256": "b3b3e96f0ec735626ca5dc64ccd300a760629396e6c47f95d9d52736a516186e"
+    },
+    {
+      "source": "vendor/lib64/libalCFRLV.so",
+      "stock_path": "vendor/lib64/libalCFRLV.so",
+      "sha256": "a5a876cf9a1759f4da5aac9e7fd9ddf17a449ce969a9c0c3bb4d3bd1b189c408",
+      "match": true,
+      "size": 583848,
+      "derp_sha256": "a5a876cf9a1759f4da5aac9e7fd9ddf17a449ce969a9c0c3bb4d3bd1b189c408"
+    },
+    {
+      "source": "vendor/lib64/libalCFRLV_dsp.so",
+      "stock_path": "vendor/lib64/libalCFRLV_dsp.so",
+      "sha256": "72d6ade06e83d911ac867a581c83009ec95220d38b2c023982ecac889e6bee50",
+      "match": true,
+      "size": 284504,
+      "derp_sha256": "72d6ade06e83d911ac867a581c83009ec95220d38b2c023982ecac889e6bee50"
+    },
+    {
+      "source": "vendor/lib64/libalHexController.so",
+      "stock_path": "vendor/lib64/libalHexController.so",
+      "sha256": "1b357d2587f9ae86fc5a6d93d01a149b0a9fb0150b184c88bba0a101de0c6536",
+      "match": true,
+      "size": 50872,
+      "derp_sha256": "1b357d2587f9ae86fc5a6d93d01a149b0a9fb0150b184c88bba0a101de0c6536"
+    },
+    {
+      "source": "vendor/lib64/libancbase_segbase.so",
+      "stock_path": "vendor/lib64/libancbase_segbase.so",
+      "sha256": "1774a2310142e8863c4d954c0ba07542e2546cc386816169c251341984254926",
+      "match": true,
+      "size": 13419152,
+      "derp_sha256": "1774a2310142e8863c4d954c0ba07542e2546cc386816169c251341984254926"
+    },
+    {
+      "source": "vendor/lib64/libaps_frame_registration.so",
+      "stock_path": "vendor/lib64/libaps_frame_registration.so",
+      "sha256": "eb628e48fb1679819aed0f6b012192c80556e2119685997caaf66ec598b10308",
+      "match": false,
+      "size": 229176,
+      "derp_sha256": "53f305b67f36bd68b9488950dc9ba3747275cc42bd01f8b076bfb11553f9a02c",
+      "compat_patch": "patches/oxygenos/native/libaps_frame_registration.so.json"
+    },
+    {
+      "source": "vendor/lib64/libapsdarksight.so",
+      "stock_path": "vendor/lib64/libapsdarksight.so",
+      "sha256": "c95e9a5da11fe24e612ff9d7c0587ff3b0298ce13203e3d08f00097146459f7c",
+      "match": true,
+      "size": 171560,
+      "derp_sha256": "c95e9a5da11fe24e612ff9d7c0587ff3b0298ce13203e3d08f00097146459f7c"
+    },
+    {
+      "source": "vendor/lib64/libapsexif.so",
+      "stock_path": "vendor/lib64/libapsexif.so",
+      "sha256": "9fd964a747b6ba40a03e17c998b6b92ace0e2d519976655e7b533a028614688d",
+      "match": true,
+      "size": 226440,
+      "derp_sha256": "9fd964a747b6ba40a03e17c998b6b92ace0e2d519976655e7b533a028614688d"
+    },
+    {
+      "source": "vendor/lib64/libapsjpeg.so",
+      "stock_path": "vendor/lib64/libapsjpeg.so",
+      "sha256": "1f6a06d27bec6afb858db91468a969a0940f12560b1ac01d94edf384975113d0",
+      "match": true,
+      "size": 356912,
+      "derp_sha256": "1f6a06d27bec6afb858db91468a969a0940f12560b1ac01d94edf384975113d0"
+    },
+    {
+      "source": "vendor/lib64/libc++_shared.so",
+      "stock_path": "vendor/lib64/libc++_shared.so",
+      "sha256": "cbf48c05fd429d280da9947a3e59623bc2918a4522e47335330b3fac8bc4c4e1",
+      "match": true,
+      "size": 1055016,
+      "derp_sha256": "cbf48c05fd429d280da9947a3e59623bc2918a4522e47335330b3fac8bc4c4e1"
+    },
+    {
+      "source": "vendor/lib64/libcvpcpuRev_skel.so",
+      "stock_path": "vendor/lib64/libcvpcpuRev_skel.so",
+      "sha256": "5226074801dad6d23921e4ca180c8ee206badd83fdbf5f121424a7819fba4ff2",
+      "match": true,
+      "size": 80848,
+      "derp_sha256": "5226074801dad6d23921e4ca180c8ee206badd83fdbf5f121424a7819fba4ff2"
+    },
+    {
+      "source": "vendor/lib64/libdualcam_image_optical_zoom.so",
+      "stock_path": "vendor/lib64/libdualcam_image_optical_zoom.so",
+      "sha256": "39afc0023af11893c2517caf28439c338190dbf11425a0ed5879a14c91f36fd7",
+      "match": true,
+      "size": 2955504,
+      "derp_sha256": "39afc0023af11893c2517caf28439c338190dbf11425a0ed5879a14c91f36fd7"
+    },
+    {
+      "source": "vendor/lib64/libdualcam_optical_zoom_control.so",
+      "stock_path": "vendor/lib64/libdualcam_optical_zoom_control.so",
+      "sha256": "f2131152623efb447718c4e2a4dd99c020c2e15d7863a01db2f7aa4b3ad26b91",
+      "match": true,
+      "size": 276560,
+      "derp_sha256": "f2131152623efb447718c4e2a4dd99c020c2e15d7863a01db2f7aa4b3ad26b91"
+    },
+    {
+      "source": "vendor/lib64/libmorpho_dcface.so",
+      "stock_path": "vendor/lib64/libmorpho_dcface.so",
+      "sha256": "831a09205e8e9c3c13bc0544d3123f90ca24b463ed72dbb679f665a2d53d86e9",
+      "match": true,
+      "size": 7060056,
+      "derp_sha256": "831a09205e8e9c3c13bc0544d3123f90ca24b463ed72dbb679f665a2d53d86e9"
+    },
+    {
+      "source": "vendor/lib64/libmorpho_image_refiner_deflicker.so",
+      "stock_path": "vendor/lib64/libmorpho_image_refiner_deflicker.so",
+      "sha256": "62992b87f444266b8c1d48b61ff46f2b912e4b6e3a8aedc3cf1db167cb6faaa6",
+      "match": true,
+      "size": 3875288,
+      "derp_sha256": "62992b87f444266b8c1d48b61ff46f2b912e4b6e3a8aedc3cf1db167cb6faaa6"
+    },
+    {
+      "source": "vendor/lib64/libnightvision.so",
+      "stock_path": "vendor/lib64/libnightvision.so",
+      "sha256": "835c5c767cf8dc72eedf6b42b60909be95700f71a66da590f5f2cd717c91e080",
+      "match": true,
+      "size": 7228552,
+      "derp_sha256": "835c5c767cf8dc72eedf6b42b60909be95700f71a66da590f5f2cd717c91e080"
+    },
+    {
+      "source": "vendor/lib64/libop-bokeh.so",
+      "stock_path": "vendor/lib64/libop-bokeh.so",
+      "sha256": "79098351dee0b50afca90739ce19f9653ba47ae9fa407dedab06d6c2dbf9b9d3",
+      "match": true,
+      "size": 862840,
+      "derp_sha256": "79098351dee0b50afca90739ce19f9653ba47ae9fa407dedab06d6c2dbf9b9d3"
+    },
+    {
+      "source": "vendor/lib64/libsnpe_adsp.so",
+      "stock_path": "vendor/lib64/libsnpe_adsp.so",
+      "sha256": "5a988c593cc3f09d064d88792e44a44d18d4130dd603a466df84c64cd1e51ee5",
+      "match": true,
+      "size": 17616,
+      "derp_sha256": "5a988c593cc3f09d064d88792e44a44d18d4130dd603a466df84c64cd1e51ee5"
+    },
+    {
+      "source": "vendor/lib64/libsnpe_dsp_domains.so",
+      "stock_path": "vendor/lib64/libsnpe_dsp_domains.so",
+      "sha256": "3a4704a02c3fc3a049afac39806e02b64fe99871bf6d3136a6c1b706fc3e4739",
+      "match": true,
+      "size": 17640,
+      "derp_sha256": "3a4704a02c3fc3a049afac39806e02b64fe99871bf6d3136a6c1b706fc3e4739"
+    },
+    {
+      "source": "vendor/lib64/libsnpe_dsp_domains_v2.so",
+      "stock_path": "vendor/lib64/libsnpe_dsp_domains_v2.so",
+      "sha256": "9cd128e9f171e8a1d59ff02f33c19af6bb98cb320d8dcee2668319eec9169dcf",
+      "match": true,
+      "size": 21632,
+      "derp_sha256": "9cd128e9f171e8a1d59ff02f33c19af6bb98cb320d8dcee2668319eec9169dcf"
+    },
+    {
+      "source": "vendor/lib64/libsnpe_loader.so",
+      "stock_path": "vendor/lib64/libsnpe_loader.so",
+      "sha256": "33268cc7f16f2604eb6317a083b287a6d87c49eedae7e0c66af8040c2997ffe3",
+      "match": true,
+      "size": 47232,
+      "derp_sha256": "33268cc7f16f2604eb6317a083b287a6d87c49eedae7e0c66af8040c2997ffe3"
+    },
+    {
+      "source": "vendor/lib64/libstblur_capture_api.so",
+      "stock_path": "vendor/lib64/libstblur_capture_api.so",
+      "sha256": "b6861fd55d0e0009c1480a002465617852103d123e810683d55dcd73d3405d11",
+      "match": false,
+      "size": 36761168,
+      "derp_sha256": "d1943c8087bc1de12120b4dec7c6fb1dfe1196fde785a689522c81433544fc1c"
+    },
+    {
+      "source": "vendor/lib64/libstdc++_vendor.so",
+      "stock_path": "vendor/lib64/libstdc++.so",
+      "sha256": "fd016cc755b7b86a9130ff318fdf8f704e2d4871abf705fdba210fa0aacf78df",
+      "match": false,
+      "size": 19448,
+      "derp_sha256": "00946e2e7b747e6d578fe4e8a17451eef875ea7579c0a1714f04acb5a38ea8d9"
+    },
+    {
+      "source": "vendor/lib64/libsymphony-cpu.so",
+      "stock_path": "vendor/lib64/libsymphony-cpu.so",
+      "sha256": "42af709f7e21aae6611142feed95abbc4a8a1bf0791208a1b9648a53c162f8fb",
+      "match": true,
+      "size": 563320,
+      "derp_sha256": "42af709f7e21aae6611142feed95abbc4a8a1bf0791208a1b9648a53c162f8fb"
+    },
+    {
+      "source": "vendor/lib64/libsymphonypower.so",
+      "stock_path": "vendor/lib64/libsymphonypower.so",
+      "sha256": "9f324e91ddf185a62a6d7214846de9f1ae0d3ff4f195377c0751931664693cb5",
+      "match": true,
+      "size": 59368,
+      "derp_sha256": "9f324e91ddf185a62a6d7214846de9f1ae0d3ff4f195377c0751931664693cb5"
+    },
+    {
+      "source": "vendor/lib64/libtriplecam_image_optical_zoom.so",
+      "stock_path": "vendor/lib64/libtriplecam_image_optical_zoom.so",
+      "sha256": "deef4c7d05fcaa85cc79a970a565696ee24c6e64058b3227094f19973798f9d4",
+      "match": true,
+      "size": 3061992,
+      "derp_sha256": "deef4c7d05fcaa85cc79a970a565696ee24c6e64058b3227094f19973798f9d4"
+    },
+    {
+      "source": "vendor/lib64/libyuv2.so",
+      "stock_path": "vendor/lib64/libyuv2.so",
+      "sha256": "8d19d86f3b389a5a663cdbd96624fa66da993823263a8c7086c40795a92dfa23",
+      "match": false,
+      "size": 341920,
+      "derp_sha256": "c7141979d2c9f6c548ed7082e1d938b1e24f5ea797a92c968475c5bc39f26038",
+      "compat_patch": "patches/oxygenos/native/libyuv2.so.json"
+    },
+    {
+      "source": "vendor/lib64/camera/components/com.oneplus.node.preview.so",
+      "stock_path": "vendor/lib64/camera/components/com.oneplus.node.preview.so",
+      "sha256": "b56588852b37e9719de0e6299885aca7eb55f7a56f38af163f0364748fd9260a",
+      "match": true,
+      "size": 87448,
+      "derp_sha256": "b56588852b37e9719de0e6299885aca7eb55f7a56f38af163f0364748fd9260a"
+    },
+    {
+      "source": "vendor/lib/rfsa/adsp/libarcsoft_hdrplus_hvx_skel.so",
+      "stock_path": "vendor/lib/rfsa/adsp/libarcsoft_hdrplus_hvx_skel.so",
+      "sha256": "6c8d168cb9089e5be99220c80d602385ae61a457b09e0ca5c4125f3cc1adf85e",
+      "match": true,
+      "size": 504952,
+      "derp_sha256": "6c8d168cb9089e5be99220c80d602385ae61a457b09e0ca5c4125f3cc1adf85e"
+    },
+    {
+      "source": "vendor/lib/rfsa/adsp/libfastcvadsp.so",
+      "stock_path": "vendor/lib/rfsa/adsp/libfastcvadsp.so",
+      "sha256": "eb1b3e1884afaab3c1b5f4f9898864421ca37cd98d004ef3949a9cae13266740",
+      "match": true,
+      "size": 1477032,
+      "derp_sha256": "eb1b3e1884afaab3c1b5f4f9898864421ca37cd98d004ef3949a9cae13266740"
+    },
+    {
+      "source": "vendor/lib/rfsa/adsp/libarc_hta_driver_skel.so",
+      "stock_path": "vendor/lib/rfsa/adsp/libarc_hta_driver_skel.so",
+      "sha256": "9b27d00c4bd3fd2f2bbcbb2b97d74993699a95af3f55656a907f483546815296",
+      "match": true,
+      "size": 26520,
+      "derp_sha256": "9b27d00c4bd3fd2f2bbcbb2b97d74993699a95af3f55656a907f483546815296"
+    },
+    {
+      "source": "vendor/lib/rfsa/adsp/libdspCV_skel.so",
+      "stock_path": "vendor/lib/rfsa/adsp/libdspCV_skel.so",
+      "sha256": "2777a4ead552d5ea08ca98d8ef2004df7f771a79db14604df19d2622d7260a55",
+      "match": true,
+      "size": 33304,
+      "derp_sha256": "2777a4ead552d5ea08ca98d8ef2004df7f771a79db14604df19d2622d7260a55"
+    },
+    {
+      "source": "product/priv-app/OnePlusCamera/OnePlusCamera.apk",
+      "stock_path": "my_product/priv-app/OnePlusCamera/OnePlusCamera.apk",
+      "sha256": "7644e2095f21c45073475c9f285751d2e4f10281d3c939b2ab4e26582be6409e",
+      "size": 148459295,
+      "match": false,
+      "derp_sha256": "605bbe3fa92c439af0781c91ea79e0ae4e953b0049a159599686378c37c37c05"
+    },
+    {
+      "source": "product/priv-app/OnePlusCameraPicProcService/OnePlusCameraPicProcService.apk",
+      "stock_path": "my_product/priv-app/OnePlusCameraPicProcService/OnePlusCameraPicProcService.apk",
+      "sha256": "0d36b1384f7466b2861af8ae30270c5143e0e506c43cb22776c9edabe8cafe92",
+      "size": 14613585,
+      "match": false,
+      "derp_sha256": "45e3d0ab74ce4749f4fcb8be6ed3eccffaf9efaef18853fcc013c61a6ce30004"
+    },
+    {
+      "source": "product/priv-app/OnePlusCameraService/OnePlusCameraService.apk",
+      "stock_path": "my_product/priv-app/OnePlusCameraService/OnePlusCameraService.apk",
+      "sha256": "d55b713924dea6998eae8ecc0317c50689a91b9c159126ddc41efc0c775c54b3",
+      "size": 49567,
+      "match": false,
+      "derp_sha256": "fedfe482fba2048a87bc6afca58e442f4aa1d0e66b75cee99c6b1533835d7b01"
+    }
+  ]
+}
