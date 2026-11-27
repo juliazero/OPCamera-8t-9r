@@ -136,3 +136,31 @@ Verified test build SHA-256:
   compatibility inputs are still pending.
 
 The stable main branch, public remote and installed module are unchanged.
+
+## Stock C++ runtime replacement (2026-11-27)
+
+Supersedes the previous libstdc++_vendor.so blocker above. The stock
+19,448-byte OOS vendor/lib64/libstdc++.so has all 13 required runtime
+exports at LIBC_O. A 48-literal-byte copy/fill delta changes its SONAME,
+relocates the existing dynamic string table within the RELRO-covered LOAD,
+updates the base version definition and ELF metadata, and retains all
+executable code and symbol/relocation tables unchanged. The output is
+19,904 bytes, SHA-256
+11063ff4dd1e7487d29f67f6956344bf40963fdcdcad0457ba1cd2beff42e14a.
+
+An isolated on-device AArch64 probe verified the loaded trial library
+path, 100 scalar/array allocation-deallocation iterations, and RTLD_NOW
+loading of both dependent camera libraries. Full camera-process namespace
+and capture regression remain pending.
+
+The stock builder now takes only the additional JAR from the fallback
+module, changes the staging allowlist for the new native hash, and
+produces OPCamera-v1.0.2-oos-stdcpp-test.zip. Complete offline build and
+15 tests passed, with all 79 payloads verified. ZIP SHA-256:
+8c8fbc40a32c83e283ad473c60accfb8aeb6f33fb4d7191d068cf609de9a4da4.
+The original stable module and phone installation are unchanged.
+
+**Next user decision:** remove the extra JAR entirely unless an actual
+equivalent is identified in official OxygenOS. Do not build or import a
+different custom-ROM framework as the default. See CODEX-HANDOFF.md for
+the continuation plan and prior no-JAR trial evidence.

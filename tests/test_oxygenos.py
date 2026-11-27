@@ -89,3 +89,12 @@ class OxygenosTests(unittest.TestCase):
             self.assertEqual(info["sha256"],row["derp_sha256"])
             self.assertIn(info["commit"],info["url"])
             self.assertEqual(len(info["commit"]),40)
+
+    def test_stock_stdcpp_replacement(self):
+        row=next(r for r in SPEC["files"] if r["source"]=="vendor/lib64/libstdc++_vendor.so")
+        patch=build.read_json(build.ROOT/row["stock_output_patch"])
+        self.assertEqual(patch["input_sha256"],row["sha256"])
+        self.assertEqual(patch["output_sha256"],row["stock_output_sha256"])
+        self.assertNotEqual(row["stock_output_sha256"],row["derp_sha256"])
+        self.assertEqual(patch["output_size"],19904)
+        self.assertEqual(sum(len(op[1])//2 for op in patch["operations"] if op[0]=="literal"),48)

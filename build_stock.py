@@ -1,6 +1,6 @@
 """Build the experimental stock-OxygenOS port without a DerpFest ROM download.
 
-Two exact compatibility files are still required locally; see migration docs.
+One exact compatibility JAR is still required locally; see migration docs.
 Do not install this experimental build without device validation.
 """
 import argparse
@@ -18,10 +18,9 @@ APKS = build.read_json(ROOT/"oxygenos-apks.json")
 
 
 def unpack_compatibility(module, output):
-    """Read only the two remaining compatibility files from a local stable ZIP."""
+    """Read only the remaining compatibility JAR from a local stable ZIP."""
     mapping={
         "system/system/framework/oplus-fwk.jar":"system/framework/opcamera-fwk.jar",
-        "vendor/lib64/libstdc++_vendor.so":"system/vendor/lib64/libstdc++_vendor.so",
     }
     refs=build.source_refs()
     with zipfile.ZipFile(module) as z:
@@ -39,7 +38,7 @@ def prepare_native(stock, inputs, fallback, upstream, offline):
     app_sources = {cfg["source"]["path"] for cfg in build.SOURCES["apks"].values()}
     for row in SPEC["files"]:
         path = row["source"]
-        if path in app_sources or row.get("match") or row.get("compat_patch") or row.get("generated_config"):
+        if path in app_sources or row.get("match") or row.get("compat_patch") or row.get("generated_config") or row.get("stock_output_patch"):
             continue
         if row.get("upstream_fallback"):
             info = row["upstream_fallback"]
@@ -106,10 +105,10 @@ def main():
     parser.add_argument("--upstream",type=Path,default=ROOT/".work"/"upstream-exact")
     compatibility=parser.add_mutually_exclusive_group(required=True)
     compatibility.add_argument("--fallback",type=Path,
-                               help="Directory holding the two exact local compatibility files")
+                               help="Directory holding the exact local compatibility JAR")
     compatibility.add_argument("--fallback-module",type=Path,
-                               help="Local reference stable module ZIP; reads only the two compatibility files")
-    parser.add_argument("--output",type=Path,default=ROOT/"dist"/"OPCamera-v1.0.2-oos-test.zip")
+                               help="Local reference stable module ZIP; reads only the compatibility JAR")
+    parser.add_argument("--output",type=Path,default=ROOT/"dist"/"OPCamera-v1.0.2-oos-stdcpp-test.zip")
     parser.add_argument("--jdk",type=Path)
     parser.add_argument("--jadx",type=Path)
     parser.add_argument("--sdk",type=Path)
@@ -118,7 +117,7 @@ def main():
     args = parser.parse_args()
     build.require(not args.output.exists(),"Output already exists")
     # Only stock inputs actually used by this build are downloaded.
-    rows=[r for r in SPEC["files"] if r.get("match") or r.get("compat_patch") or
+    rows=[r for r in SPEC["files"] if r.get("match") or r.get("compat_patch") or r.get("stock_output_patch") or
           any(c["stock_path"]==r.get("stock_path") for c in APKS.values())]
     missing=[r for r in rows if not (args.stock/r["stock_path"]).is_file()]
     build.require(not (args.offline and missing),"Missing stock inputs in offline mode")
@@ -140,14 +139,30 @@ def main():
         shutil.copytree(ROOT/"module",staging)
         shutil.copyfile(ROOT/"CHANGELOG.md",staging/"CHANGELOG.md")
         prop=staging/"module.prop"
-        prop.write_text(prop.read_text(encoding="utf8").replace("version=1.0.2\n","version=1.0.2-oos-test\n"),
+        prop.write_text(prop.read_text(encoding="utf8").replace("version=1.0.2\n","version=1.0.2-oos-stdcpp-test\n"),
                         encoding="utf8",newline="\n")
+        by_source={row["source"]:row for row in SPEC["files"]}
+        allowlist=staging/"blob-allowed-hashes.txt"
+        hashes=allowlist.read_text(encoding="utf8")
         for dest,cfg in build.SOURCES["files"].items():
+            row=by_source[cfg["source"]["path"]]
+            if row.get("stock_output_patch"):
+                source=build.verify_input(args.stock,row["stock_path"],row["sha256"])
+                data=stock_native.apply_delta(source.read_bytes(),build.read_json(ROOT/row["stock_output_patch"]))
+                build.require(build.sha(data)==row["stock_output_sha256"],"Stock replacement hash mismatch: "+dest)
+                before=dest.removeprefix("system/")+" "+cfg["output_sha256"]
+                after=dest.removeprefix("system/")+" "+row["stock_output_sha256"]
+                build.require(hashes.count(before)==1,"Missing or ambiguous stock native allowlist entry")
+                hashes=hashes.replace(before,after)
+                build.write(staging/dest,data)
+                print("Verified stock replacement",dest,flush=True)
+                continue
             data=build.get_source(inputs,cfg["source"])
             if "patch" in cfg:
                 data=build.apply_binary(data,build.read_json(ROOT/cfg["patch"]))
             build.require(build.sha(data)==cfg["output_sha256"],"Native output mismatch: "+dest)
             build.write(staging/dest,data)
+        allowlist.write_text(hashes,encoding="utf8",newline="\n")
         for dest,cfg in APKS.items():
             stock_apk(args.stock,inputs,staging/dest,cfg,tools,key,pw,work/Path(dest).stem)
         build.package(staging,args.output.resolve())

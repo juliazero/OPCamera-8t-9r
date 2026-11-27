@@ -465,7 +465,9 @@
       "sha256": "fd016cc755b7b86a9130ff318fdf8f704e2d4871abf705fdba210fa0aacf78df",
       "match": false,
       "size": 19448,
-      "derp_sha256": "00946e2e7b747e6d578fe4e8a17451eef875ea7579c0a1714f04acb5a38ea8d9"
+      "derp_sha256": "00946e2e7b747e6d578fe4e8a17451eef875ea7579c0a1714f04acb5a38ea8d9",
+      "stock_output_patch": "patches/oxygenos/native/libstdc++-vendor-soname.json",
+      "stock_output_sha256": "11063ff4dd1e7487d29f67f6956344bf40963fdcdcad0457ba1cd2beff42e14a"
     },
     {
       "source": "vendor/lib64/libsymphony-cpu.so",
