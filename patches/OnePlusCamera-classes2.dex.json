@@ -1,0 +1,1648 @@
+{
+  "input_sha256": "b72da21821ba36fc5ab30f0d3881f70da10793cec7d6a3df034a2e7de4ad50d8",
+  "output_sha256": "19a709992bace634898e71c2fafc5de2eaa78572aff134ed0c6b40e93b9bcfb2",
+  "reference_sha256": "19a709992bace634898e71c2fafc5de2eaa78572aff134ed0c6b40e93b9bcfb2",
+  "files": [
+    {
+      "path": "com/oneplus/camera/next/hardware/camera2/Camera2CoreImpl.smali",
+      "input_sha256": "159480da8a9f0278e4234399a1a903b0e326165f3702683bf07e2fc91746ba35",
+      "output_sha256": "83f685bd9c7ced5b58e86d6e16a0a12d42df722bf01f2175eee13ce175220715",
+      "edits": [
+        [
+          12262,
+          0,
+          [
+            "    invoke-virtual {p0}, Lcom/oneplus/camera/next/hardware/camera2/Camera2CoreImpl;->getRawId()Ljava/lang/String;\n",
+            "\n",
+            "    move-result-object v0\n",
+            "\n",
+            "    const-string v1, \"5\"\n",
+            "\n",
+            "    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n",
+            "\n",
+            "    move-result v0\n",
+            "\n",
+            "    if-eqz v0, :cond_e\n",
+            "\n",
+            "    sget-object p2, Lcom/oneplus/camera/next/hardware/CameraInfo$DistortionCorrectionMode;->OFF:Lcom/oneplus/camera/next/hardware/CameraInfo$DistortionCorrectionMode;\n",
+            "\n"
+          ]
+        ],
+        [
+          12263,
+          0,
+          [
+            "    :cond_e\n"
+          ]
+        ],
+        [
+          12277,
+          1,
+          [
+            "    if-eq p2, v1, :cond_21\n",
+            "\n",
+            "    if-eq p2, v0, :cond_20\n",
+            "\n",
+            "    const/4 v0, 0x0\n",
+            "\n",
+            "    goto :goto_21\n",
+            "\n",
+            "    :cond_20\n",
+            "    move v0, v1\n",
+            "\n",
+            "    :cond_21\n",
+            "    :goto_21\n",
+            "    invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;\n",
+            "\n",
+            "    move-result-object p2\n",
+            "\n",
+            "    .line 8077\n",
+            "    const-class v0, Ljava/lang/Integer;\n",
+            "\n",
+            "    invoke-virtual {p1, p0, v0, p2}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;\n",
+            "\n",
+            "    return-void\n",
+            ".end method\n",
+            "\n",
+            ".method private final setPreviewDistortionCorrectionMode(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;Lcom/oneplus/camera/next/hardware/CameraInfo$DistortionCorrectionMode;)V\n",
+            "    .registers 5\n",
+            "    .annotation runtime Lcom/oneplus/base/AccessOnDependencyThread;\n",
+            "    .end annotation\n",
+            "\n",
+            "    sget-object v0, Lcom/oneplus/camera/next/hardware/CameraInfo$DistortionCorrectionMode;->OFF:Lcom/oneplus/camera/next/hardware/CameraInfo$DistortionCorrectionMode;\n"
+          ]
+        ],
+        [
+          12281,
+          0,
+          [
+            "    invoke-virtual {p0}, Lcom/oneplus/camera/next/hardware/camera2/Camera2CoreImpl;->getRawId()Ljava/lang/String;\n",
+            "\n",
+            "    move-result-object v0\n",
+            "\n",
+            "    const-string v1, \"5\"\n",
+            "\n",
+            "    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z\n",
+            "\n",
+            "    move-result v0\n",
+            "\n",
+            "    if-eqz v0, :cond_12\n",
+            "\n",
+            "    sget-object p2, Lcom/oneplus/camera/next/hardware/CameraInfo$DistortionCorrectionMode;->FAST:Lcom/oneplus/camera/next/hardware/CameraInfo$DistortionCorrectionMode;\n",
+            "\n",
+            "    :cond_12\n",
+            "    sget-object p0, Landroid/hardware/camera2/CaptureRequest;->DISTORTION_CORRECTION_MODE:Landroid/hardware/camera2/CaptureRequest$Key;\n",
+            "\n",
+            "    sget-object v0, Lcom/oneplus/camera/next/hardware/camera2/Camera2CoreImpl$WhenMappings;->$EnumSwitchMapping$78:[I\n",
+            "\n",
+            "    invoke-virtual {p2}, Lcom/oneplus/camera/next/hardware/CameraInfo$DistortionCorrectionMode;->ordinal()I\n",
+            "\n",
+            "    move-result p2\n",
+            "\n",
+            "    aget p2, v0, p2\n",
+            "\n",
+            "    const/4 v0, 0x2\n",
+            "\n",
+            "    const/4 v1, 0x1\n",
+            "\n",
+            "    if-eq p2, v1, :cond_25\n",
+            "\n",
+            "    if-eq p2, v0, :cond_24\n",
+            "\n"
+          ]
+        ],
+        [
+          12283,
+          3,
+          [
+            "    goto :goto_25\n",
+            "\n",
+            "    :cond_24\n"
+          ]
+        ],
+        [
+          12288,
+          2,
+          [
+            "    :cond_25\n",
+            "    :goto_25\n"
+          ]
+        ],
+        [
+          23457,
+          1,
+          [
+            "    invoke-direct {p0, p4, p1}, Lcom/oneplus/camera/next/hardware/camera2/Camera2CoreImpl;->setPreviewDistortionCorrectionMode(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;Lcom/oneplus/camera/next/hardware/CameraInfo$DistortionCorrectionMode;)V\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "com/oneplus/camera/settings/SettingsFragment.smali",
+      "input_sha256": "1ceb80707c2c796fc4a62460fa7e0970bbcc8743a4e3c5342a0c4d2821de0504",
+      "output_sha256": "f9ed083a63eb226a25220a69d84918e057ea8e8b2feba90d9124ea0a9dde5c89",
+      "edits": [
+        [
+          535,
+          0,
+          [
+            ".method private static portPlaceDistortion(Landroidx/preference/PreferenceCategory;Landroidx/preference/Preference;)V\n",
+            "    .registers 7\n",
+            "\n",
+            "    const-string v0, \"WatermarkPreferenceScreen\"\n",
+            "\n",
+            "    invoke-virtual {p0, v0}, Landroidx/preference/PreferenceCategory;->findPreference(Ljava/lang/CharSequence;)Landroidx/preference/Preference;\n",
+            "\n",
+            "    move-result-object v0\n",
+            "\n",
+            "    if-eqz v0, :cond_36\n",
+            "\n",
+            "    invoke-virtual {v0}, Landroidx/preference/Preference;->getOrder()I\n",
+            "\n",
+            "    move-result v0\n",
+            "\n",
+            "    const v4, 0x7fffffff\n",
+            "\n",
+            "    if-eq v0, v4, :cond_36\n",
+            "\n",
+            "    invoke-virtual {p0}, Landroidx/preference/PreferenceCategory;->getPreferenceCount()I\n",
+            "\n",
+            "    move-result v1\n",
+            "\n",
+            "    const/4 v2, 0x0\n",
+            "\n",
+            "    :goto_16\n",
+            "    if-ge v2, v1, :cond_33\n",
+            "\n",
+            "    invoke-virtual {p0, v2}, Landroidx/preference/PreferenceCategory;->getPreference(I)Landroidx/preference/Preference;\n",
+            "\n",
+            "    move-result-object v3\n",
+            "\n",
+            "    invoke-virtual {v3}, Landroidx/preference/Preference;->getOrder()I\n",
+            "\n",
+            "    move-result v4\n",
+            "\n",
+            "    if-lt v4, v0, :cond_30\n",
+            "\n",
+            "    const v1, 0x7fffffff\n",
+            "\n",
+            "    if-eq v4, v1, :cond_2c\n",
+            "\n",
+            "    add-int/lit8 v4, v4, 0x1\n",
+            "\n",
+            "    invoke-virtual {v3, v4}, Landroidx/preference/Preference;->setOrder(I)V\n",
+            "\n",
+            "    :cond_2c\n",
+            "    invoke-virtual {p0}, Landroidx/preference/PreferenceCategory;->getPreferenceCount()I\n",
+            "\n",
+            "    move-result v1\n",
+            "\n",
+            "    :cond_30\n",
+            "    add-int/lit8 v2, v2, 0x1\n",
+            "\n",
+            "    goto :goto_16\n",
+            "\n",
+            "    :cond_33\n",
+            "    invoke-virtual {p1, v0}, Landroidx/preference/Preference;->setOrder(I)V\n",
+            "\n",
+            "    :cond_36\n",
+            "    return-void\n",
+            ".end method\n",
+            "\n"
+          ]
+        ],
+        [
+          1609,
+          1,
+          [
+            "    if-eqz v0, :cond_2b1\n"
+          ]
+        ],
+        [
+          1659,
+          1,
+          [
+            "    if-nez v1, :cond_250\n",
+            "\n",
+            "    new-instance v1, Landroidx/preference/SwitchPreference;\n",
+            "\n",
+            "    invoke-virtual {v0}, Landroidx/preference/PreferenceCategory;->getContext()Landroid/content/Context;\n",
+            "\n",
+            "    move-result-object v5\n",
+            "\n",
+            "    invoke-direct {v1, v5}, Landroidx/preference/SwitchPreference;-><init>(Landroid/content/Context;)V\n",
+            "\n",
+            "    const-string v5, \"IsDistortionCorrectionEnabled\"\n",
+            "\n",
+            "    invoke-virtual {v1, v5}, Landroidx/preference/Preference;->setKey(Ljava/lang/String;)V\n",
+            "\n",
+            "    const v5, 0x7f1201be\n",
+            "\n",
+            "    invoke-virtual {v1, v5}, Landroidx/preference/Preference;->setTitle(I)V\n",
+            "\n",
+            "    sget-object v5, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;\n",
+            "\n",
+            "    invoke-virtual {v1, v5}, Landroidx/preference/Preference;->setDefaultValue(Ljava/lang/Object;)V\n",
+            "\n",
+            "    invoke-static {v0, v1}, Lcom/oneplus/camera/settings/SettingsFragment;->portPlaceDistortion(Landroidx/preference/PreferenceCategory;Landroidx/preference/Preference;)V\n",
+            "\n",
+            "    invoke-virtual {v0, v1}, Landroidx/preference/PreferenceCategory;->addPreference(Landroidx/preference/Preference;)Z\n"
+          ]
+        ],
+        [
+          1662,
+          0,
+          [
+            "    :cond_250\n"
+          ]
+        ],
+        [
+          1673,
+          1,
+          []
+        ],
+        [
+          1687,
+          1,
+          [
+            "    if-eqz v1, :cond_286\n"
+          ]
+        ],
+        [
+          1709,
+          1,
+          [
+            "    if-eqz v5, :cond_284\n"
+          ]
+        ],
+        [
+          1715,
+          1,
+          [
+            "    :cond_284\n"
+          ]
+        ],
+        [
+          1718,
+          1,
+          [
+            "    :cond_286\n"
+          ]
+        ],
+        [
+          1732,
+          3,
+          [
+            "    if-eqz v0, :cond_2b1\n",
+            "\n",
+            "    if-eqz v0, :cond_2a9\n"
+          ]
+        ],
+        [
+          1755,
+          1,
+          [
+            "    goto :goto_2b1\n"
+          ]
+        ],
+        [
+          1758,
+          1,
+          [
+            "    :cond_2a9\n"
+          ]
+        ],
+        [
+          1767,
+          2,
+          [
+            "    :cond_2b1\n",
+            "    :goto_2b1\n"
+          ]
+        ],
+        [
+          1780,
+          1,
+          [
+            "    if-nez v1, :cond_2be\n"
+          ]
+        ],
+        [
+          1784,
+          1,
+          [
+            "    :cond_2be\n"
+          ]
+        ],
+        [
+          1787,
+          1,
+          [
+            "    if-eqz v0, :cond_2ec\n"
+          ]
+        ],
+        [
+          1806,
+          1,
+          [
+            "    if-lt v1, v5, :cond_2de\n"
+          ]
+        ],
+        [
+          1817,
+          3,
+          [
+            "    goto :goto_2e7\n",
+            "\n",
+            "    :cond_2de\n"
+          ]
+        ],
+        [
+          1830,
+          1,
+          [
+            "    :goto_2e7\n"
+          ]
+        ],
+        [
+          1836,
+          1,
+          [
+            "    :cond_2ec\n"
+          ]
+        ],
+        [
+          1848,
+          1,
+          [
+            "    if-nez v1, :cond_2f9\n"
+          ]
+        ],
+        [
+          1852,
+          1,
+          [
+            "    :cond_2f9\n"
+          ]
+        ],
+        [
+          1855,
+          1,
+          [
+            "    if-eqz v0, :cond_331\n"
+          ]
+        ],
+        [
+          1858,
+          1,
+          [
+            "    :try_start_2fd\n"
+          ]
+        ],
+        [
+          1863,
+          1,
+          [
+            "    if-eqz v1, :cond_31e\n"
+          ]
+        ],
+        [
+          1869,
+          1,
+          [
+            "    if-eqz v1, :cond_31e\n"
+          ]
+        ],
+        [
+          1876,
+          1,
+          [
+            "    if-eqz v5, :cond_31e\n"
+          ]
+        ],
+        [
+          1882,
+          1,
+          [
+            "    if-eqz v5, :cond_31e\n"
+          ]
+        ],
+        [
+          1888,
+          1,
+          [
+            "    if-eqz v1, :cond_31e\n"
+          ]
+        ],
+        [
+          1892,
+          3,
+          [
+            "    goto :goto_31f\n",
+            "\n",
+            "    :cond_31e\n"
+          ]
+        ],
+        [
+          1897,
+          1,
+          [
+            "    :goto_31f\n"
+          ]
+        ],
+        [
+          1912,
+          2,
+          [
+            "    :try_end_32f\n",
+            "    .catch Landroid/content/pm/PackageManager$NameNotFoundException; {:try_start_2fd .. :try_end_32f} :catch_32f\n"
+          ]
+        ],
+        [
+          1916,
+          1,
+          [
+            "    :catch_32f\n"
+          ]
+        ],
+        [
+          1920,
+          1,
+          [
+            "    :cond_331\n"
+          ]
+        ],
+        [
+          1925,
+          1,
+          [
+            "    if-eqz v0, :cond_34a\n"
+          ]
+        ],
+        [
+          1934,
+          1,
+          [
+            "    if-nez v1, :cond_349\n"
+          ]
+        ],
+        [
+          1942,
+          5,
+          [
+            "    if-eqz v0, :cond_348\n",
+            "\n",
+            "    goto :goto_349\n",
+            "\n",
+            "    :cond_348\n"
+          ]
+        ],
+        [
+          1949,
+          2,
+          [
+            "    :cond_349\n",
+            "    :goto_349\n"
+          ]
+        ],
+        [
+          1953,
+          1,
+          [
+            "    :cond_34a\n"
+          ]
+        ],
+        [
+          1965,
+          5,
+          [
+            "    if-nez v1, :cond_357\n",
+            "\n",
+            "    goto :goto_358\n",
+            "\n",
+            "    :cond_357\n"
+          ]
+        ],
+        [
+          1972,
+          1,
+          [
+            "    :goto_358\n"
+          ]
+        ],
+        [
+          1975,
+          3,
+          [
+            "    if-nez v4, :cond_368\n",
+            "\n",
+            "    if-eqz v3, :cond_368\n"
+          ]
+        ],
+        [
+          1990,
+          4,
+          [
+            "    :cond_368\n",
+            "    if-eqz v4, :cond_3ae\n",
+            "\n",
+            "    if-eqz v3, :cond_3ae\n"
+          ]
+        ],
+        [
+          2004,
+          1,
+          [
+            "    if-eqz p1, :cond_382\n"
+          ]
+        ],
+        [
+          2018,
+          1,
+          [
+            "    :cond_382\n"
+          ]
+        ],
+        [
+          2028,
+          1,
+          [
+            "    if-eqz p1, :cond_398\n"
+          ]
+        ],
+        [
+          2042,
+          1,
+          [
+            "    :cond_398\n"
+          ]
+        ],
+        [
+          2052,
+          1,
+          [
+            "    if-eqz p1, :cond_3ae\n"
+          ]
+        ],
+        [
+          2066,
+          1,
+          [
+            "    :cond_3ae\n"
+          ]
+        ]
+      ]
+    },
+    {
+      "path": "com/oneplus/camera/ui/ThumbnailIconImpl.smali",
+      "input_sha256": "7f31c22be5df1525e9cf7fba04115f0885e34f6acf675f33adea9afe232bfdc7",
+      "output_sha256": "9b5d7c87038599e408ba4f29f9c621e5eeb004cf02f7463e2c7c0f2be1f1e782",
+      "edits": [
+        [
+          11950,
+          0,
+          [
+            "    invoke-direct {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->portIsGalleryReady()Z\n",
+            "\n",
+            "    move-result v0\n",
+            "\n",
+            "    if-nez v0, :cond_e\n",
+            "\n",
+            "    const-string v0, \"OPCameraPort\"\n",
+            "\n",
+            "    const-string v1, \"Gallery blocked: photo is not final\"\n",
+            "\n",
+            "    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I\n",
+            "\n",
+            "    return-void\n",
+            "\n"
+          ]
+        ],
+        [
+          11951,
+          0,
+          [
+            "    :cond_e\n"
+          ]
+        ],
+        [
+          11953,
+          1,
+          [
+            "    if-eqz v0, :cond_20\n"
+          ]
+        ],
+        [
+          11959,
+          1,
+          [
+            "    if-nez v0, :cond_20\n"
+          ]
+        ],
+        [
+          11971,
+          1,
+          [
+            "    :cond_20\n"
+          ]
+        ],
+        [
+          11974,
+          1,
+          [
+            "    if-eqz v0, :cond_32\n"
+          ]
+        ],
+        [
+          11980,
+          1,
+          [
+            "    if-nez v0, :cond_32\n"
+          ]
+        ],
+        [
+          11992,
+          1,
+          [
+            "    :cond_32\n"
+          ]
+        ],
+        [
+          12007,
+          1,
+          [
+            "    if-eqz v0, :cond_105\n"
+          ]
+        ],
+        [
+          12024,
+          1,
+          [
+            "    if-nez v3, :cond_4f\n"
+          ]
+        ],
+        [
+          12028,
+          1,
+          [
+            "    goto :goto_78\n"
+          ]
+        ],
+        [
+          12031,
+          1,
+          [
+            "    :cond_4f\n"
+          ]
+        ],
+        [
+          12041,
+          3,
+          [
+            "    if-nez v4, :cond_5a\n",
+            "\n",
+            "    goto :goto_78\n"
+          ]
+        ],
+        [
+          12046,
+          1,
+          [
+            "    :cond_5a\n"
+          ]
+        ],
+        [
+          12057,
+          1,
+          [
+            "    :cond_61\n"
+          ]
+        ],
+        [
+          12074,
+          1,
+          [
+            "    if-gez v9, :cond_72\n"
+          ]
+        ],
+        [
+          12081,
+          1,
+          [
+            "    :cond_72\n"
+          ]
+        ],
+        [
+          12086,
+          1,
+          [
+            "    if-nez v6, :cond_61\n"
+          ]
+        ],
+        [
+          12089,
+          1,
+          [
+            "    :goto_78\n"
+          ]
+        ],
+        [
+          12103,
+          1,
+          [
+            "    if-eqz v0, :cond_105\n"
+          ]
+        ],
+        [
+          12116,
+          1,
+          [
+            "    if-eqz v4, :cond_97\n"
+          ]
+        ],
+        [
+          12122,
+          1,
+          [
+            "    if-eq v4, v1, :cond_105\n"
+          ]
+        ],
+        [
+          12125,
+          1,
+          [
+            "    :cond_97\n"
+          ]
+        ],
+        [
+          12128,
+          1,
+          [
+            "    if-eqz v4, :cond_a0\n"
+          ]
+        ],
+        [
+          12134,
+          3,
+          [
+            "    goto :goto_a1\n",
+            "\n",
+            "    :cond_a0\n"
+          ]
+        ],
+        [
+          12139,
+          1,
+          [
+            "    :goto_a1\n"
+          ]
+        ],
+        [
+          12142,
+          1,
+          [
+            "    if-eqz v4, :cond_aa\n"
+          ]
+        ],
+        [
+          12149,
+          3,
+          [
+            "    goto :goto_ab\n",
+            "\n",
+            "    :cond_aa\n"
+          ]
+        ],
+        [
+          12154,
+          2,
+          [
+            "    :goto_ab\n",
+            "    if-eqz v3, :cond_b1\n"
+          ]
+        ],
+        [
+          12162,
+          2,
+          [
+            "    :cond_b1\n",
+            "    if-eqz v3, :cond_b8\n"
+          ]
+        ],
+        [
+          12170,
+          3,
+          [
+            "    goto :goto_b9\n",
+            "\n",
+            "    :cond_b8\n"
+          ]
+        ],
+        [
+          12175,
+          1,
+          [
+            "    :goto_b9\n"
+          ]
+        ],
+        [
+          12178,
+          1,
+          [
+            "    if-ne v9, v10, :cond_105\n"
+          ]
+        ],
+        [
+          12184,
+          1,
+          [
+            "    if-nez v9, :cond_c7\n"
+          ]
+        ],
+        [
+          12188,
+          1,
+          [
+            "    if-lez v9, :cond_105\n"
+          ]
+        ],
+        [
+          12191,
+          1,
+          [
+            "    :cond_c7\n"
+          ]
+        ],
+        [
+          12243,
+          1,
+          [
+            "    :cond_105\n"
+          ]
+        ],
+        [
+          12259,
+          1,
+          [
+            "    if-eqz v3, :cond_132\n"
+          ]
+        ],
+        [
+          12267,
+          1,
+          [
+            "    if-eqz v3, :cond_132\n"
+          ]
+        ],
+        [
+          12292,
+          1,
+          [
+            "    :cond_132\n"
+          ]
+        ],
+        [
+          12295,
+          1,
+          [
+            "    if-nez v3, :cond_14b\n"
+          ]
+        ],
+        [
+          12319,
+          2,
+          [
+            "    :cond_14b\n",
+            "    if-eqz v3, :cond_152\n"
+          ]
+        ],
+        [
+          12327,
+          3,
+          [
+            "    goto :goto_153\n",
+            "\n",
+            "    :cond_152\n"
+          ]
+        ],
+        [
+          12332,
+          1,
+          [
+            "    :goto_153\n"
+          ]
+        ],
+        [
+          12338,
+          1,
+          [
+            "    if-eqz v3, :cond_15d\n"
+          ]
+        ],
+        [
+          12345,
+          1,
+          [
+            "    :cond_15d\n"
+          ]
+        ],
+        [
+          12358,
+          1,
+          [
+            "    if-eqz v3, :cond_1d9\n"
+          ]
+        ],
+        [
+          12362,
+          1,
+          [
+            "    if-ne v3, v8, :cond_1d9\n"
+          ]
+        ],
+        [
+          12400,
+          1,
+          [
+            "    if-eqz v3, :cond_1c2\n"
+          ]
+        ],
+        [
+          12406,
+          1,
+          [
+            "    if-nez v3, :cond_1c2\n"
+          ]
+        ],
+        [
+          12410,
+          1,
+          [
+            "    if-eqz v3, :cond_1c2\n"
+          ]
+        ],
+        [
+          12417,
+          1,
+          [
+            "    if-nez v3, :cond_29f\n"
+          ]
+        ],
+        [
+          12424,
+          1,
+          [
+            "    if-nez v3, :cond_1b9\n"
+          ]
+        ],
+        [
+          12439,
+          1,
+          [
+            "    :cond_1b9\n"
+          ]
+        ],
+        [
+          12446,
+          1,
+          [
+            "    goto/16 :goto_29f\n"
+          ]
+        ],
+        [
+          12449,
+          1,
+          [
+            "    :cond_1c2\n"
+          ]
+        ],
+        [
+          12454,
+          1,
+          [
+            "    if-nez v3, :cond_1d0\n"
+          ]
+        ],
+        [
+          12467,
+          1,
+          [
+            "    :cond_1d0\n"
+          ]
+        ],
+        [
+          12474,
+          1,
+          [
+            "    goto/16 :goto_29f\n"
+          ]
+        ],
+        [
+          12477,
+          1,
+          [
+            "    :cond_1d9\n"
+          ]
+        ],
+        [
+          12482,
+          1,
+          [
+            "    if-nez v3, :cond_26a\n"
+          ]
+        ],
+        [
+          12488,
+          1,
+          [
+            "    if-eqz v3, :cond_1eb\n"
+          ]
+        ],
+        [
+          12492,
+          3,
+          [
+            "    if-le v3, v8, :cond_1eb\n",
+            "\n",
+            "    goto/16 :goto_26a\n"
+          ]
+        ],
+        [
+          12497,
+          1,
+          [
+            "    :cond_1eb\n"
+          ]
+        ],
+        [
+          12507,
+          1,
+          [
+            "    if-eqz v3, :cond_213\n"
+          ]
+        ],
+        [
+          12513,
+          1,
+          [
+            "    if-ne v3, v1, :cond_213\n"
+          ]
+        ],
+        [
+          12528,
+          7,
+          [
+            "    if-eq v3, v1, :cond_210\n",
+            "\n",
+            "    if-eq v3, v6, :cond_20d\n",
+            "\n",
+            "    goto :goto_228\n",
+            "\n",
+            "    :cond_20d\n"
+          ]
+        ],
+        [
+          12537,
+          3,
+          [
+            "    goto :goto_228\n",
+            "\n",
+            "    :cond_210\n"
+          ]
+        ],
+        [
+          12542,
+          1,
+          [
+            "    goto :goto_228\n"
+          ]
+        ],
+        [
+          12545,
+          1,
+          [
+            "    :cond_213\n"
+          ]
+        ],
+        [
+          12558,
+          1,
+          [
+            "    if-eqz v3, :cond_228\n"
+          ]
+        ],
+        [
+          12564,
+          1,
+          [
+            "    if-eqz v3, :cond_228\n"
+          ]
+        ],
+        [
+          12569,
+          2,
+          [
+            "    :cond_228\n",
+            "    :goto_228\n"
+          ]
+        ],
+        [
+          12585,
+          1,
+          [
+            "    if-lt v0, v1, :cond_255\n"
+          ]
+        ],
+        [
+          12592,
+          1,
+          [
+            "    if-eqz v0, :cond_241\n"
+          ]
+        ],
+        [
+          12596,
+          3,
+          [
+            "    goto :goto_243\n",
+            "\n",
+            "    :cond_241\n"
+          ]
+        ],
+        [
+          12601,
+          1,
+          [
+            "    :goto_243\n"
+          ]
+        ],
+        [
+          12605,
+          1,
+          [
+            "    :try_start_246\n"
+          ]
+        ],
+        [
+          12611,
+          2,
+          [
+            "    :try_end_24d\n",
+            "    .catchall {:try_start_246 .. :try_end_24d} :catchall_24e\n"
+          ]
+        ],
+        [
+          12617,
+          1,
+          [
+            "    :catchall_24e\n"
+          ]
+        ],
+        [
+          12624,
+          1,
+          [
+            "    :cond_255\n"
+          ]
+        ],
+        [
+          12631,
+          1,
+          [
+            "    :try_start_25a\n"
+          ]
+        ],
+        [
+          12637,
+          4,
+          [
+            "    :try_end_261\n",
+            "    .catchall {:try_start_25a .. :try_end_261} :catchall_262\n",
+            "\n",
+            "    goto :goto_29f\n"
+          ]
+        ],
+        [
+          12643,
+          1,
+          [
+            "    :catchall_262\n"
+          ]
+        ],
+        [
+          12650,
+          1,
+          [
+            "    goto :goto_29f\n"
+          ]
+        ],
+        [
+          12653,
+          2,
+          [
+            "    :cond_26a\n",
+            "    :goto_26a\n"
+          ]
+        ],
+        [
+          12686,
+          1,
+          [
+            "    if-nez v3, :cond_298\n"
+          ]
+        ],
+        [
+          12699,
+          1,
+          [
+            "    :cond_298\n"
+          ]
+        ],
+        [
+          12706,
+          2,
+          [
+            "    :cond_29f\n",
+            "    :goto_29f\n"
+          ]
+        ],
+        [
+          12924,
+          1,
+          [
+            "    goto :goto_102\n"
+          ]
+        ],
+        [
+          12927,
+          1,
+          [
+            "    if-eqz p3, :cond_d1\n",
+            "\n",
+            "    invoke-virtual {p2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isTemporaryMedia()Z\n",
+            "\n",
+            "    move-result v3\n",
+            "\n",
+            "    if-nez v3, :cond_d1\n",
+            "\n",
+            "    invoke-virtual {p2}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isSaving()Z\n",
+            "\n",
+            "    move-result v3\n",
+            "\n",
+            "    if-nez v3, :cond_d1\n",
+            "\n",
+            "    invoke-virtual {p2, p3}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->setThumbnailImageFromPostview(Landroid/graphics/Bitmap;)V\n",
+            "\n",
+            "    goto :goto_ff\n",
+            "\n",
+            "    :cond_d1\n",
+            "    if-eqz v2, :cond_db\n"
+          ]
+        ],
+        [
+          12936,
+          4,
+          [
+            "    goto :goto_102\n",
+            "\n",
+            "    :cond_db\n",
+            "    if-eqz p3, :cond_ff\n"
+          ]
+        ],
+        [
+          12946,
+          1,
+          [
+            "    if-eqz v2, :cond_ff\n"
+          ]
+        ],
+        [
+          12952,
+          1,
+          [
+            "    if-nez v2, :cond_ff\n"
+          ]
+        ],
+        [
+          12958,
+          1,
+          [
+            "    if-nez v2, :cond_ff\n"
+          ]
+        ],
+        [
+          12964,
+          1,
+          [
+            "    if-nez v2, :cond_ff\n"
+          ]
+        ],
+        [
+          12977,
+          1,
+          [
+            "    :cond_ff\n",
+            "    :goto_ff\n"
+          ]
+        ],
+        [
+          12981,
+          1,
+          [
+            "    :goto_102\n"
+          ]
+        ],
+        [
+          12984,
+          1,
+          [
+            "    if-ne p2, p1, :cond_144\n"
+          ]
+        ],
+        [
+          12998,
+          1,
+          [
+            "    if-nez p3, :cond_13b\n"
+          ]
+        ],
+        [
+          13005,
+          1,
+          [
+            "    if-eqz p2, :cond_131\n"
+          ]
+        ],
+        [
+          13017,
+          1,
+          [
+            "    if-eqz p3, :cond_127\n"
+          ]
+        ],
+        [
+          13022,
+          1,
+          [
+            "    :cond_127\n"
+          ]
+        ],
+        [
+          13031,
+          1,
+          [
+            "    goto :goto_144\n"
+          ]
+        ],
+        [
+          13034,
+          1,
+          [
+            "    :cond_131\n"
+          ]
+        ],
+        [
+          13044,
+          1,
+          [
+            "    goto :goto_144\n"
+          ]
+        ],
+        [
+          13047,
+          1,
+          [
+            "    :cond_13b\n"
+          ]
+        ],
+        [
+          13056,
+          2,
+          [
+            "    :cond_144\n",
+            "    :goto_144\n"
+          ]
+        ],
+        [
+          13489,
+          0,
+          [
+            ".end method\n",
+            "\n",
+            ".method private final portIsGalleryReady()Z\n",
+            "    .registers 6\n",
+            "\n",
+            "    iget-object v0, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->latestThumbnailInfo:Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;\n",
+            "\n",
+            "    if-eqz v0, :cond_5e\n",
+            "\n",
+            "    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getMediaType()Lcom/oneplus/camera/next/media/MediaType;\n",
+            "\n",
+            "    move-result-object v1\n",
+            "\n",
+            "    sget-object v2, Lcom/oneplus/camera/next/media/MediaType;->PHOTO:Lcom/oneplus/camera/next/media/MediaType;\n",
+            "\n",
+            "    if-ne v1, v2, :cond_5e\n",
+            "\n",
+            "    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isTemporaryMedia()Z\n",
+            "\n",
+            "    move-result v1\n",
+            "\n",
+            "    if-nez v1, :cond_60\n",
+            "\n",
+            "    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isPending()Z\n",
+            "\n",
+            "    move-result v1\n",
+            "\n",
+            "    if-nez v1, :cond_60\n",
+            "\n",
+            "    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->isSaving()Z\n",
+            "\n",
+            "    move-result v1\n",
+            "\n",
+            "    if-nez v1, :cond_60\n",
+            "\n",
+            "    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getContentUri()Landroid/net/Uri;\n",
+            "\n",
+            "    move-result-object v1\n",
+            "\n",
+            "    if-eqz v1, :cond_60\n",
+            "\n",
+            "    invoke-virtual {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->isSecureMode()Z\n",
+            "\n",
+            "    move-result v2\n",
+            "\n",
+            "    if-nez v2, :cond_5e\n",
+            "\n",
+            "    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getCaptureHandle()Lcom/oneplus/camera/CaptureHandle;\n",
+            "\n",
+            "    move-result-object v2\n",
+            "\n",
+            "    if-eqz v2, :cond_5e\n",
+            "\n",
+            "    invoke-virtual {v0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl$ThumbnailInfo;->getBurstId()Ljava/lang/String;\n",
+            "\n",
+            "    move-result-object v2\n",
+            "\n",
+            "    if-nez v2, :cond_5e\n",
+            "\n",
+            "    iget-object v2, p0, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->fileManager:Lcom/oneplus/camera/io/FileManager;\n",
+            "\n",
+            "    if-eqz v2, :cond_60\n",
+            "\n",
+            "    sget-object v3, Lcom/oneplus/camera/io/FileManager;->Companion:Lcom/oneplus/camera/io/FileManager$Companion;\n",
+            "\n",
+            "    invoke-virtual {v3}, Lcom/oneplus/camera/io/FileManager$Companion;->getPROP_LATEST_MEDIA_INFO()Lcom/oneplus/base/PropertyKey;\n",
+            "\n",
+            "    move-result-object v3\n",
+            "\n",
+            "    invoke-interface {v2, v3}, Lcom/oneplus/camera/io/FileManager;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;\n",
+            "\n",
+            "    move-result-object v3\n",
+            "\n",
+            "    check-cast v3, Lcom/oneplus/camera/media/MediaInfo;\n",
+            "\n",
+            "    if-eqz v3, :cond_60\n",
+            "\n",
+            "    invoke-interface {v3}, Lcom/oneplus/camera/media/MediaInfo;->isTemporary()Z\n",
+            "\n",
+            "    move-result v4\n",
+            "\n",
+            "    if-nez v4, :cond_60\n",
+            "\n",
+            "    invoke-interface {v3}, Lcom/oneplus/camera/media/MediaInfo;->isPending()Z\n",
+            "\n",
+            "    move-result v4\n",
+            "\n",
+            "    if-nez v4, :cond_60\n",
+            "\n",
+            "    invoke-interface {v3}, Lcom/oneplus/camera/media/MediaInfo;->getContentUri()Landroid/net/Uri;\n",
+            "\n",
+            "    move-result-object v4\n",
+            "\n",
+            "    invoke-virtual {v1, v4}, Landroid/net/Uri;->equals(Ljava/lang/Object;)Z\n",
+            "\n",
+            "    move-result v4\n",
+            "\n",
+            "    if-eqz v4, :cond_60\n",
+            "\n",
+            "    :cond_5e\n",
+            "    const/4 v0, 0x1\n",
+            "\n",
+            "    return v0\n",
+            "\n",
+            "    :cond_60\n",
+            "    const/4 v0, 0x0\n",
+            "\n",
+            "    return v0\n"
+          ]
+        ],
+        [
+          18837,
+          1,
+          [
+            "    if-eqz v0, :cond_cc\n"
+          ]
+        ],
+        [
+          18864,
+          0,
+          [
+            "    if-eqz v1, :cond_19\n",
+            "\n",
+            "    invoke-direct {p0}, Lcom/oneplus/camera/ui/ThumbnailIconImpl;->portIsGalleryReady()Z\n",
+            "\n",
+            "    move-result v1\n",
+            "\n",
+            "    :cond_19\n"
+          ]
+        ],
+        [
+          18866,
+          1,
+          [
+            "    if-eqz v1, :cond_6c\n"
+          ]
+        ],
+        [
+          18873,
+          1,
+          [
+            "    if-nez v1, :cond_cc\n"
+          ]
+        ],
+        [
+          18898,
+          1,
+          [
+            "    if-eqz p0, :cond_59\n"
+          ]
+        ],
+        [
+          18933,
+          1,
+          [
+            "    goto :goto_cc\n"
+          ]
+        ],
+        [
+          18936,
+          1,
+          [
+            "    :cond_59\n"
+          ]
+        ],
+        [
+          18954,
+          1,
+          [
+            "    goto :goto_cc\n"
+          ]
+        ],
+        [
+          18957,
+          1,
+          [
+            "    :cond_6c\n"
+          ]
+        ],
+        [
+          18962,
+          1,
+          [
+            "    if-eqz v1, :cond_cc\n"
+          ]
+        ],
+        [
+          18987,
+          1,
+          [
+            "    if-eqz p0, :cond_ae\n"
+          ]
+        ],
+        [
+          19030,
+          1,
+          [
+            "    goto :goto_cc\n"
+          ]
+        ],
+        [
+          19033,
+          1,
+          [
+            "    :cond_ae\n"
+          ]
+        ],
+        [
+          19063,
+          2,
+          [
+            "    :cond_cc\n",
+            "    :goto_cc\n"
+          ]
+        ]
+      ]
+    }
+  ]
+}
