@@ -124,7 +124,13 @@
       "sha256": "d0f1f3264e599e9c5c2c58f74c47beba6061250f6717b84b340ccd927807ba0f",
       "match": false,
       "size": 1746056,
-      "derp_sha256": "d2493a45df26b9a3e99c3ad5c49372384e5287d921a301cae69b09605d137907"
+      "derp_sha256": "d2493a45df26b9a3e99c3ad5c49372384e5287d921a301cae69b09605d137907",
+      "upstream_fallback": {
+        "url": "https://raw.githubusercontent.com/SonalSingh18/android_vendor_oneplus_sm8250-common/87e9d4669d6cfd5fea52de8eecbd6b5e0227db7e/proprietary/vendor/lib64/libAlgoProcess.so",
+        "sha256": "d2493a45df26b9a3e99c3ad5c49372384e5287d921a301cae69b09605d137907",
+        "repo": "SonalSingh18/android_vendor_oneplus_sm8250-common",
+        "commit": "87e9d4669d6cfd5fea52de8eecbd6b5e0227db7e"
+      }
     },
     {
       "source": "vendor/lib64/libAncSegBaseSdk.so",
@@ -445,7 +451,13 @@
       "sha256": "b6861fd55d0e0009c1480a002465617852103d123e810683d55dcd73d3405d11",
       "match": false,
       "size": 36761168,
-      "derp_sha256": "d1943c8087bc1de12120b4dec7c6fb1dfe1196fde785a689522c81433544fc1c"
+      "derp_sha256": "d1943c8087bc1de12120b4dec7c6fb1dfe1196fde785a689522c81433544fc1c",
+      "upstream_fallback": {
+        "url": "https://raw.githubusercontent.com/SonalSingh18/android_vendor_oneplus_sm8250-common/87e9d4669d6cfd5fea52de8eecbd6b5e0227db7e/proprietary/vendor/lib64/libstblur_capture_api.so",
+        "sha256": "d1943c8087bc1de12120b4dec7c6fb1dfe1196fde785a689522c81433544fc1c",
+        "repo": "SonalSingh18/android_vendor_oneplus_sm8250-common",
+        "commit": "87e9d4669d6cfd5fea52de8eecbd6b5e0227db7e"
+      }
     },
     {
       "source": "vendor/lib64/libstdc++_vendor.so",

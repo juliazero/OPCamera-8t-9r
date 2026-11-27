@@ -1,0 +1,16 @@
+{
+  "input_sha256": "ea2cfab559f66d1d950286b1a26f9f194aae15ad2451388e16b2c3b2c1d0b187",
+  "output_sha256": "6025b5644cdf4cbec51bf8debae88d40bfd5e73c06446618c215d5e4afe2afaa",
+  "edits": [
+    [
+      4,
+      4,
+      "58140000"
+    ],
+    [
+      3196,
+      120,
+      ""
+    ]
+  ]
+}

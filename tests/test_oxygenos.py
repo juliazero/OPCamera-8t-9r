@@ -3,6 +3,7 @@ from pathlib import Path
 import unittest
 
 import build
+import build_stock
 from scripts.stock_native import apply_delta
 from scripts.stock_extract import SPEC, HttpRange
 
@@ -60,3 +61,31 @@ class OxygenosTests(unittest.TestCase):
         for start,count in ((-1,1),(90,11),(0,0)):
             with self.assertRaises(ValueError):
                 reader.get(start,count)
+
+
+    def test_stock_apk_manifest(self):
+        for dest,cfg in build_stock.APKS.items():
+            stable=build.SOURCES["apks"][dest]["entries"]
+            row=next(r for r in SPEC["files"] if r.get("stock_path")==cfg["stock_path"])
+            self.assertEqual(cfg["sha256"],row["sha256"])
+            if Path(dest).stem!="OnePlusCamera":
+                self.assertEqual(cfg["entries"],stable)
+            else:
+                def nonresource(entries):
+                    return {n:h for n,h in entries.items() if not n.startswith("res/") and n!="resources.arsc"}
+                self.assertEqual(nonresource(cfg["entries"]),nonresource(stable))
+            for name,patch in cfg["patches"].items():
+                if patch["kind"]!="stock-dex":
+                    meta=build.read_json(build.ROOT/patch["path"])
+                    self.assertEqual(meta["output_sha256"],cfg["entries"][name])
+        theme=build.read_json(build.ROOT/"patches/oxygenos/resources/color-theme.json")
+        self.assertEqual(len(theme["changes"]),44)
+
+    def test_pinned_upstream_and_local_compatibility(self):
+        upstream=[r for r in SPEC["files"] if r.get("upstream_fallback")]
+        self.assertEqual(len(upstream),2)
+        for row in upstream:
+            info=row["upstream_fallback"]
+            self.assertEqual(info["sha256"],row["derp_sha256"])
+            self.assertIn(info["commit"],info["url"])
+            self.assertEqual(len(info["commit"]),40)

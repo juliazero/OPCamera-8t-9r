@@ -1,0 +1,492 @@
+{
+  "input_sha256": "f639569c3ecb0a2237555c2eb8c625e2fb9996a733bf0c44cd468d1032a8a407",
+  "output_sha256": "9bc04b44906a9a6cda17db66e852f7a1687e46b2d30f1c5e8152ddbafa665555",
+  "edits": [
+    [
+      1508247,
+      5,
+      "0134000601"
+    ],
+    [
+      1508263,
+      5,
+      "012d000601"
+    ],
+    [
+      1508279,
+      5,
+      "0134000601"
+    ],
+    [
+      1508295,
+      5,
+      "012d000601"
+    ],
+    [
+      1508439,
+      5,
+      "012d000601"
+    ],
+    [
+      1508455,
+      5,
+      "0134000601"
+    ],
+    [
+      1508471,
+      5,
+      "012d000601"
+    ],
+    [
+      1508535,
+      5,
+      "1c00000080"
+    ],
+    [
+      1508567,
+      5,
+      "1cffffffff"
+    ],
+    [
+      1508615,
+      5,
+      "013c000601"
+    ],
+    [
+      1508631,
+      5,
+      "013d000601"
+    ],
+    [
+      1508711,
+      5,
+      "013b000601"
+    ],
+    [
+      1508759,
+      5,
+      "0134000601"
+    ],
+    [
+      1509639,
+      5,
+      "013d000601"
+    ],
+    [
+      1509655,
+      5,
+      "013d000601"
+    ],
+    [
+      1509671,
+      5,
+      "013d000601"
+    ],
+    [
+      1509687,
+      5,
+      "013d000601"
+    ],
+    [
+      1510903,
+      5,
+      "0134000601"
+    ],
+    [
+      1510919,
+      5,
+      "0134000601"
+    ],
+    [
+      1510935,
+      5,
+      "012d000601"
+    ],
+    [
+      1511079,
+      5,
+      "0134000601"
+    ],
+    [
+      1511127,
+      5,
+      "0134000601"
+    ],
+    [
+      1511143,
+      5,
+      "0134000601"
+    ],
+    [
+      1513975,
+      5,
+      "013a000601"
+    ],
+    [
+      1514119,
+      5,
+      "0134000601"
+    ],
+    [
+      1514743,
+      5,
+      "013c000601"
+    ],
+    [
+      1515383,
+      5,
+      "0134000601"
+    ],
+    [
+      1515399,
+      5,
+      "012d000601"
+    ],
+    [
+      1515415,
+      5,
+      "012d000601"
+    ],
+    [
+      1515591,
+      5,
+      "0134000601"
+    ],
+    [
+      1515623,
+      5,
+      "012d000601"
+    ],
+    [
+      1515895,
+      5,
+      "0134000601"
+    ],
+    [
+      1515927,
+      5,
+      "012d000601"
+    ],
+    [
+      1522055,
+      5,
+      "013c000601"
+    ],
+    [
+      1522263,
+      5,
+      "0134000601"
+    ],
+    [
+      1522407,
+      5,
+      "0134000601"
+    ],
+    [
+      1522423,
+      5,
+      "012d000601"
+    ],
+    [
+      1522439,
+      5,
+      "0134000601"
+    ],
+    [
+      1522455,
+      5,
+      "012d000601"
+    ],
+    [
+      1523639,
+      5,
+      "0134000601"
+    ],
+    [
+      1523895,
+      5,
+      "012d000601"
+    ],
+    [
+      1523911,
+      5,
+      "012d000601"
+    ],
+    [
+      1528091,
+      5,
+      "013d000601"
+    ],
+    [
+      1528107,
+      5,
+      "013d000601"
+    ]
+  ],
+  "changes": [
+    {
+      "resource_id": "0x7f060024",
+      "configuration": "default",
+      "before": "01:7f060139",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f060025",
+      "configuration": "default",
+      "before": "01:0106000b",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f060026",
+      "configuration": "default",
+      "before": "01:7f06013a",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f060027",
+      "configuration": "default",
+      "before": "01:7f060137",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f060030",
+      "configuration": "default",
+      "before": "01:7f060032",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f060031",
+      "configuration": "default",
+      "before": "1d:ff00bcd4",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f060032",
+      "configuration": "default",
+      "before": "1d:ff01abc1",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f060036",
+      "configuration": "default",
+      "before": "1c:2e000000",
+      "after": "1c:80000000"
+    },
+    {
+      "resource_id": "0x7f060038",
+      "configuration": "default",
+      "before": "1d:ffffffff",
+      "after": "1c:ffffffff"
+    },
+    {
+      "resource_id": "0x7f06003b",
+      "configuration": "default",
+      "before": "1d:fff3f3f3",
+      "after": "01:0106003c"
+    },
+    {
+      "resource_id": "0x7f06003c",
+      "configuration": "default",
+      "before": "1d:ffffffff",
+      "after": "01:0106003d"
+    },
+    {
+      "resource_id": "0x7f060041",
+      "configuration": "default",
+      "before": "1d:ffffffff",
+      "after": "01:0106003b"
+    },
+    {
+      "resource_id": "0x7f060044",
+      "configuration": "default",
+      "before": "01:7f0601e9",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f06007b",
+      "configuration": "default",
+      "before": "1c:26c41442",
+      "after": "01:0106003d"
+    },
+    {
+      "resource_id": "0x7f06007c",
+      "configuration": "default",
+      "before": "1c:26c41442",
+      "after": "01:0106003d"
+    },
+    {
+      "resource_id": "0x7f06007d",
+      "configuration": "default",
+      "before": "01:7f060188",
+      "after": "01:0106003d"
+    },
+    {
+      "resource_id": "0x7f06007e",
+      "configuration": "default",
+      "before": "01:7f060188",
+      "after": "01:0106003d"
+    },
+    {
+      "resource_id": "0x7f0600ca",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f0600cb",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f0600cc",
+      "configuration": "default",
+      "before": "1d:ffffffff",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f0600d5",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f0600d8",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f0600d9",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f06018a",
+      "configuration": "default",
+      "before": "1d:fffbc02d",
+      "after": "01:0106003a"
+    },
+    {
+      "resource_id": "0x7f060193",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f0601ba",
+      "configuration": "default",
+      "before": "1d:ffffc700",
+      "after": "01:0106003c"
+    },
+    {
+      "resource_id": "0x7f0601e2",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f0601e3",
+      "configuration": "default",
+      "before": "01:7f0601e4",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f0601e4",
+      "configuration": "default",
+      "before": "1d:fffafafa",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f0601ef",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f0601f1",
+      "configuration": "default",
+      "before": "1d:fffafafa",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f060202",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f060204",
+      "configuration": "default",
+      "before": "1d:fffafafa",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f060383",
+      "configuration": "default",
+      "before": "1d:ffffffff",
+      "after": "01:0106003c"
+    },
+    {
+      "resource_id": "0x7f060390",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f060399",
+      "configuration": "default",
+      "before": "01:0106000c",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f06039a",
+      "configuration": "default",
+      "before": "01:7f060138",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f06039b",
+      "configuration": "default",
+      "before": "01:7f06013b",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f06039c",
+      "configuration": "default",
+      "before": "01:7f060135",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f0603e6",
+      "configuration": "default",
+      "before": "1d:ff000000",
+      "after": "01:01060034"
+    },
+    {
+      "resource_id": "0x7f0603f6",
+      "configuration": "default",
+      "before": "1c:ffffffff",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f0603f7",
+      "configuration": "default",
+      "before": "1c:ffffffff",
+      "after": "01:0106002d"
+    },
+    {
+      "resource_id": "0x7f06007d",
+      "configuration": "night",
+      "before": "1d:ffc41442",
+      "after": "01:0106003d"
+    },
+    {
+      "resource_id": "0x7f06007e",
+      "configuration": "night",
+      "before": "1d:ffc41442",
+      "after": "01:0106003d"
+    }
+  ]
+}
