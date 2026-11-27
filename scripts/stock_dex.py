@@ -1,8 +1,4 @@
-"""Rebuild stable camera DEX files directly from the official stock APK.
-
-Research-only: the resource table and remaining native dependencies are not
-reconstructed by this command. No DerpFest APK is read.
-"""
+"""Rebuild the camera DEX files from the official OxygenOS APK."""
 import argparse
 import hashlib
 import json
@@ -10,14 +6,10 @@ from pathlib import Path
 import tempfile
 import zipfile
 
-import build
 from scripts import toolchain as tc, unified_diff
 
-ROOT = build.ROOT
+ROOT = Path(__file__).resolve().parents[1]
 CAMERA = "system/product/priv-app/OnePlusCamera/OnePlusCamera.apk"
-SPEC = build.read_json(ROOT/"oxygenos-sources.json")
-SOURCE = next(r for r in SPEC["files"] if r["source"]==
-              "product/priv-app/OnePlusCamera/OnePlusCamera.apk")
 
 
 def checked(data, expected, message):
@@ -39,15 +31,15 @@ def apply_stage(smali, meta, patch_root):
         path.write_text(result,encoding="utf8",newline="\n")
 
 
-def rebuild(apk, out, tools):
-    checked(apk.read_bytes(),SOURCE["sha256"],"Unexpected stock APK")
-    cfg = build.SOURCES["apks"][CAMERA]
+def rebuild(apk, out, tools, cfg):
+    checked(apk.read_bytes(),cfg["sha256"],"Unexpected stock APK")
     out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="stock-dex-") as directory, zipfile.ZipFile(apk) as z:
         work = Path(directory)
         for dex in ("classes.dex","classes2.dex"):
-            bridge = build.read_json(ROOT/"patches"/"oxygenos"/dex.removesuffix(".dex")/"metadata.json")
-            port = build.read_json(ROOT/cfg["patches"][dex]["path"])
+            stages = cfg["patches"][dex]
+            bridge = json.loads((ROOT/stages["bridge"]).read_text(encoding="utf8"))
+            port = json.loads((ROOT/stages["port"]).read_text(encoding="utf8"))
             if bridge["intermediate_reference_sha256"] != port["input_sha256"]:
                 raise ValueError("Bridge and port metadata do not agree")
             data = checked(z.read(dex),bridge["input_sha256"],"Unexpected stock DEX")
@@ -56,8 +48,7 @@ def rebuild(apk, out, tools):
             smali = work/(dex+"-smali")
             tc.run(tools["java"],"-cp",tools["smali"],"com.android.tools.smali.baksmali.Main",
                    "disassemble",original,"-o",smali)
-            # Do not assemble the intermediate tree: its byte layout is different
-            # from the original DerpFest container despite equal class code.
+            # Apply both stages before assembly to retain the verified DEX layout.
             apply_stage(smali,bridge,(ROOT/"patches"/"oxygenos").resolve())
             apply_stage(smali,port,(ROOT/"patches"/"smali").resolve())
             assembled = work/(dex+".patched")
@@ -79,7 +70,8 @@ def main():
     args = parser.parse_args()
     tc.OFFLINE = args.offline
     tools = tc.bootstrap(args.jdk,args.jadx,args.sdk,False)
-    rebuild(args.apk,args.output,tools)
+    apks = json.loads((ROOT/"oxygenos-apks.json").read_text(encoding="utf8"))
+    rebuild(args.apk,args.output,tools,apks[CAMERA])
 
 
 if __name__=="__main__":

@@ -1,4 +1,4 @@
-"""Experimental selective OxygenOS extractor; no full OTA download.
+"""Extract the required files from the pinned OxygenOS OTA.
 
 Uses pinned OTA metadata, verified operations and a sparse EROFS image.
 Extracted files must match the pinned per-file SHA-256.
@@ -20,6 +20,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 import urllib.request
 import zipfile
 
@@ -27,6 +28,7 @@ from scripts.payload import fields
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = json.loads((ROOT / "oxygenos-sources.json").read_text(encoding="utf8"))
+APKS = json.loads((ROOT / "oxygenos-apks.json").read_text(encoding="utf8"))
 EXTENT = re.compile(r"^\s*\d+:\s*(\d+)\.\.\s*(\d+)\s*\|\s*(\d+)\s*:\s*(\d+)\.\.\s*(\d+)\s*\|\s*(\d+)", re.M)
 
 
@@ -84,21 +86,41 @@ class HttpRange(io.RawIOBase):
         return data
 
 
+class LocalRange(io.FileIO):
+    def __init__(self, path, size):
+        super().__init__(path, "rb")
+        self.size = size
+        if os.fstat(self.fileno()).st_size != size:
+            self.close()
+            raise ValueError("Unexpected local OTA ZIP size")
+        self.lock = threading.Lock()
+
+    def get(self, offset, length):
+        check(0 <= offset < offset + length <= self.size, "Range outside OTA")
+        with self.lock:
+            self.seek(offset)
+            data = self.read(length)
+        check(len(data) == length, "Truncated local OTA range")
+        return data
+
+
 class OTA:
-    def __init__(self, cache):
+    def __init__(self, cache, source):
         self.cache = cache
-        self.http = HttpRange(SPEC["url"], SPEC["zip_size"])
-        with zipfile.ZipFile(self.http) as z:
+        self.source = source
+        with zipfile.ZipFile(source) as z:
+            check("payload.bin" in z.namelist(), "Missing payload.bin in OTA ZIP")
             p = z.getinfo("payload.bin")
             check(p.compress_type == zipfile.ZIP_STORED, "Compressed payload.bin unsupported")
-            h = self.http.get(p.header_offset, 30)
+            h = source.get(p.header_offset, 30)
             check(h[:4] == b"PK\x03\x04", "Invalid local ZIP header")
             nl, xl = struct.unpack_from("<HH", h, 26)
             base = p.header_offset + 30 + nl + xl
-            magic, version, length, siglen = struct.unpack(">4sQQI", self.http.get(base,24))
-            check(magic == b"CrAU" and version == 2 and length < 16*1024*1024,
+            magic, version, length, siglen = struct.unpack(">4sQQI", source.get(base,24))
+            check(magic == b"CrAU" and version == 2 and 0 < length < 16*1024*1024
+                  and 24+length+siglen <= p.file_size,
                   "Unsupported OTA format")
-            manifest = self.http.get(base+24, length)
+            manifest = source.get(base+24, length)
             check(digest(manifest) == SPEC["manifest_sha256"], "Unexpected OTA manifest")
             self.start = base+24+length+siglen
             self.end = base+p.file_size
@@ -112,7 +134,8 @@ class Partition:
         self.cache = collections.OrderedDict()
         self.written = set()
         self.rawdir = ota.cache / name
-        self.rawdir.mkdir(parents=True, exist_ok=True)
+        if isinstance(ota.source, HttpRange):
+            self.rawdir.mkdir(parents=True, exist_ok=True)
         info = dict(fields(ota.parts[name]))
         self.size = dict(fields(info[7]))[1]
         image.touch()
@@ -143,12 +166,16 @@ class Partition:
 
     def raw(self, a):
         off, size = a[2], a[3]
+        check(0 <= off < off+size <= self.ota.end-self.ota.start, "Operation outside payload")
+        if isinstance(self.ota.source, LocalRange):
+            data = self.ota.source.get(self.ota.start+off, size)
+            check(hashlib.sha256(data).digest() == a[8], "OTA operation checksum mismatch")
+            return data
         p = self.rawdir / f"{off}-{size}.bin"
         if p.exists():
             data = p.read_bytes()
         else:
-            check(self.ota.start+off+size <= self.ota.end, "Operation outside payload")
-            data = self.ota.http.get(self.ota.start+off, size)
+            data = self.ota.source.get(self.ota.start+off, size)
             check(hashlib.sha256(data).digest() == a[8], "OTA operation checksum mismatch")
             tmp = p.with_suffix(".partial")
             tmp.write_bytes(data)
@@ -262,8 +289,15 @@ class Erofs:
         return n
 
     def invoke_dump(self,*args):
-        return subprocess.check_output([str(self.dump),*args,str(self.p.image)],
-                                       stderr=subprocess.PIPE)
+        command = [str(self.dump), *args, str(self.p.image)]
+        for attempt in range(3):
+            try:
+                return subprocess.check_output(command, stderr=subprocess.PIPE)
+            except subprocess.CalledProcessError as exc:
+                # Some Windows launches transiently fail before dump.erofs runs.
+                if os.name != "nt" or exc.returncode != 0xC0000142 or attempt == 2:
+                    raise
+                time.sleep(0.2)
 
     def extract(self,path,expected_size):
         nid = self.resolve(path)
@@ -292,10 +326,21 @@ class Erofs:
         return self.invoke_dump("--cat","--nid="+str(nid))
 
 
-def extract_all(rows, cache, out, dump):
-    cache.mkdir(parents=True,exist_ok=True)
-    ota = OTA(cache)
-    with tempfile.TemporaryDirectory(prefix="sparse-",dir=cache) as tmp:
+def stock_rows():
+    native = [row for row in SPEC["files"] if "stock_path" in row]
+    assets = [asset for apk in APKS.values() for asset in apk["add"].values()]
+    by_path = {}
+    for row in (*native, *APKS.values(), *assets):
+        path = row["stock_path"]
+        previous = by_path.setdefault(path, row)
+        check((row["size"], row["sha256"]) == (previous["size"], previous["sha256"]),
+              "Conflicting stock input metadata: "+path)
+    return list(by_path.values())
+
+
+def extract_all(rows, ota, out, dump):
+    ota.cache.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="sparse-",dir=ota.cache) as tmp:
         partitions = {}
         try:
             for row in rows:
@@ -316,7 +361,6 @@ def extract_all(rows, cache, out, dump):
         finally:
             for fs in partitions.values():
                 fs.p.close()
-    print("Network bytes:",ota.http.transferred,flush=True)
 
 
 def main():
@@ -325,11 +369,15 @@ def main():
     parser.add_argument("--cache",type=Path,default=ROOT/".work"/"oos603")
     parser.add_argument("--output",type=Path,default=ROOT/".work"/"oxygenos-files")
     parser.add_argument("--only",action="append",help="Select stock path substring (repeatable)")
+    parser.add_argument("--local-zip",type=Path,help="Read the official OTA from a local ZIP")
     args=parser.parse_args()
-    rows=[r for r in SPEC["files"] if "stock_path" in r and
+    rows=[r for r in stock_rows() if
           (not args.only or any(s in r["stock_path"] for s in args.only))]
     check(rows,"No matching files")
-    extract_all(rows,args.cache.resolve(),args.output.resolve(),args.erofs.resolve())
+    source = (LocalRange(args.local_zip,SPEC["zip_size"]) if args.local_zip
+              else HttpRange(SPEC["url"],SPEC["zip_size"]))
+    with source:
+        extract_all(rows,OTA(args.cache.resolve(),source),args.output.resolve(),args.erofs.resolve())
 
 
 if __name__=="__main__":

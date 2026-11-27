@@ -42,7 +42,7 @@ while read -r path expected accepted; do
     fi
     check_file "$staged" "/$path"
 done < "$MODDIR/blob-allowed-hashes.txt"
-for path in etc/permissions/opcamera-library.xml etc/sysconfig/opcamera-hiddenapi.xml framework/opcamera-fwk.jar; do
+for path in etc/sysconfig/opcamera-hiddenapi.xml; do
     check_file "$MODDIR/system/$path" "/system/$path"
 done
 check_app() {

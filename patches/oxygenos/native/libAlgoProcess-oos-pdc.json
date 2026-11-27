@@ -1,0 +1,11 @@
+{
+  "input_sha256": "d0f1f3264e599e9c5c2c58f74c47beba6061250f6717b84b340ccd927807ba0f",
+  "output_sha256": "8ae480be962108f851f4d4c0448fcb8ae445dd3a426b261240502dfc34a6f1ae",
+  "edits": [
+    [
+      788492,
+      1,
+      "1b"
+    ]
+  ]
+}

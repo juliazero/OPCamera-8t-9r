@@ -56,10 +56,14 @@
     ],
     "patches": {
       "classes.dex": {
-        "kind": "stock-dex"
+        "kind": "stock-dex",
+        "bridge": "patches/oxygenos/classes/metadata.json",
+        "port": "patches/smali/OnePlusCamera/classes/metadata.json"
       },
       "classes2.dex": {
-        "kind": "stock-dex"
+        "kind": "stock-dex",
+        "bridge": "patches/oxygenos/classes2/metadata.json",
+        "port": "patches/smali/OnePlusCamera/classes2/metadata.json"
       },
       "lib/arm64-v8a/libaiseg.so": {
         "kind": "binary",
@@ -819,7 +823,7 @@
       "res/raw/shutter_long_exposure_start.ogg": "d59483950eca80c0d9fba63d3af365f97d64947db0d8afefbebe76ee1fb0fb12",
       "res/raw/shutter_photo.ogg": "c4adcb53bc604156f087447c4b4b1a60bcd0bed9eb08f53b799be8982be3ce0a",
       "resources.arsc": "9bc04b44906a9a6cda17db66e852f7a1687e46b2d30f1c5e8152ddbafa665555",
-      "AndroidManifest.xml": "85d8e6776f67ae4ee7032fb5e51a8e1316158f475604d40589140eaa5363e0c0",
+      "AndroidManifest.xml": "57950f4a13b6c3046229f2756cd3e6e94e8293cd50ad7e303a1e7018ab444c19",
       "assets/OnePlusSansText-55Rg.ttf": "7e3e5ce747090a35b0ec89ca02990832e75e0436eab5d0eda4b2d860e25bb20d",
       "assets/copyright.html": "afc26eab55b284ba07abf80a706d467faa5dfabb3673fdbe5354e47f7d7570b8",
       "assets/copyright_chs.html": "90daaa3c8c8b8df3d622011d158e8b6efbf321442a29a14dd7ff8840a8a8a99f",
@@ -2502,7 +2506,9 @@
       "res/xml/settings_video_resolution.xml": "57979200efc84ad383ecbd4512e9ba11b422ed1694e8556523790f04b4ffec6d",
       "res/xml/settings_watermark.xml": "ddaebd4a8fe488d45fad15b0c81a22af8f63f4bb6d83a1c3b2a84913586ed9d3",
       "res/xml/shortcuts.xml": "6761968e99bc9a7dce94840c903ffbf05d33a1f109ef4901c6d576a2a83f3cdd"
-    }
+    },
+    "manifest_post_patch": "patches/oxygenos/resources/OnePlusCamera-no-external-library.json",
+    "size": 148459295
   },
   "system/product/priv-app/OnePlusCameraPicProcService/OnePlusCameraPicProcService.apk": {
     "stock_path": "my_product/priv-app/OnePlusCameraPicProcService/OnePlusCameraPicProcService.apk",
@@ -2524,29 +2530,29 @@
     },
     "add": {
       "assets/opcamera_rpc/libarcsoft_hdrplus_hvx_skel.so": {
-        "rom": "november",
-        "path": "vendor/lib/rfsa/adsp/libarcsoft_hdrplus_hvx_skel.so",
-        "sha256": "6c8d168cb9089e5be99220c80d602385ae61a457b09e0ca5c4125f3cc1adf85e"
+        "sha256": "6c8d168cb9089e5be99220c80d602385ae61a457b09e0ca5c4125f3cc1adf85e",
+        "stock_path": "vendor/lib/rfsa/adsp/libarcsoft_hdrplus_hvx_skel.so",
+        "size": 504952
       },
       "assets/opcamera_rpc/libfastcvadsp.so": {
-        "rom": "november",
-        "path": "vendor/lib/rfsa/adsp/libfastcvadsp.so",
-        "sha256": "eb1b3e1884afaab3c1b5f4f9898864421ca37cd98d004ef3949a9cae13266740"
+        "sha256": "eb1b3e1884afaab3c1b5f4f9898864421ca37cd98d004ef3949a9cae13266740",
+        "stock_path": "vendor/lib/rfsa/adsp/libfastcvadsp.so",
+        "size": 1477032
       },
       "assets/opcamera_rpc/libarc_hta_driver_skel.so": {
-        "rom": "november",
-        "path": "vendor/lib/rfsa/adsp/libarc_hta_driver_skel.so",
-        "sha256": "9b27d00c4bd3fd2f2bbcbb2b97d74993699a95af3f55656a907f483546815296"
+        "sha256": "9b27d00c4bd3fd2f2bbcbb2b97d74993699a95af3f55656a907f483546815296",
+        "stock_path": "vendor/lib/rfsa/adsp/libarc_hta_driver_skel.so",
+        "size": 26520
       },
       "assets/opcamera_rpc/libdspCV_skel.so": {
-        "rom": "november",
-        "path": "vendor/lib/rfsa/adsp/libdspCV_skel.so",
-        "sha256": "2777a4ead552d5ea08ca98d8ef2004df7f771a79db14604df19d2622d7260a55"
+        "sha256": "2777a4ead552d5ea08ca98d8ef2004df7f771a79db14604df19d2622d7260a55",
+        "stock_path": "vendor/lib/rfsa/adsp/libdspCV_skel.so",
+        "size": 33304
       },
       "assets/opcamera_rpc/libhta_dsp_skel.so": {
-        "rom": "november",
-        "path": "odm/lib/rfsa/adsp/hta_lib/libhta_dsp_skel.so",
-        "sha256": "d497a094cadc16016e5fc56d881c72f47a8852ef14ba65d38d4a2ceaf440acec"
+        "sha256": "d497a094cadc16016e5fc56d881c72f47a8852ef14ba65d38d4a2ceaf440acec",
+        "stock_path": "odm/lib/rfsa/adsp/hta_lib/libhta_dsp_skel.so",
+        "size": 190780
       }
     },
     "entries": {
@@ -2886,7 +2892,7 @@
       "res/drawable-xxxhdpi-v4/text_select_handle_left_mtrl_alpha.png": "146106e39fe12c25ec9d4635fdc3767d1ec809291a211113d00c183dec68bbd7",
       "res/drawable-xxxhdpi-v4/text_select_handle_right_mtrl_alpha.png": "34499942c890890a6d9966b5240dfe61fb04cffd43cab8411df5f7e503882df1",
       "resources.arsc": "470854d9a723d69dcbc256383cacb95889baefd87001e05907884a9a1e703dae",
-      "AndroidManifest.xml": "009af2174e905a4271a4d7549936287bfb22cb94c2530063bde2407d50ce7a47",
+      "AndroidManifest.xml": "194774b9c225fb36b5ad26e296e6e7e6d1e10d2fd55c455b2db4b4a6e23a44e6",
       "META-INF/CameraNext_release.kotlin_module": "5086d3beb87c5de4765cc51928d65b9713fcb9e931caaca4ab90dd30bed9c324",
       "META-INF/OnePlusBaseLib_release.kotlin_module": "fcf497dae6e6a64a079b22692fb74d0d5d5da05a523f478ddab7ad6e1fe95ae7",
       "META-INF/OnePlusCameraPicProcServiceInterface_release.kotlin_module": "d55611fee2179ae94ce21647cdc479f284cef5a354bf62d0cc9210b926854d97",
@@ -4001,7 +4007,9 @@
       "assets/opcamera_rpc/libarc_hta_driver_skel.so": "9b27d00c4bd3fd2f2bbcbb2b97d74993699a95af3f55656a907f483546815296",
       "assets/opcamera_rpc/libdspCV_skel.so": "2777a4ead552d5ea08ca98d8ef2004df7f771a79db14604df19d2622d7260a55",
       "assets/opcamera_rpc/libhta_dsp_skel.so": "d497a094cadc16016e5fc56d881c72f47a8852ef14ba65d38d4a2ceaf440acec"
-    }
+    },
+    "manifest_post_patch": "patches/oxygenos/resources/OnePlusCameraPicProcService-no-external-library.json",
+    "size": 14613585
   },
   "system/product/priv-app/OnePlusCameraService/OnePlusCameraService.apk": {
     "stock_path": "my_product/priv-app/OnePlusCameraService/OnePlusCameraService.apk",
@@ -4022,6 +4030,7 @@
       "resources.arsc": "a8cb856393e149edcafa6fa3bf710a0da7922878932d949e8be87ebbd616d327",
       "AndroidManifest.xml": "84e0a722971d040800c82ba5e682a2cf94939e29893b78b5fcaae94cb0ed0bb2",
       "classes.dex": "b8b0b28ba84a1d50e0194030e68f2cc52ff14b72112013b82b9c3bd59e8875a8"
-    }
+    },
+    "size": 49567
   }
 }

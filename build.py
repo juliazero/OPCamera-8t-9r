@@ -1,12 +1,23 @@
 #!/usr/bin/env python3
-"""Build a local OPCamera module from verified donor files and patches."""
+"""Build OPCamera from the pinned official OxygenOS OTA."""
+import argparse
+import hashlib
+import json
+import os
 from pathlib import Path
-import argparse, hashlib, json, os, secrets, shutil, subprocess, sys, tempfile, zipfile
-from scripts import payload, toolchain as tc, unified_diff
+import secrets
+import shutil
+import subprocess
+import sys
+import tempfile
+import zipfile
 
-ROOT=Path(__file__).resolve().parent
-SOURCES=json.loads((ROOT/"sources.json").read_text(encoding="utf-8-sig"))
-VERSION=SOURCES["release"]
+from scripts import stock_dex, stock_extract, stock_native, toolchain as tc, unified_diff
+
+ROOT = Path(__file__).resolve().parent
+SPEC = stock_extract.SPEC
+APKS = stock_extract.APKS
+
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 def require(value,message):
@@ -15,62 +26,10 @@ def read_json(p):return json.loads(Path(p).read_text(encoding="utf-8-sig"))
 def write(p,b):
     p.parent.mkdir(parents=True,exist_ok=True)
     p.write_bytes(b)
-def source_refs():
-    refs={}
-    for cfg in list(SOURCES["files"].values())+list(SOURCES["apks"].values()):
-        for s in [cfg["source"],*cfg.get("add",{}).values()]:
-            require(s["rom"]=="november","Unexpected donor selection")
-            if s["path"] in refs:require(refs[s["path"]]==s["sha256"],"Conflicting source hashes")
-            refs[s["path"]]=s["sha256"]
-    return refs
-
 def verify_input(inputs,p,h):
     f=inputs/p
     require(f.is_file() and tc.filehash(f)==h,"Missing or incompatible donor file: "+p)
     return f
-
-def prepare_sources(args,tools):
-    inputs=args.inputs.resolve();refs=source_refs()
-    for path,h in refs.items():
-        f=inputs/path
-        if f.exists():verify_input(inputs,path,h)
-    missing=[p for p in refs if not (inputs/p).is_file()]
-    if not missing:
-        print("Verified",len(refs),"original donor files",flush=True);return inputs
-    if args.offline:
-        raise ValueError("Offline mode: missing donor files. See sources.json.")
-    image_dir=args.images.resolve() if args.images else ROOT/".work"/"images"
-    # Exact expected partition digests from the pinned November OTA manifest.
-    expected=SOURCES["roms"]["november"]["partitions"]
-    parts={p.split("/",1)[0] for p in missing}
-    images={}
-    for part in parts:
-        p=image_dir/(part+".img")
-        if p.is_file():
-            require(tc.filehash(p)==expected[part],"Wrong partition image: "+str(p))
-            images[part]=p
-    needed=parts-images.keys()
-    if needed:
-        rom=args.rom.resolve() if args.rom else tc.download(SOURCES["roms"]["november"]["url"],ROOT/".work"/"donor.zip")
-        require(zipfile.is_zipfile(rom),"Not a ROM ZIP; obtain the exact donor listed in README.md")
-        images.update(payload.extract_images(rom,image_dir,needed))
-    for part in sorted(parts):
-        paths=[p for p in missing if p.startswith(part+"/")]
-        image=images[part]
-        if part in ("product","system"):
-            ext=payload.Ext4(image)
-            try:
-                for p in paths:ext.extract(p.split("/",1)[1],inputs/p)
-            finally:ext.close()
-        else:
-            require(tools["erofs"] is not None,"Missing dump.erofs")
-            for p in paths:
-                b=subprocess.check_output([str(tools["erofs"]),"--cat","--path=/"+p.split("/",1)[1],str(image)])
-                require(sha(b)==refs[p],"Extracted file hash mismatch: "+p)
-                write(inputs/p,b)
-        for p in paths:verify_input(inputs,p,refs[p])
-    print("Verified",len(refs),"original donor files",flush=True)
-    return inputs
 
 def apply_binary(data,patch):
     require(sha(data)==patch["input_sha256"],"Binary patch preimage mismatch")
@@ -103,9 +62,6 @@ def apply_smali(data,patch,tools,work):
     require(sha(b)==patch["output_sha256"],"Assembled DEX differs from verified reference")
     return b
 
-def get_source(inputs,s):
-    return verify_input(inputs,s["path"],s["sha256"]).read_bytes()
-
 def local_key(tools):
     directory=ROOT/".keys";directory.mkdir(exist_ok=True)
     key=directory/"opcamera.p12";password=directory/"password.txt"
@@ -126,33 +82,6 @@ def verify_apk(p,cfg,tools):
         for name,h in cfg["entries"].items():
             require(sha(z.read(name))==h,"APK entry differs from reference: "+name)
 
-def build_apk(inputs,dest,cfg,tools,key,pw,work):
-    work.mkdir(parents=True,exist_ok=True)
-    unsigned=work/"unsigned.apk";aligned=work/"aligned.apk"
-    original=verify_input(inputs,cfg["source"]["path"],cfg["source"]["sha256"])
-    with zipfile.ZipFile(original) as a,zipfile.ZipFile(unsigned,"w",allowZip64=False) as z:
-        for i in a.infolist():
-            name=i.filename
-            if name in cfg["remove"]:continue
-            data=a.read(name)
-            if name in cfg["patches"]:
-                spec=cfg["patches"][name];patch=read_json(ROOT/spec["path"])
-                if spec["kind"]=="smali":
-                    data=apply_smali(data,patch,tools,work/name)
-                elif spec["kind"]=="binary":
-                    data=apply_binary(data,patch)
-                else:raise ValueError("Unknown patch type")
-            require(sha(data)==cfg["entries"][name],"Patched APK entry hash mismatch: "+name)
-            z.writestr(i,data)
-        for name,s in cfg["add"].items():
-            data=get_source(inputs,s)
-            require(sha(data)==cfg["entries"][name],"DSP asset mismatch: "+name)
-            z.writestr(name,data)
-    tc.run(tools["align"],"-P","16","-f","4",unsigned,aligned)
-    dest.parent.mkdir(parents=True,exist_ok=True)
-    tc.run(tools["java"],"-jar",tools["signer"],"sign","--ks",key,"--ks-key-alias","opcamera","--ks-pass","file:"+str(pw),"--v1-signing-enabled","false","--v2-signing-enabled","true","--v3-signing-enabled","true","--v4-signing-enabled","false","--out",dest,aligned)
-    verify_apk(dest,cfg,tools)
-
 def package(staging,output):
     items={p.relative_to(staging).as_posix():p for p in staging.rglob("*") if p.is_file()}
     manifest={n:tc.filehash(p) for n,p in items.items()}
@@ -160,7 +89,8 @@ def package(staging,output):
         p,h,*_=line.split()
         require(manifest["system/"+p]==h,"Native payload allowlist mismatch: "+p)
     require(not any(n.startswith("system/bin/") for n in items),"Unexpected system binary")
-    require([n for n in items if n.startswith("system/framework/")]==["system/framework/opcamera-fwk.jar"],"Unexpected framework payload")
+    require(not any(n.startswith("system/framework/") for n in items),"Unexpected framework payload")
+    require("system/etc/permissions/opcamera-library.xml" not in items,"Unexpected extra framework registration")
     write(staging/"SHA256SUMS.txt","".join(h+"  "+n+"\n" for n,h in sorted(manifest.items())).encode())
     output.parent.mkdir(parents=True,exist_ok=True)
     tmp=output.with_suffix(".partial")
@@ -179,44 +109,136 @@ def package(staging,output):
     tmp.replace(output)
     print("Built:",output,"\nSHA-256:",tc.filehash(output),"\nVerified payload entries:",len(manifest),flush=True)
 
+def stock_apk(stock, dest, cfg, tools, key, pw, work):
+    work.mkdir(parents=True,exist_ok=True)
+    original = verify_input(stock,cfg["stock_path"],cfg["sha256"])
+    dexdir = work/"dex"
+    if any(s["kind"]=="stock-dex" for s in cfg["patches"].values()):
+        stock_dex.rebuild(original,dexdir,tools,cfg)
+    unsigned,aligned = work/"unsigned.apk",work/"aligned.apk"
+    with zipfile.ZipFile(original) as a, zipfile.ZipFile(unsigned,"w",allowZip64=False) as z:
+        for i in a.infolist():
+            name = i.filename
+            if name in cfg["remove"]:
+                continue
+            data = a.read(name)
+            if name in cfg["patches"]:
+                spec = cfg["patches"][name]
+                kind = spec["kind"]
+                if kind=="stock-dex":
+                    data=(dexdir/name).read_bytes()
+                else:
+                    meta=read_json(ROOT/spec["path"])
+                    if kind=="smali":
+                        data=apply_smali(data,meta,tools,work/name)
+                    elif kind=="binary":
+                        data=apply_binary(data,meta)
+                    elif kind=="delta":
+                        data=stock_native.apply_delta(data,meta)
+                    else:
+                        raise ValueError("Unknown stock APK patch type")
+            if name == "AndroidManifest.xml" and "manifest_post_patch" in cfg:
+                data = apply_binary(data, read_json(ROOT/cfg["manifest_post_patch"]))
+            require(sha(data)==cfg["entries"][name],"Stock APK output mismatch: "+name)
+            # Original OEM ZIP extra fields include stale alignment metadata.
+            i.extra=b""
+            z.writestr(i,data)
+        for name,source in cfg["add"].items():
+            data=verify_input(stock,source["stock_path"],source["sha256"]).read_bytes()
+            require(sha(data)==cfg["entries"][name],"Stock DSP asset mismatch: "+name)
+            z.writestr(name,data)
+    tc.run(tools["align"],"-P","16","-f","4",unsigned,aligned)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    tc.run(tools["java"],"-jar",tools["signer"],"sign","--ks",key,"--ks-key-alias","opcamera",
+           "--ks-pass","file:"+str(pw),"--v1-signing-enabled","false","--v2-signing-enabled","true",
+           "--v3-signing-enabled","true","--v4-signing-enabled","false","--out",dest,aligned)
+    verify_apk(dest,cfg,tools)
+
+
+def stage_files(stock, staging):
+    for row in SPEC["files"]:
+        destination = row["destination"]
+        if "generated_config" in row:
+            data = (ROOT/row["generated_config"]).read_bytes()
+        else:
+            data = verify_input(stock,row["stock_path"],row["sha256"]).read_bytes()
+            for patch in row.get("patches",[]):
+                spec = read_json(ROOT/patch["path"])
+                if patch["kind"] == "delta":
+                    data = stock_native.apply_delta(data,spec)
+                elif patch["kind"] == "binary":
+                    data = apply_binary(data,spec)
+                else:
+                    raise ValueError("Unknown native patch type: "+patch["kind"])
+        require(sha(data)==row["output_sha256"],"Staged file hash mismatch: "+destination)
+        write(staging/destination,data)
+
+
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--rom",type=Path,help="Use a locally downloaded exact November donor ROM ZIP")
-    parser.add_argument("--inputs",type=Path,default=ROOT/"inputs",help="Verified extracted donor files")
-    parser.add_argument("--images",type=Path,help="Directory of exact extracted partition images")
-    parser.add_argument("--jdk",type=Path,help="Existing JDK home")
-    parser.add_argument("--jadx",type=Path,help="Exact pinned JADX all-in-one JAR")
-    parser.add_argument("--sdk",type=Path,help="Existing Android Build Tools 36.0.0 directory")
-    parser.add_argument("--erofs",type=Path,help="Existing dump.erofs executable")
-    parser.add_argument("--offline",action="store_true",help="Use complete local input directory and cached/supplied tools; no downloads")
-    parser.add_argument("--extract-only",action="store_true")
-    parser.add_argument("--output",type=Path,default=ROOT/"dist"/("OPCamera-v"+VERSION+"-8T-9R.zip"))
-    args=parser.parse_args()
-    require(sys.version_info>=(3,12),"Python 3.12+ required")
-    require(not args.output.exists() or args.extract_only,"Output exists; choose a different --output or remove the old build")
-    need_erofs=any(not (args.inputs/p).is_file() and p.startswith(("vendor/","odm/")) for p in source_refs())
-    tc.OFFLINE=args.offline
-    tools=tc.bootstrap(args.jdk,args.jadx,args.sdk,need_erofs,args.erofs)
-    inputs=prepare_sources(args,tools)
-    if args.extract_only:return
-    key,pw=local_key(tools)
-    workroot=ROOT/".work";workroot.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix="build-",dir=workroot) as d:
-        work=Path(d);staging=work/"module"
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--online-zip",action="store_true",help="Fetch byte ranges from the official OxygenOS OTA (default)")
+    source.add_argument("--local-zip",type=Path,help="Read the same official OTA from a local ZIP")
+    parser.add_argument("--stock",type=Path,default=ROOT/".work"/"oxygenos-files",help="Cache for verified extracted files")
+    parser.add_argument("--cache",type=Path,default=ROOT/".work"/"oos603",help="Cache for verified OTA operations")
+    parser.add_argument("--offline",action="store_true",help="Disable all downloads; use a local ZIP or a populated stock cache")
+    parser.add_argument("--output",type=Path,default=ROOT/"dist"/"OPCamera-v1.0.2-oos-official-only-test.zip")
+    parser.add_argument("--signing-key",type=Path,help="Existing PKCS12 key with alias opcamera")
+    parser.add_argument("--signing-password-file",type=Path,help="Password file for the existing PKCS12 key")
+    parser.add_argument("--jdk",type=Path)
+    parser.add_argument("--jadx",type=Path)
+    parser.add_argument("--sdk",type=Path)
+    parser.add_argument("--erofs",type=Path)
+    args = parser.parse_args()
+    require(sys.version_info >= (3,12),"Python 3.12+ required")
+    if args.online_zip and args.offline:
+        parser.error("--online-zip and --offline cannot be combined")
+    if (args.signing_key is None) != (args.signing_password_file is None):
+        parser.error("--signing-key and --signing-password-file must be provided together")
+    require(not args.output.exists(),"Output already exists; choose another --output")
+
+    stock = args.stock.resolve()
+    rows = stock_extract.stock_rows()
+    missing = [row for row in rows if not (stock/row["stock_path"]).is_file()]
+    require(not (args.offline and missing and args.local_zip is None),"Offline mode: supply --local-zip or populate the stock cache")
+    if args.local_zip is not None:
+        # Check an explicit ZIP even when every extracted file is cached.
+        with stock_extract.LocalRange(args.local_zip, SPEC["zip_size"]) as source:
+            ota = stock_extract.OTA(args.cache.resolve(),source)
+            tc.OFFLINE = args.offline
+            tools = tc.bootstrap(args.jdk,args.jadx,args.sdk,bool(missing),args.erofs)
+            if missing:
+                stock_extract.extract_all(missing,ota,stock,tools["erofs"])
+    else:
+        tc.OFFLINE = args.offline
+        tools = tc.bootstrap(args.jdk,args.jadx,args.sdk,bool(missing),args.erofs)
+        if missing:
+            with stock_extract.HttpRange(SPEC["url"],SPEC["zip_size"]) as source:
+                ota = stock_extract.OTA(args.cache.resolve(),source)
+                stock_extract.extract_all(missing,ota,stock,tools["erofs"])
+                print("OTA bytes downloaded:",source.transferred,flush=True)
+
+    if args.signing_key:
+        key, pw = args.signing_key.resolve(), args.signing_password_file.resolve()
+        require(key.is_file() and pw.is_file(),"Missing signing key or password file")
+    else:
+        key,pw = local_key(tools)
+    workroot = ROOT/".work"
+    workroot.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="stock-build-",dir=workroot) as d:
+        work = Path(d)
+        staging = work/"module"
         shutil.copytree(ROOT/"module",staging)
         shutil.copyfile(ROOT/"CHANGELOG.md",staging/"CHANGELOG.md")
-        for dest,cfg in SOURCES["files"].items():
-            data=get_source(inputs,cfg["source"])
-            if "patch" in cfg:data=apply_binary(data,read_json(ROOT/cfg["patch"]))
-            require(sha(data)==cfg["output_sha256"],"Native/support output mismatch: "+dest)
-            write(staging/dest,data)
-        for dest,cfg in SOURCES["apks"].items():
-            print("Building",Path(dest).name,flush=True)
-            build_apk(inputs,staging/dest,cfg,tools,key,pw,work/Path(dest).stem)
+        stage_files(stock,staging)
+        for dest,cfg in APKS.items():
+            stock_apk(stock,staging/dest,cfg,tools,key,pw,work/Path(dest).stem)
         package(staging,args.output.resolve())
 
-if __name__=="__main__":
-    try:main()
+
+if __name__ == "__main__":
+    try:
+        main()
     except (ValueError,OSError,subprocess.CalledProcessError,zipfile.BadZipFile) as e:
         print("Build failed:",e,file=sys.stderr)
         sys.exit(1)
