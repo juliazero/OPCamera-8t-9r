@@ -32,3 +32,27 @@ without donor binaries; they do not prove complete builds on each OS.
 Hardware functionality and root-manager limitations are documented in
 CHANGELOG.md. A locally signed build should be installed only after
 considering signature compatibility with existing camera packages.
+
+## Repeat verification (2026-11-27)
+
+Rebuilt the complete module from the verified original inputs on Windows
+using the current repository and host-specific tool caches. The resulting
+archive contains 79 validated payload entries plus SHA256SUMS.txt. All
+2,419 OnePlusCamera, 1,451 PictureProcessing and 3 CameraService APK entries
+matched the stable reference, and all 76 non-APK payloads matched exactly.
+The only differing archive entries were the three APK containers (local
+signatures) and the corresponding checksum manifest.
+
+Reference stable ZIP SHA-256:
+`450e17730db41dd0d31f5705277c6333098843d6ade39c492b0b83c7f81340c9`.
+The reference is not included in the repository. Use
+`scripts/compare_release.py` with a locally held reference to repeat the
+comparison; signatures are verified by the build step, not this comparison.
+
+The original stable module was restored on the OnePlus 8T after temporary
+no-JAR and DSP-path experiments. The original signed APKs were restored
+without clearing data, and the boot check passed with eight camera devices
+and SELinux Enforcing. The original ROM framework and cameraserver hashes
+were unchanged. A new complete camera-mode regression was not performed
+following this restoration. No experimental no-JAR or ROM-reuse patches
+are included in the stable source project.

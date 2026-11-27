@@ -163,3 +163,25 @@ Do not commit inputs, downloaded tools, generated ZIPs, APKs, private keys
 or extracted blobs. Redistribution rights for proprietary binaries have
 not been verified. See NOTICE.md; no license to the proprietary software
 is granted here.
+
+## Verify against a reference release
+
+If you have the original stable module ZIP locally, compare it with your
+locally signed build without distributing either archive:
+
+```sh
+python scripts/compare_release.py /path/to/reference.zip dist/OPCamera-v1.0.2-8T-9R.zip
+```
+
+Use the actual output filename (normally `dist/OPCamera-v1.0.2-8T-9R.zip`).
+The comparison verifies both checksum manifests, all non-APK payloads, and
+all entries within the three APKs. Signing blocks and ZIP metadata are not
+compared; the builder verifies APK signatures separately.
+
+The full native payload and original OEM compatibility JAR are deliberately
+retained in 1.0.2. The JAR is installed under the separate name
+`opcamera-fwk.jar`, not over the ROM's bootclasspath `oplus-fwk.jar`.
+The module retains its own compatible HTA skeleton and private DSP assets
+for PictureProcessing: an identical copy in a different ROM location is not
+necessarily readable by the app or discoverable by FastRPC. This keeps the
+stable payload independent of optional duplicate libraries in a target ROM.
