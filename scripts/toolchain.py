@@ -1,6 +1,6 @@
 """Download build tools locally, without system-wide installs or admin rights."""
 from pathlib import Path
-import hashlib, json, os, platform, shutil, subprocess, tarfile, urllib.request, zipfile
+import hashlib, json, os, platform, re, shutil, subprocess, tarfile, urllib.request, zipfile
 ROOT=Path(__file__).resolve().parents[1]
 CACHE=ROOT/".tools"
 OFFLINE=False
@@ -19,7 +19,7 @@ EROFS={
     ("Darwin","aarch64"):("Darwin_aarch64","a173eb78c11f13cf6fff026f10752c4811e87cc95256061186906fb008ed5c41"),
 }
 def run(*a,**kw):
-    subprocess.run([str(x) for x in a],check=True,**kw)
+    return subprocess.run([str(x) for x in a],check=True,**kw)
 def filehash(p,algo="sha256"):
     with open(p,"rb") as f:return hashlib.file_digest(f,algo).hexdigest()
 def download(url,path,expected=None,algo="sha256"):
@@ -88,7 +88,8 @@ def bootstrap(jdk=None,jadx=None,sdk=None,need_erofs=True,erofs=None):
             target=jdk_cache
             if not target.exists():unpack(ar,target)
             java=one(target,"java"+exe);keytool=java.with_name("keytool"+exe)
-    run(java,"-version")
+    java_version = run(java, "-version", stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True).stdout
+    print(java_version, end="", flush=True)
     if jadx:
         smali=Path(jadx)
     else:
@@ -105,6 +106,12 @@ def bootstrap(jdk=None,jadx=None,sdk=None,need_erofs=True,erofs=None):
         target=CACHE/"android-sdk"/host_key
         if not target.exists():unpack(ar,target)
     align=one(target,"zipalign"+exe);signer=one(target,"apksigner.jar")
+    apksigner = [java]
+    major = re.search(r'\bversion\s+"([0-9]+)', java_version)
+    if major and int(major[1]) >= 24:
+        # apksigner's bundled Conscrypt loads a native library on Java 24+.
+        apksigner.append("--enable-native-access=ALL-UNNAMED")
+    apksigner.extend(["-jar", signer])
     if system!="Windows":align.chmod(align.stat().st_mode|0o111)
     fsck=None
     if need_erofs:
@@ -118,5 +125,5 @@ def bootstrap(jdk=None,jadx=None,sdk=None,need_erofs=True,erofs=None):
             fsck=one(target,"dump.erofs"+exe)
         if system!="Windows":fsck.chmod(fsck.stat().st_mode|0o111)
         run(fsck,"-V")
-    return dict(java=java,keytool=keytool,smali=smali,align=align,signer=signer,erofs=fsck)
+    return dict(java=java,keytool=keytool,smali=smali,align=align,apksigner=apksigner,erofs=fsck)
 

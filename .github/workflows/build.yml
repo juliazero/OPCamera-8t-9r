@@ -15,9 +15,9 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
       - uses: ./.github/actions/build-module
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: OPCamera-CI-${{ github.run_id }}-${{ github.run_attempt }}
           path: dist/OPCamera-v*-8T-9R.zip

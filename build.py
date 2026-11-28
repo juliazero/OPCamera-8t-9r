@@ -74,7 +74,7 @@ def local_key(tools):
     return key,password
 
 def verify_apk(p,cfg,tools):
-    tc.run(tools["java"],"-jar",tools["signer"],"verify","--verbose",p)
+    tc.run(*tools["apksigner"],"verify","--verbose",p)
     tc.run(tools["align"],"-c","-P","16","4",p)
     with zipfile.ZipFile(p) as z:
         require(z.testzip() is None,"APK CRC failure")
@@ -149,7 +149,7 @@ def stock_apk(stock, dest, cfg, tools, key, pw, work):
             z.writestr(name,data)
     tc.run(tools["align"],"-P","16","-f","4",unsigned,aligned)
     dest.parent.mkdir(parents=True,exist_ok=True)
-    tc.run(tools["java"],"-jar",tools["signer"],"sign","--ks",key,"--ks-key-alias","opcamera",
+    tc.run(*tools["apksigner"],"sign","--ks",key,"--ks-key-alias","opcamera",
            "--ks-pass","file:"+str(pw),"--v1-signing-enabled","false","--v2-signing-enabled","true",
            "--v3-signing-enabled","true","--v4-signing-enabled","false","--out",dest,aligned)
     verify_apk(dest,cfg,tools)
