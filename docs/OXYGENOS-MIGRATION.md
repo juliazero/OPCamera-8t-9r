@@ -21,8 +21,8 @@ These inputs and patches are listed in `oxygenos-sources.json`.
 
 The equivalent OxygenOS test payload passed APatch startup checks on a
 OnePlus 8T with eight cameras and SELinux Enforcing. The camera opened
-and switched lenses. Intermittent vendor camera provider restarts are
-documented in `CODEX-HANDOFF.md`.
+and switched lenses. Testing also observed intermittent vendor camera
+provider restarts.
 
 The Windows build was verified end to end in both modes. The online test
 used the official server. The offline test used a sparse ZIP fixture
