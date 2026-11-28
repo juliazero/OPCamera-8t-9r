@@ -20,7 +20,8 @@ elif [ -n "$MAGISK_VER_CODE" ]; then
 else
   abort "! Unsupported root manager."
 fi
-ui_print "- OPCamera 1.0.2 / $device / $manager"
+version="$(sed -n 's/^version=//p' "$MODPATH/module.prop")"
+ui_print "- OPCamera $version / $device / $manager"
 [ "$device" != lemonades ] || ui_print "! OnePlus 9R: compatibility checks only; hardware testing pending."
 [ "$manager" = apatch ] || ui_print "! This root manager has not been tested on hardware."
 # Exact staged hash, then known stock/previous patch hashes. Required HAL files must exist.

@@ -12,7 +12,7 @@ import sys
 import tempfile
 import zipfile
 
-from scripts import stock_dex, stock_extract, stock_native, toolchain as tc, unified_diff
+from scripts import release, stock_dex, stock_extract, stock_native, toolchain as tc, unified_diff
 
 ROOT = Path(__file__).resolve().parent
 SPEC = stock_extract.SPEC
@@ -182,7 +182,7 @@ def main():
     parser.add_argument("--stock",type=Path,default=ROOT/".work"/"oxygenos-files",help="Cache for verified extracted files")
     parser.add_argument("--cache",type=Path,default=ROOT/".work"/"oos603",help="Cache for verified OTA operations")
     parser.add_argument("--offline",action="store_true",help="Disable all downloads; use a local ZIP or a populated stock cache")
-    parser.add_argument("--output",type=Path,default=ROOT/"dist"/"OPCamera-v1.0.2-8T-9R.zip")
+    parser.add_argument("--output",type=Path,help="Override the ZIP path derived from module/module.prop")
     parser.add_argument("--signing-key",type=Path,help="Existing PKCS12 key with alias opcamera")
     parser.add_argument("--signing-password-file",type=Path,help="Password file for the existing PKCS12 key")
     parser.add_argument("--jdk",type=Path)
@@ -195,7 +195,8 @@ def main():
         parser.error("--online-zip and --offline cannot be combined")
     if (args.signing_key is None) != (args.signing_password_file is None):
         parser.error("--signing-key and --signing-password-file must be provided together")
-    require(not args.output.exists(),"Output already exists; choose another --output")
+    output = args.output or ROOT/"dist"/release.zip_name(release.read_metadata()["version"])
+    require(not output.exists(),"Output already exists; choose another --output")
 
     stock = args.stock.resolve()
     rows = stock_extract.stock_rows()
@@ -233,7 +234,7 @@ def main():
         stage_files(stock,staging)
         for dest,cfg in APKS.items():
             stock_apk(stock,staging/dest,cfg,tools,key,pw,work/Path(dest).stem)
-        package(staging,args.output.resolve())
+        package(staging,output.resolve())
 
 
 if __name__ == "__main__":

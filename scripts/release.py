@@ -1,0 +1,166 @@
+"""Use module.prop as the source of build and release versions."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULE_PROP = ROOT / "module" / "module.prop"
+VERSION_PATTERN = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+UPDATE_SUFFIX = "/releases/latest/download/update.json"
+RELEASE_CERT = "2a76a64abdf94dee86ad94d2497643b19d68aba590f2a3ae333ec95f744d206d"
+
+
+def version_parts(version):
+    match = re.fullmatch(VERSION_PATTERN, version)
+    if match is None:
+        raise ValueError("Version must use MAJOR.MINOR.PATCH, for example 1.0.3.")
+    return tuple(map(int, match.groups()))
+
+
+def properties(text):
+    return dict(line.split("=", 1) for line in text.splitlines() if "=" in line and not line.startswith("#"))
+
+
+def version_code(value):
+    if not value.isascii() or not value.isdecimal() or not 0 < int(value) <= 2_147_483_647:
+        raise ValueError("versionCode must be a positive 32-bit integer.")
+    return int(value)
+
+
+def read_metadata(path=MODULE_PROP):
+    data = properties(path.read_text(encoding="utf8"))
+    version_parts(data["version"])
+    version_code(data["versionCode"])
+    return data
+
+
+def zip_name(version):
+    version_parts(version)
+    return f"OPCamera-v{version}-8T-9R.zip"
+
+
+def release_version(current, code, mode, custom, previous):
+    if bool(custom) != (mode == "custom"):
+        raise ValueError("Enter a version only when the custom option is selected.")
+    parts = version_parts(current)
+    if mode == "custom":
+        if version_parts(custom) <= parts:
+            raise ValueError("The custom version must be higher than module.prop. Use current for an edited version.")
+        version = custom
+    elif mode == "current":
+        version = current
+    else:
+        major, minor, patch = parts
+        version = {
+            "patch": f"{major}.{minor}.{patch + 1}",
+            "minor": f"{major}.{minor + 1}.0",
+            "major": f"{major + 1}.0.0",
+        }[mode]
+    if previous is not None:
+        previous_version, previous_code = previous
+        if version_parts(version) <= version_parts(previous_version):
+            raise ValueError(f"Release v{previous_version} already exists. Choose a higher version.")
+    else:
+        previous_code = 0
+    if mode != "current":
+        code = max(code, previous_code) + 1
+    if code <= previous_code:
+        raise ValueError(f"Set versionCode above {previous_code} in module.prop.")
+    return version, version_code(str(code))
+
+
+def latest_tag_version():
+    tags = subprocess.check_output(["git", "tag", "--list", "v*"], cwd=ROOT, text=True).splitlines()
+    versions = [tag[1:] for tag in tags if re.fullmatch(VERSION_PATTERN, tag[1:])]
+    if not versions:
+        return None
+    latest = max(versions, key=version_parts)
+    text = subprocess.check_output(
+        ["git", "show", f"v{latest}:module/module.prop"], cwd=ROOT, encoding="utf8",
+    )
+    return latest, version_code(properties(text)["versionCode"])
+
+
+def resolve(mode, custom):
+    meta = read_metadata()
+    version, code = release_version(
+        meta["version"], version_code(meta["versionCode"]), mode, custom, latest_tag_version(),
+    )
+    if mode != "current":
+        lines = MODULE_PROP.read_text(encoding="utf8").splitlines()
+        values = {"version": version, "versionCode": str(code)}
+        for name, value in values.items():
+            lines = [f"{name}={value}" if line.startswith(f"{name}=") else line for line in lines]
+        MODULE_PROP.write_text("\n".join(lines)+"\n", encoding="utf8", newline="\n")
+    return version, code
+
+
+def check_key(key, password):
+    cert = subprocess.check_output([
+        "keytool", "-exportcert", "-alias", "opcamera", "-storetype", "PKCS12",
+        "-keystore", str(key), "-storepass:file", str(password),
+    ])
+    if hashlib.sha256(cert).hexdigest() != RELEASE_CERT:
+        raise ValueError("The key does not match the published OPCamera signing certificate.")
+
+
+def make_assets(directory):
+    meta = read_metadata()
+    updates = meta["updateJson"]
+    if not updates.startswith("https://github.com/") or not updates.endswith(UPDATE_SUFFIX):
+        raise ValueError("module.prop must point to the GitHub Latest Release update.json.")
+    version = meta["version"]
+    package = zip_name(version)
+    with zipfile.ZipFile(directory / package) as archive:
+        module_prop = archive.read("module.prop")
+        changelog = archive.read("CHANGELOG.md")
+    if properties(module_prop.decode("utf8")) != meta:
+        raise ValueError("The module ZIP metadata differs from module.prop.")
+    release_url = f"{updates.removesuffix(UPDATE_SUFFIX)}/releases/download/v{version}"
+    data = {
+        "version": version,
+        "versionCode": version_code(meta["versionCode"]),
+        "zipUrl": f"{release_url}/{package}",
+        "changelog": f"{release_url}/CHANGELOG.md",
+    }
+    (directory / "module.prop").write_bytes(module_prop)
+    (directory / "CHANGELOG.md").write_bytes(changelog)
+    (directory / "update.json").write_text(json.dumps(data, indent=2)+"\n", encoding="utf8", newline="\n")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    prepare = commands.add_parser("prepare")
+    prepare.add_argument("--bump", choices=["current", "patch", "minor", "major", "custom"], required=True)
+    prepare.add_argument("--version", default="")
+    assets = commands.add_parser("assets")
+    assets.add_argument("directory", type=Path)
+    verify = commands.add_parser("check-key")
+    verify.add_argument("key", type=Path)
+    verify.add_argument("password", type=Path)
+    args = parser.parse_args()
+    if args.command == "prepare":
+        version, code = resolve(args.bump, args.version)
+        values = f"version={version}\nversion_code={code}\nzip_name={zip_name(version)}\n"
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8", newline="\n") as output:
+                output.write(values)
+        print(values, end="")
+    elif args.command == "assets":
+        make_assets(args.directory)
+    else:
+        check_key(args.key, args.password)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (ValueError, KeyError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
+        raise SystemExit(str(exc)) from None

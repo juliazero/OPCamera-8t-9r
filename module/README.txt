@@ -1,4 +1,4 @@
-OPCamera 1.0.2 for OnePlus 8T / 9R
+OPCamera for OnePlus 8T / 9R
 OxygenOS Camera 5.9.84 on Android 17 (SDK 37), ARM64, kona.
 
 Install through APatch, KernelSU or Magisk and reboot. APatch and KernelSU

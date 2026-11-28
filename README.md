@@ -27,9 +27,10 @@ Add `--offline` to use cached or locally supplied tools with the local
 ZIP. A complete extracted cache also supports `--offline` on its own.
 Use `--help` for tool paths, signing options and an alternative output path.
 
-Output is `dist/OPCamera-v1.0.2-8T-9R.zip`. Keep the
-local signing key in `.keys/` for future APK updates. To upgrade an
-existing installation, use its original signing key.
+Output is `dist/OPCamera-v<version>-8T-9R.zip`. The version and version
+code come from [`module/module.prop`](module/module.prop). Keep the local
+signing key in `.keys/` for future APK updates. An existing installation
+requires its original signing key.
 
 ## Install
 
@@ -37,5 +38,27 @@ Install the module ZIP through your root manager and reboot. APatch and
 KernelSU require an ODM-capable mounting metamodule. Magisk requires
 kernel OverlayFS. The module status in the manager reports the result of
 startup checks.
+
+## GitHub releases
+
+**Build OPCamera** uploads a ZIP to Actions for pushes to `main`, pull
+requests and manual builds. These CI ZIPs use a temporary test certificate.
+
+To prepare an official release, open **Actions → Prepare OPCamera release →
+Run workflow** on `main`. Choose `patch` (suggested), `minor`, `major`, or
+`custom` with a value such as `1.1.0`. A bump increases `versionCode`
+automatically. If you edit `version` and `versionCode` in
+`module/module.prop` yourself, choose `current`.
+
+The workflow builds with the release signing key from the `release`
+environment, saves the new version to `main`, and creates a draft with the
+ZIP, `update.json` and the changelog. Review the draft and click
+**Publish release** as the latest release. Turn off **Create draft** to
+build a signed Actions artifact without changing `main`.
+
+MMRL repositories can use [`mmrl/track.json`](mmrl/track.json). The
+module's `updateJson` points to `update.json` from the latest published
+release. The URL starts working after publishing the first release
+prepared by this workflow.
 
 [Changelog](CHANGELOG.md) · [OxygenOS build notes](docs/OXYGENOS-MIGRATION.md)
