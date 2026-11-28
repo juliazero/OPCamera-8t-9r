@@ -1,7 +1,0 @@
-{
-  "id": "opcamera_8t_9r",
-  "source": "https://github.com/juliazero/OPCamera-source",
-  "update_to": "https://raw.githubusercontent.com/juliazero/OPCamera-source/main/module/update.json",
-  "enable": true,
-  "arch": ["arm64-v8a"]
-}

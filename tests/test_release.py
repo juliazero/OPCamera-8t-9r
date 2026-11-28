@@ -32,13 +32,11 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 release.release_version(*args)
 
-    def test_artifact_metadata_and_repository_track(self):
+    def test_artifact_metadata(self):
         meta = release.read_metadata()
-        track = json.loads((release.ROOT / "track.json").read_text(encoding="utf8"))
-        self.assertEqual(track["id"], meta["id"])
-        self.assertEqual(track["update_to"], meta["updateJson"])
         version = meta["version"]
         package = release.zip_name(version)
+        download = f"https://github.com/juliazero/OPCamera-source/releases/download/v{version}"
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             bundle = folder / package
@@ -49,8 +47,8 @@ class ReleaseTests(unittest.TestCase):
             update = json.loads((folder / "update.json").read_text(encoding="utf8"))
             self.assertEqual(update["version"], version)
             self.assertEqual(update["versionCode"], int(meta["versionCode"]))
-            self.assertEqual(update["zipUrl"], track["source"] + f"/releases/download/v{version}/{package}")
-            self.assertEqual(update["changelog"], track["source"] + f"/releases/download/v{version}/CHANGELOG.md")
+            self.assertEqual(update["zipUrl"], f"{download}/{package}")
+            self.assertEqual(update["changelog"], f"{download}/CHANGELOG.md")
             self.assertEqual((folder / "CHANGELOG.md").read_bytes(), b"# Changes\n")
             with patch.object(release, "read_metadata", return_value={**meta, "versionCode": "2147483647"}):
                 with self.assertRaisesRegex(ValueError, "differs"):

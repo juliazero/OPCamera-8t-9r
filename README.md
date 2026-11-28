@@ -65,6 +65,5 @@ Magisk, APatch and KernelSU check the `updateJson` URL in the installed
 module. It points to [`module/update.json`](module/update.json) in this
 repository. Publishing a release as latest updates this feed automatically.
 The feed offers the first update when a prepared release is published.
-Module repositories can use [`track.json`](track.json).
 
 [Changelog](CHANGELOG.md) · [OxygenOS build notes](docs/OXYGENOS-MIGRATION.md)
