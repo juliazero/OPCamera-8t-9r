@@ -128,11 +128,16 @@ jobs:
             exit 1
           fi
           cp release-files/module.prop module/module.prop
-          if ! git diff --quiet -- module/module.prop; then
+          cp release-files/CHANGELOG.md module/CHANGELOG.md
+          if ! git diff --quiet -- module/module.prop module/CHANGELOG.md; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m "Prepare OPCamera $VERSION" -- module/module.prop
+              commit -m "Prepare OPCamera $VERSION" -- module/module.prop module/CHANGELOG.md
             git push origin HEAD:refs/heads/main
           fi
+          notes=(--notes 'See the attached changelog.')
+          if [[ -s release-files/release-notes.md ]]; then
+            notes=(--notes-file release-files/release-notes.md)
+          fi
           gh release create "$tag" \
-            "release-files/$ZIP_NAME" release-files/update.json release-files/CHANGELOG.md \
-            --draft --target "$(git rev-parse HEAD)" --title "OPCamera $VERSION" --generate-notes
+            "release-files/$ZIP_NAME" release-files/CHANGELOG.md \
+            --draft --target "$(git rev-parse HEAD)" --title "OPCamera $VERSION" "${notes[@]}"

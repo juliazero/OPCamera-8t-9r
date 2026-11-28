@@ -1,3 +1,4 @@
+from datetime import date
 import json
 from pathlib import Path
 import tempfile
@@ -36,40 +37,49 @@ class ReleaseTests(unittest.TestCase):
         meta = release.read_metadata()
         version = meta["version"]
         package = release.zip_name(version)
-        download = f"https://github.com/juliazero/OPCamera-source/releases/download/v{version}"
+        changelog = f"# Changelog\n\n## {version} — 2026-11-28\n\n- Current change\n\n## 0.0.1\n\n- Older change\n"
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             bundle = folder / package
             with zipfile.ZipFile(bundle, "w") as archive:
                 archive.writestr("module.prop", release.MODULE_PROP.read_bytes())
-                archive.writestr("CHANGELOG.md", b"# Changes\n")
+                archive.writestr("CHANGELOG.md", changelog)
             release.make_assets(folder)
-            update = json.loads((folder / "update.json").read_text(encoding="utf8"))
-            self.assertEqual(update["version"], version)
-            self.assertEqual(update["versionCode"], int(meta["versionCode"]))
-            self.assertEqual(update["zipUrl"], f"{download}/{package}")
-            self.assertEqual(update["changelog"], f"{download}/CHANGELOG.md")
-            self.assertEqual((folder / "CHANGELOG.md").read_bytes(), b"# Changes\n")
+            self.assertFalse((folder / "update.json").exists())
+            self.assertEqual((folder / "CHANGELOG.md").read_text(encoding="utf8"), changelog)
+            self.assertEqual((folder / "release-notes.md").read_text(encoding="utf8"), "- Current change")
             with patch.object(release, "read_metadata", return_value={**meta, "versionCode": "2147483647"}):
                 with self.assertRaisesRegex(ValueError, "differs"):
                     release.make_assets(folder)
 
-    def test_sync_feed_accepts_published_version_once(self):
+    def test_promote_unreleased_changelog(self):
+        old = "# Changelog\n\n## Unreleased\n\n- Current change\n\n## 1.0.2\n\n- Older change\n"
+        new = old.replace("## Unreleased", "## 1.0.3 — 2026-11-28")
+        with tempfile.TemporaryDirectory() as tmp:
+            changelog = Path(tmp) / "CHANGELOG.md"
+            changelog.write_text(old, encoding="utf8")
+            with patch.object(release, "CHANGELOG", changelog):
+                release.promote_changelog("1.0.3", date(2026, 11, 28))
+                release.promote_changelog("1.0.3", date(2026, 11, 28))
+            self.assertEqual(changelog.read_text(encoding="utf8"), new)
+            self.assertEqual(release.release_notes(new, "1.0.3"), "- Current change")
+
+    def test_sync_feed_uses_the_tagged_version(self):
         meta = release.read_metadata()
         previous = release.update_data({**meta, "version": "1.0.2", "versionCode": "112"})
         published = release.update_data({**meta, "version": "1.0.3", "versionCode": "113"})
         with tempfile.TemporaryDirectory() as tmp:
             feed = Path(tmp) / "current.json"
-            asset = Path(tmp) / "downloaded.json"
             release.write_update(feed, previous)
-            with patch.object(release, "UPDATE_FEED", feed):
-                release.write_update(asset, published)
+            setting = f'version=1.0.3\nversionCode=113\nupdateJson={meta["updateJson"]}\n'
+            with patch.object(release, "UPDATE_FEED", feed), patch.object(release.subprocess, "check_output", return_value=setting) as git:
                 with self.assertRaisesRegex(ValueError, "differs"):
-                    release.sync_feed(asset, "v1.0.4")
+                    release.sync_feed("v1.0.4")
                 self.assertEqual(json.loads(feed.read_text()), previous)
-                release.sync_feed(asset, "v1.0.3")
-                release.sync_feed(asset, "v1.0.3")
+                release.sync_feed("v1.0.3")
+                release.sync_feed("v1.0.3")
+                git.assert_called_with(["git", "show", "refs/tags/v1.0.3:module/module.prop"], cwd=release.ROOT, encoding="utf8")
                 self.assertEqual(json.loads(feed.read_text()), published)
-                release.write_update(asset, previous)
+                git.return_value = setting.replace("1.0.3", "1.0.2").replace("113", "112")
                 with self.assertRaisesRegex(ValueError, "must be newer"):
-                    release.sync_feed(asset, "v1.0.2")
+                    release.sync_feed("v1.0.2")

@@ -1,6 +1,7 @@
 """Use module.prop as the source of build and release versions."""
 
 import argparse
+from datetime import date
 import hashlib
 import json
 import os
@@ -11,9 +12,11 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PROP = ROOT / "module" / "module.prop"
+CHANGELOG = MODULE_PROP.with_name("CHANGELOG.md")
 UPDATE_FEED = MODULE_PROP.with_name("update.json")
 VERSION_PATTERN = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
 UPDATE_URL = re.compile(r"https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/main/module/update\.json", re.ASCII)
+UNRELEASED = re.compile(r"^## Unreleased[ \t]*$", re.MULTILINE)
 RELEASE_CERT = "2a76a64abdf94dee86ad94d2497643b19d68aba590f2a3ae333ec95f744d206d"
 
 
@@ -102,6 +105,20 @@ def resolve(mode, custom):
     return version, code
 
 
+def promote_changelog(version, release_date):
+    original = CHANGELOG.read_text(encoding="utf8")
+    updated = UNRELEASED.sub(f"## {version} — {release_date.isoformat()}", original, count=1)
+    if updated != original:
+        CHANGELOG.write_text(updated, encoding="utf8", newline="\n")
+
+
+def release_notes(changelog, version):
+    heading = re.search(rf"^## {re.escape(version)}(?:[ \t]+[^\r\n]*)?$", changelog, re.MULTILINE)
+    if heading is None:
+        return ""
+    return re.split(r"^## ", changelog[heading.end():], maxsplit=1, flags=re.MULTILINE)[0].strip()
+
+
 def check_key(key, password):
     cert = subprocess.check_output([
         "keytool", "-exportcert", "-alias", "opcamera", "-storetype", "PKCS12",
@@ -137,19 +154,27 @@ def make_assets(directory):
         changelog = archive.read("CHANGELOG.md")
     if properties(module_prop.decode("utf8")) != meta:
         raise ValueError("The module ZIP metadata differs from module.prop.")
-    data = update_data(meta)
+    text = changelog.decode("utf8")
+    if UNRELEASED.search(text):
+        raise ValueError("The module ZIP contains an Unreleased changelog section.")
     (directory / "module.prop").write_bytes(module_prop)
     (directory / "CHANGELOG.md").write_bytes(changelog)
-    write_update(directory / "update.json", data)
+    notes = release_notes(text, meta["version"])
+    (directory / "release-notes.md").write_text(notes, encoding="utf8", newline="\n")
 
 
-def sync_feed(source, tag):
+def sync_feed(tag):
     if not tag.startswith("v"):
         raise ValueError("Expected a version tag such as v1.0.3.")
-    data = json.loads(source.read_text(encoding="utf8"))
-    expected = update_data({**read_metadata(), "version": tag[1:], "versionCode": str(data["versionCode"])})
-    if data != expected or type(data["versionCode"]) is not int:
-        raise ValueError("Update metadata differs from the published release tag or asset URLs.")
+    version = tag[1:]
+    version_parts(version)
+    text = subprocess.check_output(
+        ["git", "show", f"refs/tags/{tag}:module/module.prop"], cwd=ROOT, encoding="utf8",
+    )
+    meta = properties(text)
+    if meta["version"] != version:
+        raise ValueError("The tagged module.prop version differs from the published release tag.")
+    data = update_data(meta)
     current = json.loads(UPDATE_FEED.read_text(encoding="utf8"))
     if current == data:
         return
@@ -167,7 +192,6 @@ def main():
     assets = commands.add_parser("assets")
     assets.add_argument("directory", type=Path)
     feed = commands.add_parser("sync-feed")
-    feed.add_argument("metadata", type=Path)
     feed.add_argument("tag")
     verify = commands.add_parser("check-key")
     verify.add_argument("key", type=Path)
@@ -175,6 +199,7 @@ def main():
     args = parser.parse_args()
     if args.command == "prepare":
         version, code = resolve(args.bump, args.version)
+        promote_changelog(version, date.today())
         values = f"version={version}\nversion_code={code}\nzip_name={zip_name(version)}\n"
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8", newline="\n") as output:
@@ -183,7 +208,7 @@ def main():
     elif args.command == "assets":
         make_assets(args.directory)
     elif args.command == "sync-feed":
-        sync_feed(args.metadata, args.tag)
+        sync_feed(args.tag)
     else:
         check_key(args.key, args.password)
 

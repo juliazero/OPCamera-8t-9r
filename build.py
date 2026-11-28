@@ -230,7 +230,6 @@ def main():
         work = Path(d)
         staging = work/"module"
         shutil.copytree(ROOT/"module",staging,ignore=shutil.ignore_patterns("update.json"))
-        shutil.copyfile(ROOT/"CHANGELOG.md",staging/"CHANGELOG.md")
         stage_files(stock,staging)
         for dest,cfg in APKS.items():
             stock_apk(stock,staging/dest,cfg,tools,key,pw,work/Path(dest).stem)

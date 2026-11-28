@@ -29,8 +29,8 @@ full-OTA test for the extraction algorithm. Linux, macOS and the Docker
 path have not been run on hardware in this session. CI tests source logic
 without donor binaries; they do not prove complete builds on each OS.
 
-Hardware functionality and root-manager limitations are documented in
-CHANGELOG.md. A locally signed build should be installed only after
+See the [README](../README.md) for hardware and root-manager coverage.
+A locally signed build should be installed only after
 considering signature compatibility with existing camera packages.
 
 ## Repeat verification (2026-11-27)

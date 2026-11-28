@@ -56,14 +56,15 @@ automatically. If you edit `version` and `versionCode` in
 `module/module.prop` yourself, choose `current`.
 
 The workflow builds with the release signing key from the `release`
-environment, saves the new version to `main`, and creates a draft with the
-ZIP, `update.json` and the changelog. Review the draft and click
-**Publish release** as the latest release. Turn off **Create draft** to
+environment, names the `Unreleased` changelog section after the new
+version, and saves both to `main`. It creates a draft with the ZIP,
+the full changelog and a short description for that version. Review the
+draft and click **Publish release** as the latest release. Turn off **Create draft** to
 build a signed Actions artifact without changing `main`.
 
 Magisk, APatch and KernelSU check the `updateJson` URL in the installed
 module. It points to [`module/update.json`](module/update.json) in this
-repository. Publishing a release as latest updates this feed automatically.
-The feed offers the first update when a prepared release is published.
+repository. Publishing a release as latest regenerates this feed from
+the tagged `module.prop` and the release assets.
 
-[Changelog](CHANGELOG.md) · [OxygenOS build notes](docs/OXYGENOS-MIGRATION.md)
+[Changelog](module/CHANGELOG.md) · [OxygenOS build notes](docs/OXYGENOS-MIGRATION.md)
