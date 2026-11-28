@@ -1,7 +1,7 @@
-id=opcamera_derp17_allinone
+id=opcamera_8t_9r
 name=OPCamera for OnePlus 8T / 9R
 version=1.0.2
 versionCode=112
 author=OnePlus / DerpFest contributors / juliazero
 description=[?] Waiting for reboot
-updateJson=https://github.com/juliazero/OPCamera-source/releases/latest/download/update.json
+updateJson=https://raw.githubusercontent.com/juliazero/OPCamera-source/main/module/update.json

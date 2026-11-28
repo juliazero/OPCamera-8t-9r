@@ -32,9 +32,9 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 release.release_version(*args)
 
-    def test_artifact_metadata_and_mmrl_track(self):
+    def test_artifact_metadata_and_repository_track(self):
         meta = release.read_metadata()
-        track = json.loads((release.ROOT / "mmrl" / "track.json").read_text(encoding="utf8"))
+        track = json.loads((release.ROOT / "track.json").read_text(encoding="utf8"))
         self.assertEqual(track["id"], meta["id"])
         self.assertEqual(track["update_to"], meta["updateJson"])
         version = meta["version"]
@@ -55,3 +55,23 @@ class ReleaseTests(unittest.TestCase):
             with patch.object(release, "read_metadata", return_value={**meta, "versionCode": "2147483647"}):
                 with self.assertRaisesRegex(ValueError, "differs"):
                     release.make_assets(folder)
+
+    def test_sync_feed_accepts_published_version_once(self):
+        meta = release.read_metadata()
+        previous = release.update_data({**meta, "version": "1.0.2", "versionCode": "112"})
+        published = release.update_data({**meta, "version": "1.0.3", "versionCode": "113"})
+        with tempfile.TemporaryDirectory() as tmp:
+            feed = Path(tmp) / "current.json"
+            asset = Path(tmp) / "downloaded.json"
+            release.write_update(feed, previous)
+            with patch.object(release, "UPDATE_FEED", feed):
+                release.write_update(asset, published)
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    release.sync_feed(asset, "v1.0.4")
+                self.assertEqual(json.loads(feed.read_text()), previous)
+                release.sync_feed(asset, "v1.0.3")
+                release.sync_feed(asset, "v1.0.3")
+                self.assertEqual(json.loads(feed.read_text()), published)
+                release.write_update(asset, previous)
+                with self.assertRaisesRegex(ValueError, "must be newer"):
+                    release.sync_feed(asset, "v1.0.2")

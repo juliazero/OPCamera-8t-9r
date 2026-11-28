@@ -1,7 +1,0 @@
-{
-  "id": "opcamera_derp17_allinone",
-  "source": "https://github.com/juliazero/OPCamera-source",
-  "update_to": "https://github.com/juliazero/OPCamera-source/releases/latest/download/update.json",
-  "enable": true,
-  "arch": ["arm64-v8a"]
-}

@@ -39,6 +39,11 @@ KernelSU require an ODM-capable mounting metamodule. Magisk requires
 kernel OverlayFS. The module status in the manager reports the result of
 startup checks.
 
+When upgrading from `opcamera_derp17_allinone`, install the new ZIP once
+from your root manager. Installation disables the old module and any
+queued update of it. Reboot to activate `opcamera_8t_9r`. For rollback,
+disable the new module before re-enabling the old one, then reboot.
+
 ## GitHub releases
 
 **Build OPCamera** uploads a ZIP to Actions for pushes to `main`, pull
@@ -56,9 +61,10 @@ ZIP, `update.json` and the changelog. Review the draft and click
 **Publish release** as the latest release. Turn off **Create draft** to
 build a signed Actions artifact without changing `main`.
 
-MMRL repositories can use [`mmrl/track.json`](mmrl/track.json). The
-module's `updateJson` points to `update.json` from the latest published
-release. The URL starts working after publishing the first release
-prepared by this workflow.
+Magisk, APatch and KernelSU check the `updateJson` URL in the installed
+module. It points to [`module/update.json`](module/update.json) in this
+repository. Publishing a release as latest updates this feed automatically.
+The feed offers the first update when a prepared release is published.
+Module repositories can use [`track.json`](track.json).
 
 [Changelog](CHANGELOG.md) · [OxygenOS build notes](docs/OXYGENOS-MIGRATION.md)

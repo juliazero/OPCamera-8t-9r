@@ -42,7 +42,7 @@ for path in /vendor/lib64/camera/components/com.oneplus.node.preview.so /vendor/
   [ -f "$path" ] || abort "! Required OEM preview library is missing: $path"
 done
 
-# Refuse conflicting split-module installations; keep the existing all-in-one module ID.
+# Refuse conflicting split-module installations.
 for old in opcamera_derp17_kebab opcamera_derp17_blobs opcamera_derp17_aps_compat opcamera_derp17_hw_jpeg; do
   for d in "/data/adb/modules/$old" "/data/adb/modules_update/$old"; do
     [ ! -d "$d" ] || [ -f "$d/disable" ] || [ -f "$d/remove" ] || abort "! Disable legacy module $old and reboot before installing."
@@ -93,4 +93,6 @@ done
 if [ -d /data/system/package_cache ]; then
   find /data/system/package_cache -type f -name 'OnePlusCamera-16-*' -delete 2>/dev/null
 fi
+# Run after validation and staging so a rejected package leaves the old module enabled.
+sh "$MODPATH/migrate-module-id.sh" /data/adb || abort "! Could not disable the previous OPCamera module."
 ui_print "- Installation complete. Reboot."

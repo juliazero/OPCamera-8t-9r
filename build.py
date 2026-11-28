@@ -229,7 +229,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="stock-build-",dir=workroot) as d:
         work = Path(d)
         staging = work/"module"
-        shutil.copytree(ROOT/"module",staging)
+        shutil.copytree(ROOT/"module",staging,ignore=shutil.ignore_patterns("update.json"))
         shutil.copyfile(ROOT/"CHANGELOG.md",staging/"CHANGELOG.md")
         stage_files(stock,staging)
         for dest,cfg in APKS.items():

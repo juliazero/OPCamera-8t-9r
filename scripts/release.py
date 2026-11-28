@@ -11,8 +11,9 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULE_PROP = ROOT / "module" / "module.prop"
+UPDATE_FEED = MODULE_PROP.with_name("update.json")
 VERSION_PATTERN = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
-UPDATE_SUFFIX = "/releases/latest/download/update.json"
+UPDATE_URL = re.compile(r"https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/main/module/update\.json", re.ASCII)
 RELEASE_CERT = "2a76a64abdf94dee86ad94d2497643b19d68aba590f2a3ae333ec95f744d206d"
 
 
@@ -110,28 +111,51 @@ def check_key(key, password):
         raise ValueError("The key does not match the published OPCamera signing certificate.")
 
 
+def update_data(meta):
+    match = UPDATE_URL.fullmatch(meta["updateJson"])
+    if not match:
+        raise ValueError("module.prop must point to module/update.json on GitHub main.")
+    version = meta["version"]
+    release_url = f"https://github.com/{match[1]}/releases/download/v{version}"
+    return {
+        "version": version,
+        "versionCode": version_code(meta["versionCode"]),
+        "zipUrl": f"{release_url}/{zip_name(version)}",
+        "changelog": f"{release_url}/CHANGELOG.md",
+    }
+
+
+def write_update(path, data):
+    path.write_text(json.dumps(data, indent=2)+"\n", encoding="utf8", newline="\n")
+
+
 def make_assets(directory):
     meta = read_metadata()
-    updates = meta["updateJson"]
-    if not updates.startswith("https://github.com/") or not updates.endswith(UPDATE_SUFFIX):
-        raise ValueError("module.prop must point to the GitHub Latest Release update.json.")
-    version = meta["version"]
-    package = zip_name(version)
+    package = zip_name(meta["version"])
     with zipfile.ZipFile(directory / package) as archive:
         module_prop = archive.read("module.prop")
         changelog = archive.read("CHANGELOG.md")
     if properties(module_prop.decode("utf8")) != meta:
         raise ValueError("The module ZIP metadata differs from module.prop.")
-    release_url = f"{updates.removesuffix(UPDATE_SUFFIX)}/releases/download/v{version}"
-    data = {
-        "version": version,
-        "versionCode": version_code(meta["versionCode"]),
-        "zipUrl": f"{release_url}/{package}",
-        "changelog": f"{release_url}/CHANGELOG.md",
-    }
+    data = update_data(meta)
     (directory / "module.prop").write_bytes(module_prop)
     (directory / "CHANGELOG.md").write_bytes(changelog)
-    (directory / "update.json").write_text(json.dumps(data, indent=2)+"\n", encoding="utf8", newline="\n")
+    write_update(directory / "update.json", data)
+
+
+def sync_feed(source, tag):
+    if not tag.startswith("v"):
+        raise ValueError("Expected a version tag such as v1.0.3.")
+    data = json.loads(source.read_text(encoding="utf8"))
+    expected = update_data({**read_metadata(), "version": tag[1:], "versionCode": str(data["versionCode"])})
+    if data != expected or type(data["versionCode"]) is not int:
+        raise ValueError("Update metadata differs from the published release tag or asset URLs.")
+    current = json.loads(UPDATE_FEED.read_text(encoding="utf8"))
+    if current == data:
+        return
+    if data["versionCode"] <= current["versionCode"]:
+        raise ValueError("The published versionCode must be newer than the current update feed.")
+    write_update(UPDATE_FEED, data)
 
 
 def main():
@@ -142,6 +166,9 @@ def main():
     prepare.add_argument("--version", default="")
     assets = commands.add_parser("assets")
     assets.add_argument("directory", type=Path)
+    feed = commands.add_parser("sync-feed")
+    feed.add_argument("metadata", type=Path)
+    feed.add_argument("tag")
     verify = commands.add_parser("check-key")
     verify.add_argument("key", type=Path)
     verify.add_argument("password", type=Path)
@@ -155,6 +182,8 @@ def main():
         print(values, end="")
     elif args.command == "assets":
         make_assets(args.directory)
+    elif args.command == "sync-feed":
+        sync_feed(args.metadata, args.tag)
     else:
         check_key(args.key, args.password)
 

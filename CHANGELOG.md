@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Changed the module ID to `opcamera_8t_9r`. Installation disables the old
+  `opcamera_derp17_allinone` module and any pending update before reboot.
+
 ## 1.0.2 — 2026-11-27
 
 Cumulative changelog for the complete OPCamera port, from the original donor APKs
