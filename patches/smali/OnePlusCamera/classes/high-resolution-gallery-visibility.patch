@@ -1,0 +1,48 @@
+--- a/com/oneplus/camera/capturemode/PhotoCaptureMode$onInitialize$7.smali
++++ b/com/oneplus/camera/capturemode/PhotoCaptureMode$onInitialize$7.smali
+@@ -827,45 +827,6 @@
+ 
+     .line 3135
+     :cond_275
+-    # getter for: Lcom/oneplus/camera/capturemode/PhotoCaptureMode;->FEATURE_HIDE_THUMBNAIL_ICON_WHEN_CAPTURING_HIGH_RESOLUTION:Lcom/oneplus/util/Feature;
+-    invoke-static {}, Lcom/oneplus/camera/capturemode/PhotoCaptureMode;->access$getFEATURE_HIDE_THUMBNAIL_ICON_WHEN_CAPTURING_HIGH_RESOLUTION$cp()Lcom/oneplus/util/Feature;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0}, Lcom/oneplus/util/Feature;->isTrue()Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_298
+-
+-    if-eqz v12, :cond_298
+-
+-    .line 3136
+-    iget-object v0, v7, Lcom/oneplus/camera/capturemode/PhotoCaptureMode$onInitialize$7;->this$0:Lcom/oneplus/camera/capturemode/PhotoCaptureMode;
+-
+-    # getter for: Lcom/oneplus/camera/capturemode/PhotoCaptureMode;->thumbnailIcon:Lcom/oneplus/camera/ui/ThumbnailIcon;
+-    invoke-static {v0}, Lcom/oneplus/camera/capturemode/PhotoCaptureMode;->access$getThumbnailIcon$p(Lcom/oneplus/camera/capturemode/PhotoCaptureMode;)Lcom/oneplus/camera/ui/ThumbnailIcon;
+-
+-    move-result-object v1
+-
+-    if-eqz v1, :cond_290
+-
+-    invoke-static {v1, v8, v10, v9}, Lcom/oneplus/camera/ui/ThumbnailIcon$DefaultImpls;->hide$default(Lcom/oneplus/camera/ui/ThumbnailIcon;IILjava/lang/Object;)Lcom/oneplus/base/Handle;
+-
+-    move-result-object v1
+-
+-    if-eqz v1, :cond_290
+-
+-    goto :goto_295
+-
+-    :cond_290
+-    sget-object v1, Lcom/oneplus/base/Handle;->INVALID:Lcom/oneplus/base/Handle;
+-
+-    invoke-static {v1, v13}, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+-
+-    :goto_295
+-    invoke-static {v0, v1}, Lcom/oneplus/camera/capturemode/PhotoCaptureMode;->access$setHideThumbIconHandle$p(Lcom/oneplus/camera/capturemode/PhotoCaptureMode;Lcom/oneplus/base/Handle;)V
+-
+     .line 3142
+     :cond_298
+     :goto_298
