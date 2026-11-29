@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.4 - 2026-11-29
+
+- Fixed a crash after taking a photo with Magisk when module SELinux rules
+  were not loaded because preinit storage was unavailable.
+- Added an animated processing ring around the gallery thumbnail until the
+  final photo is ready.
+- Restored the missing low-light HDR library from official OxygenOS.
+- Tested photo capture and hardware JPEG encoding after reboot on the 8T
+  with Magisk 31.1 and SELinux Enforcing.
+
 ## 1.0.3 — 2026-11-28
 
 - Added update checks in APatch, Magisk and KernelSU.

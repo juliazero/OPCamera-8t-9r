@@ -90,6 +90,19 @@
       "output_sha256": "d497a094cadc16016e5fc56d881c72f47a8852ef14ba65d38d4a2ceaf440acec"
     },
     {
+      "destination": "system/vendor/lib64/camera/components/com.oneplus.node.preview.so",
+      "stock_path": "vendor/lib64/camera/components/com.oneplus.node.preview.so",
+      "sha256": "b56588852b37e9719de0e6299885aca7eb55f7a56f38af163f0364748fd9260a",
+      "size": 87448,
+      "output_sha256": "7a9f02f203921e6cfe734135ed5f43c3a27efb0dad054715aadde2bfa875fb55",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib64_camera_components_com.oneplus.node.preview.so.json"
+        }
+      ]
+    },
+    {
       "destination": "system/vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
       "stock_path": "vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
       "sha256": "0d86d3aaa2423260149e56bac1f36b5cf4dd0119ed43d6ab86298f4b1ddb51d1",
@@ -339,6 +352,13 @@
       "output_sha256": "1f6a06d27bec6afb858db91468a969a0940f12560b1ac01d94edf384975113d0"
     },
     {
+      "destination": "system/vendor/lib64/libarcsoft_low_light_hdr.so",
+      "stock_path": "vendor/lib64/libarcsoft_low_light_hdr.so",
+      "sha256": "e1767df93ddf6a4310a20bd2e95d3f16530a6075a11a0151be56e2db45ba2218",
+      "size": 6436912,
+      "output_sha256": "e1767df93ddf6a4310a20bd2e95d3f16530a6075a11a0151be56e2db45ba2218"
+    },
+    {
       "destination": "system/vendor/lib64/libc++_shared.so",
       "stock_path": "vendor/lib64/libc++_shared.so",
       "sha256": "cbf48c05fd429d280da9947a3e59623bc2918a4522e47335330b3fac8bc4c4e1",
@@ -483,19 +503,6 @@
         {
           "kind": "binary",
           "path": "patches/native/lib64_libyuv2.so.json"
-        }
-      ]
-    },
-    {
-      "destination": "system/vendor/lib64/camera/components/com.oneplus.node.preview.so",
-      "stock_path": "vendor/lib64/camera/components/com.oneplus.node.preview.so",
-      "sha256": "b56588852b37e9719de0e6299885aca7eb55f7a56f38af163f0364748fd9260a",
-      "size": 87448,
-      "output_sha256": "7a9f02f203921e6cfe734135ed5f43c3a27efb0dad054715aadde2bfa875fb55",
-      "patches": [
-        {
-          "kind": "binary",
-          "path": "patches/native/lib64_camera_components_com.oneplus.node.preview.so.json"
         }
       ]
     }

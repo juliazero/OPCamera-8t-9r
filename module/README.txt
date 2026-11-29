@@ -10,6 +10,7 @@ to stop mounting its files. Use the original signing key when updating
 installed camera APKs. Application data can be retained.
 
 Verified on a OnePlus 8T running crDroid with APatch Hybrid Mount and
-SELinux Enforcing. The 9R, KernelSU and Magisk still need hardware tests.
+SELinux Enforcing. Magisk 31.1 photo capture and reboot were verified on the 8T.
+The 9R and KernelSU still need hardware tests.
 
 See CHANGELOG.md for changes and SHA256SUMS.txt for payload hashes.

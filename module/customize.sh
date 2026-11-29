@@ -23,7 +23,7 @@ fi
 version="$(sed -n 's/^version=//p' "$MODPATH/module.prop")"
 ui_print "- OPCamera $version / $device / $manager"
 [ "$device" != lemonades ] || ui_print "! OnePlus 9R: compatibility checks only; hardware testing pending."
-[ "$manager" = apatch ] || ui_print "! This root manager has not been tested on hardware."
+[ "$manager" != kernelsu ] || ui_print "! KernelSU has not been tested on hardware."
 # Exact staged hash, then known stock/previous patch hashes. Required HAL files must exist.
 while read -r path expected accepted; do
   [ -n "$path" ] || continue

@@ -5,6 +5,20 @@ LOG="$MODDIR/props.log"
 [ -f "$MODDIR/skip_mount" ] && exit 0
 # Magisk-only read-only ODM overlay. No upperdir or changes to the physical partition.
 if [ "$(cat "$MODDIR/root-manager" 2>/dev/null)" = magisk ]; then
+  # Magisk can skip module sepolicy.rule when no preinit storage is available.
+  # Reapply only this module's existing camera HAL rules before apps start.
+  POLICY=/data/adb/magisk/magiskpolicy
+  if [ -x "$POLICY" ] && [ -f "$MODDIR/sepolicy.rule" ]; then
+    if "$POLICY" --live --apply "$MODDIR/sepolicy.rule" > "$MODDIR/sepolicy.log" 2>&1; then
+      echo "Camera HAL policy applied" >> "$MODDIR/sepolicy.log"
+    else
+      echo "Camera HAL policy application failed" >> "$MODDIR/sepolicy.log"
+      exit 1
+    fi
+  else
+    echo "Missing magiskpolicy or sepolicy.rule" > "$MODDIR/sepolicy.log"
+    exit 1
+  fi
   ODM="$MODDIR/odm-files/lib64"
   if [ -d "$ODM" ]; then
     # restorecon may have run after installation.
