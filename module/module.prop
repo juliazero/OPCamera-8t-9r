@@ -1,7 +1,7 @@
 id=opcamera_8t_9r
 name=OPCamera for OnePlus 8T / 9R
-version=1.0.5
-versionCode=115
+version=1.0.3
+versionCode=113
 author=OnePlus / DerpFest contributors / juliazero
 description=[?] Waiting for reboot
 updateJson=https://raw.githubusercontent.com/juliazero/OPCamera-source/main/module/update.json

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.0.4 - 2026-11-29
+## Unreleased
 
 - Fixed a crash after taking a photo with Magisk when module SELinux rules
   were not loaded because preinit storage was unavailable.
