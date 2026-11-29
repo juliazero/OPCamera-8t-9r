@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.5 — 2026-11-29
 
 - Unified photo and video thumbnail processing: display the progress ring
   while saving, then animate the final thumbnail without an intermediate preview.
