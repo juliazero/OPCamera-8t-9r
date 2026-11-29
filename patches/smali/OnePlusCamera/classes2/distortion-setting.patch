@@ -102,7 +102,7 @@
 +
 +    invoke-virtual {v1, v5}, Landroidx/preference/Preference;->setTitle(I)V
 +
-+    sget-object v5, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
++    sget-object v5, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
 +
 +    invoke-virtual {v1, v5}, Landroidx/preference/Preference;->setDefaultValue(Ljava/lang/Object;)V
 +

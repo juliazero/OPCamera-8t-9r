@@ -1,5 +1,14 @@
 --- a/com/oneplus/camera/hardware/OPCameraManager.smali
 +++ b/com/oneplus/camera/hardware/OPCameraManager.smali
+@@ -410,7 +410,7 @@
+ 
+     move-result-object v0
+ 
+-    const/4 v1, 0x0
++    const/4 v1, 0x1
+ 
+     const-string v2, "IsDistortionCorrectionEnabled"
+ 
 @@ -471,14 +471,14 @@
  
      if-eq v5, v6, :cond_47

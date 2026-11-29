@@ -20,7 +20,7 @@ fail() {
 status '[?] Checking...' || exit 1
 log "Starting boot checks"
 sh "$MODDIR/apply-labels.sh" >> "$LOG" 2>&1 || fail "Library label setup failed; see aps-compat.log"
-if grep -Eq '^(MOUNT_MISMATCH|COPY_FAILED|LABEL_FAILED) ' "$MODDIR/aps-compat.log" 2>/dev/null; then
+if grep -Eq '^(MISSING|MOUNT_MISMATCH|COPY_FAILED|LABEL_FAILED) ' "$MODDIR/aps-compat.log" 2>/dev/null; then
     fail "Library label setup reported errors; see aps-compat.log"
 fi
 i=0

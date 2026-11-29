@@ -25,7 +25,7 @@ class OxygenosTests(unittest.TestCase):
                 digest = meta["output_sha256"]
             self.assertEqual(row["output_sha256"],digest,row["destination"])
         files = {r["destination"]:r["output_sha256"] for r in rows}
-        self.assertEqual(len(stock_rows()),67)
+        self.assertEqual(len(stock_rows()),77)
         for line in (build.ROOT/"module/blob-allowed-hashes.txt").read_text().splitlines():
             path,digest,*_ = line.split()
             self.assertEqual(files["system/"+path],digest)

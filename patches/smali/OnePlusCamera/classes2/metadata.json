@@ -1,7 +1,7 @@
 {
   "input_sha256": "b72da21821ba36fc5ab30f0d3881f70da10793cec7d6a3df034a2e7de4ad50d8",
-  "output_sha256": "e9c94a988c40f75d6df23c821df0766fd7b8bbd2661f7d3fcd3f5377b3ac8d18",
-  "reference_sha256": "e9c94a988c40f75d6df23c821df0766fd7b8bbd2661f7d3fcd3f5377b3ac8d18",
+  "output_sha256": "a206cf56e24331c59e1926a09f05ac3b95d641128dc7eb61f2d871c5be23b83c",
+  "reference_sha256": "a206cf56e24331c59e1926a09f05ac3b95d641128dc7eb61f2d871c5be23b83c",
   "files": [
     {
       "path": "com/oneplus/camera/next/hardware/camera2/Camera2CoreImpl.smali",
@@ -12,13 +12,13 @@
     {
       "path": "com/oneplus/camera/settings/SettingsFragment.smali",
       "input_sha256": "1ceb80707c2c796fc4a62460fa7e0970bbcc8743a4e3c5342a0c4d2821de0504",
-      "output_sha256": "f9ed083a63eb226a25220a69d84918e057ea8e8b2feba90d9124ea0a9dde5c89",
+      "output_sha256": "f88f036b5047def88f30074059b175a49bcfca483de8d2967254eb63738124b7",
       "patch": "patches/smali/OnePlusCamera/classes2/distortion-setting.patch"
     },
     {
       "path": "com/oneplus/camera/ui/ThumbnailIconImpl.smali",
       "input_sha256": "7f31c22be5df1525e9cf7fba04115f0885e34f6acf675f33adea9afe232bfdc7",
-      "output_sha256": "35aad7206b2144a16163df33ef4a2660368a228eee5e9047457a0f3eddea9055",
+      "output_sha256": "d53884f94127ac1aed7893f517d118db98f3cffb617a7fb4f4255a8fe77e9201",
       "patch": "patches/smali/OnePlusCamera/classes2/gallery-thumbnail-readiness.patch"
     }
   ]

@@ -352,11 +352,81 @@
       "output_sha256": "1f6a06d27bec6afb858db91468a969a0940f12560b1ac01d94edf384975113d0"
     },
     {
+      "destination": "system/vendor/lib64/libarcsoft_dualcam_refocus_right.so",
+      "stock_path": "vendor/lib64/libarcsoft_dualcam_refocus_right.so",
+      "sha256": "6592229a475986db2e8be527032eec690ad8b41624fd25c036fcf41564aca355",
+      "size": 2629104,
+      "output_sha256": "6592229a475986db2e8be527032eec690ad8b41624fd25c036fcf41564aca355"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_fringe_remove.so",
+      "stock_path": "vendor/lib64/libarcsoft_fringe_remove.so",
+      "sha256": "0e31d9e03977b807edbcaff5a8f021b37b069caf4c13936a9133602ac20709b6",
+      "size": 595736,
+      "output_sha256": "0e31d9e03977b807edbcaff5a8f021b37b069caf4c13936a9133602ac20709b6"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_hdr_couple_api.so",
+      "stock_path": "vendor/lib64/libarcsoft_hdr_couple_api.so",
+      "sha256": "e270d892346e3aa14a7531f6cc687aa1e521a8ba489b43f6ed88859afee325d8",
+      "size": 210648,
+      "output_sha256": "e270d892346e3aa14a7531f6cc687aa1e521a8ba489b43f6ed88859afee325d8"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_hdr_denoise_api.so",
+      "stock_path": "vendor/lib64/libarcsoft_hdr_denoise_api.so",
+      "sha256": "e8afaab0c280804e0f8d3637a829d954e1db64e0929d1bdb884bb073b6317e78",
+      "size": 1190704,
+      "output_sha256": "e8afaab0c280804e0f8d3637a829d954e1db64e0929d1bdb884bb073b6317e78"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_hdr_denoise_api_v4.so",
+      "stock_path": "vendor/lib64/libarcsoft_hdr_denoise_api_v4.so",
+      "sha256": "639c710c95bb7fe2b4a2c4462a0e87330725d7b685d08de9a1913603e4fc1c38",
+      "size": 1455040,
+      "output_sha256": "639c710c95bb7fe2b4a2c4462a0e87330725d7b685d08de9a1913603e4fc1c38"
+    },
+    {
       "destination": "system/vendor/lib64/libarcsoft_low_light_hdr.so",
       "stock_path": "vendor/lib64/libarcsoft_low_light_hdr.so",
       "sha256": "e1767df93ddf6a4310a20bd2e95d3f16530a6075a11a0151be56e2db45ba2218",
       "size": 6436912,
       "output_sha256": "e1767df93ddf6a4310a20bd2e95d3f16530a6075a11a0151be56e2db45ba2218"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_mfsr_frt.so",
+      "stock_path": "vendor/lib64/libarcsoft_mfsr_frt.so",
+      "sha256": "74c36e3942925c9044f08640f3db9e4d1b4124bd5208cfa0572999d600ae3aea",
+      "size": 61498008,
+      "output_sha256": "74c36e3942925c9044f08640f3db9e4d1b4124bd5208cfa0572999d600ae3aea"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_stripe_removal.so",
+      "stock_path": "vendor/lib64/libarcsoft_stripe_removal.so",
+      "sha256": "e78d3814b0020e9e3b81a8745190e148555bdde1530578c71fca677e681dfc91",
+      "size": 1193416,
+      "output_sha256": "e78d3814b0020e9e3b81a8745190e148555bdde1530578c71fca677e681dfc91"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_super_night_raw.so",
+      "stock_path": "vendor/lib64/libarcsoft_super_night_raw.so",
+      "sha256": "854657fe2c66aa89145694c75d54b61173fc9f0273f1c58fa0eda992b048a636",
+      "size": 43965656,
+      "output_sha256": "854657fe2c66aa89145694c75d54b61173fc9f0273f1c58fa0eda992b048a636"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_superportrait.so",
+      "stock_path": "vendor/lib64/libarcsoft_superportrait.so",
+      "sha256": "753bc2bcf7fdf4ecca1809c7f374f441837a53bc389ed824d8bbfcf0d7175430",
+      "size": 49750120,
+      "output_sha256": "753bc2bcf7fdf4ecca1809c7f374f441837a53bc389ed824d8bbfcf0d7175430"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_video_fringing_correction.so",
+      "stock_path": "vendor/lib64/libarcsoft_video_fringing_correction.so",
+      "sha256": "ff08f55fe1a200c5da239345e212d3040098cf0d9569d7d44f18d8c76fc4bdfe",
+      "size": 575256,
+      "output_sha256": "ff08f55fe1a200c5da239345e212d3040098cf0d9569d7d44f18d8c76fc4bdfe"
     },
     {
       "destination": "system/vendor/lib64/libc++_shared.so",

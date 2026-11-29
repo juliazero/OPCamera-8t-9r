@@ -1,7 +1,7 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "416db78d03afbd92199009a2cf8d42934aeed61f4d2cd22456a2cc7573caae04",
-  "reference_sha256": "416db78d03afbd92199009a2cf8d42934aeed61f4d2cd22456a2cc7573caae04",
+  "output_sha256": "fb4686973d1222c7619645ef53c8781c7a959dcb3a486b89f327a228c73af57a",
+  "reference_sha256": "fb4686973d1222c7619645ef53c8781c7a959dcb3a486b89f327a228c73af57a",
   "files": [
     {
       "path": "com/oneplus/blur/OnePlusBlurPreview.smali",
@@ -18,7 +18,7 @@
     {
       "path": "com/oneplus/camera/hardware/OPCameraManager.smali",
       "input_sha256": "b8f63720e21ec44a597bfac6bf233ca9d255fc63a619852776617bdd53c616fd",
-      "output_sha256": "1f1f904ef0a189256cf20b42a949ce24f52954a53bf0547b628d40b865941bb5",
+      "output_sha256": "0aa51e68a82057af9292d79ddef96a75a2f6ad8fc41e7bdd3581fa239c40247a",
       "patch": "patches/smali/OnePlusCamera/classes/camera-manager-compatibility.patch"
     },
     {

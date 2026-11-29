@@ -42,6 +42,12 @@ for path in /vendor/lib64/camera/components/com.oneplus.node.preview.so /vendor/
   [ -f "$path" ] || abort "! Required OEM preview library is missing: $path"
 done
 
+# All declared APS/SPHAL libraries must be present in the payload or target ROM.
+while IFS= read -r path; do
+  [ -n "$path" ] || continue
+  [ -f "$MODPATH/system$path" ] || [ -f "$path" ] || abort "! Required APS library missing: $path"
+done < "$MODPATH/sphal-paths.txt"
+
 # Refuse conflicting split-module installations.
 for old in opcamera_derp17_kebab opcamera_derp17_blobs opcamera_derp17_aps_compat opcamera_derp17_hw_jpeg; do
   for d in "/data/adb/modules/$old" "/data/adb/modules_update/$old"; do

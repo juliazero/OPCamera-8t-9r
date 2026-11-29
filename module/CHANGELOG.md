@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+- Unified photo and video thumbnail processing: display the progress ring
+  while saving, then animate the final thumbnail without an intermediate preview.
+- Hide the gallery immediately when recording starts; show progress only
+  when the video is being finalized.
+- Enable lens distortion correction by default without overriding saved preferences.
+- Restore ten missing APS libraries from official OxygenOS, including SuperNight.
+- Require declared APS/SPHAL libraries during installation and boot checks.
+
 ## 1.0.4 — 2026-11-29
 
 - Fixed a crash after taking a photo with Magisk when module SELinux rules

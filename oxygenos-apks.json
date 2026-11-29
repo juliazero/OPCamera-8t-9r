@@ -89,8 +89,8 @@
     "add": {},
     "entries": {
       "assets/res.dat": "fa80e57e0614c06f0a3042c6bccc322d938233cb6046a6522ea70578cd76fd06",
-      "classes.dex": "416db78d03afbd92199009a2cf8d42934aeed61f4d2cd22456a2cc7573caae04",
-      "classes2.dex": "e9c94a988c40f75d6df23c821df0766fd7b8bbd2661f7d3fcd3f5377b3ac8d18",
+      "classes.dex": "fb4686973d1222c7619645ef53c8781c7a959dcb3a486b89f327a228c73af57a",
+      "classes2.dex": "a206cf56e24331c59e1926a09f05ac3b95d641128dc7eb61f2d871c5be23b83c",
       "lib/arm64-v8a/libAncHumBokeh-jni.so": "c6232733808579a1142212b07e34e65e2096baef0dfbb06b18effb81b644ed67",
       "lib/arm64-v8a/libAncHumBokeh.so": "15b5172c98ef5ea23794683a47966d99b42658b53bc6a3cdb494048987a4693a",
       "lib/arm64-v8a/libBokehPre.so": "148e01d8eab4917d097f69fa41c6920ff088e54502f899257047d661255ad476",
