@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 — 2026-11-29
 
 - Restore OEM camera identity in session and capture metadata for all eight camera devices. This restores the original HDR preview frame handling and native filter processing.
 - Remove redundant software preview filter, selfie mirror, night, portrait and white balance workarounds; retain lens distortion correction, UI improvements and core Android compatibility patches.
