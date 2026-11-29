@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Restore OEM camera identity in session and capture metadata for all eight camera devices. This restores the original HDR preview frame handling and native filter processing.
+- Remove redundant software preview filter, selfie mirror, night, portrait and white balance workarounds; retain lens distortion correction, UI improvements and core Android compatibility patches.
+- Known limitation: fast filter scrolling can show older frames briefly due to camera pipeline latency. No experimental debounce, LUT diagnostics or queue changes are included.
+
 ## 1.0.6 — 2026-11-29
 
 - Fixed live filter previews in Super Macro mode using the software renderer.

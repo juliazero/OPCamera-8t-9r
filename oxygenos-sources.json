@@ -94,13 +94,7 @@
       "stock_path": "vendor/lib64/camera/components/com.oneplus.node.preview.so",
       "sha256": "b56588852b37e9719de0e6299885aca7eb55f7a56f38af163f0364748fd9260a",
       "size": 87448,
-      "output_sha256": "7a9f02f203921e6cfe734135ed5f43c3a27efb0dad054715aadde2bfa875fb55",
-      "patches": [
-        {
-          "kind": "binary",
-          "path": "patches/native/lib64_camera_components_com.oneplus.node.preview.so.json"
-        }
-      ]
+      "output_sha256": "b56588852b37e9719de0e6299885aca7eb55f7a56f38af163f0364748fd9260a"
     },
     {
       "destination": "system/vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
@@ -127,7 +121,7 @@
       "stock_path": "vendor/lib64/hw/com.qti.chi.override.so",
       "sha256": "4e474286d43ee252298ccd712d0b20ae87d30614e5e706e72124b959bd31c0dd",
       "size": 3848488,
-      "output_sha256": "433c19810baefb1010969a3df42b09eca67d6dcbb91bb533cea07cffdce02d01",
+      "output_sha256": "18256b69a0a1ee1aa85a1f096018a1ccdc3b0f99bc449d0219e8ec1af042ce5f",
       "patches": [
         {
           "kind": "delta",
@@ -482,13 +476,7 @@
       "stock_path": "vendor/lib64/libop-bokeh.so",
       "sha256": "79098351dee0b50afca90739ce19f9653ba47ae9fa407dedab06d6c2dbf9b9d3",
       "size": 862840,
-      "output_sha256": "d664726b57a4a5c71b9db472ad65d964bc2c75c0afdf8dfa76a2e03793730226",
-      "patches": [
-        {
-          "kind": "binary",
-          "path": "patches/native/lib64_libop-bokeh.so.json"
-        }
-      ]
+      "output_sha256": "79098351dee0b50afca90739ce19f9653ba47ae9fa407dedab06d6c2dbf9b9d3"
     },
     {
       "destination": "system/vendor/lib64/libsnpe_adsp.so",

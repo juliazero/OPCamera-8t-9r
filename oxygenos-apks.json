@@ -65,10 +65,6 @@
         "bridge": "patches/oxygenos/classes2/metadata.json",
         "port": "patches/smali/OnePlusCamera/classes2/metadata.json"
       },
-      "lib/arm64-v8a/libaiseg.so": {
-        "kind": "binary",
-        "path": "patches/native/OnePlusCamera-lib_arm64-v8a_libaiseg.so.json"
-      },
       "resources.arsc": {
         "kind": "binary",
         "path": "patches/oxygenos/resources/color-theme.json"
@@ -89,7 +85,7 @@
     "add": {},
     "entries": {
       "assets/res.dat": "fa80e57e0614c06f0a3042c6bccc322d938233cb6046a6522ea70578cd76fd06",
-      "classes.dex": "f4563b0c2d0b87fa6152a8baa11246879a6de363591905381a1739b8b544aad5",
+      "classes.dex": "f01e023eeb168381446e01316f7bdb5e5077b4a89d2c8c07ac8678fc3709f99f",
       "classes2.dex": "a206cf56e24331c59e1926a09f05ac3b95d641128dc7eb61f2d871c5be23b83c",
       "lib/arm64-v8a/libAncHumBokeh-jni.so": "c6232733808579a1142212b07e34e65e2096baef0dfbb06b18effb81b644ed67",
       "lib/arm64-v8a/libAncHumBokeh.so": "15b5172c98ef5ea23794683a47966d99b42658b53bc6a3cdb494048987a4693a",
@@ -99,7 +95,7 @@
       "lib/arm64-v8a/libOnePlusCamera.so": "1bda62792819e5ee30fe19d1ad5db1d3430e2919b153e05c37cce2a4d1fb2706",
       "lib/arm64-v8a/libQuickSnapshot.so": "77f0015ba84d5135090a2ab54b0aedb95ebacde8916fc41c977e508852db1372",
       "lib/arm64-v8a/libSNPE.so": "96c21bf93895afb1ba62416c4b7341439aeec679bfd81567bf8464ec5b5758fb",
-      "lib/arm64-v8a/libaiseg.so": "924308b1a5546a2bf904a617b6641e7f1006481beb088d4800b4192537f32ce8",
+      "lib/arm64-v8a/libaiseg.so": "3ae71b293d98da5a0c63d99eac7b63850cfc5aa3df665d6cee873b75ff981b47",
       "lib/arm64-v8a/libancbase_rt_bokeh.so": "2c3c129eae02dc7f97a59f4fd1e51b93e8e0943883470ad14f265a0415447d33",
       "lib/arm64-v8a/libarcsoft_lensstaindetection.so": "44763fa7209439dadcd06159a645aba3888d7906d7f9e5bc19654a708fd1a315",
       "lib/arm64-v8a/libarcsoft_pet_detection.so": "93001415e78ef704caa89443b9a7193f748d803117c9d3e65b22bd6418f5c611",

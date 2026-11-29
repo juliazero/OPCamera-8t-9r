@@ -1,9 +1,97 @@
 --- a/com/oneplus/camera/hardware/camera2/OPCamera2CoreImpl.smali
 +++ b/com/oneplus/camera/hardware/camera2/OPCamera2CoreImpl.smali
-@@ -5111,6 +5111,91 @@
-     return-void
- .end method
+@@ -10056,6 +10056,8 @@
  
+     .line 2009
+     :cond_11c
++    invoke-static {v1, v6}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->portAddCalibrationTags(Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;Ljava/util/HashMap;)V
++
+     sget-object v2, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->FEATURE_DUMP_VENDOR_TAG_MAP:Lcom/oneplus/util/Feature;
+ 
+     invoke-virtual {v2}, Lcom/oneplus/util/Feature;->isTrue()Z
+@@ -10300,6 +10302,8 @@
+     const-string v0, "captureRequestBuilder"
+ 
+     invoke-static {p3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
++
++    invoke-static {p3}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->portSetOemSessionPackage(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)V
+ 
+     .line 2056
+     invoke-super {p0, p1, p2, p3}, Lcom/oneplus/camera/next/hardware/camera2/Camera2CoreImpl;->onPrepareCaptureRequest(Landroid/hardware/camera2/CameraDevice;Lcom/oneplus/camera/next/hardware/Camera$CaptureParams;Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)Lcom/oneplus/camera/next/hardware/OperationResult;
+@@ -10649,6 +10653,8 @@
+ 
+     invoke-static {p5, p1}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+ 
++    invoke-static {p5}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->portSetOemSessionPackage(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)V
++
+     .line 2108
+     sget-object p1, Lcom/oneplus/base/HardwarePlatform;->Companion:Lcom/oneplus/base/HardwarePlatform$Companion;
+ 
+@@ -11533,6 +11539,8 @@
+ 
+     invoke-static {p4, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+ 
++    invoke-static {p4}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->portSetOemSessionPackage(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)V
++
+     .line 2306
+     invoke-super {p0, p1, p2, p3, p4}, Lcom/oneplus/camera/next/hardware/camera2/Camera2CoreImpl;->onPreparePreviewCaptureRequest(Landroid/hardware/camera2/CameraDevice;Lcom/oneplus/camera/next/hardware/Camera$PreviewParams;Lcom/oneplus/camera/next/hardware/OperationResult;Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)Lcom/oneplus/camera/next/hardware/OperationResult;
+ 
+@@ -11687,6 +11695,8 @@
+     const-string v0, "captureRequestBuilder"
+ 
+     invoke-static {p3, v0}, Lkotlin/jvm/internal/Intrinsics;->checkParameterIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
++
++    invoke-static {p3}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->portSetOemSessionPackage(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)V
+ 
+     .line 2383
+     invoke-super {p0, p1, p2, p3}, Lcom/oneplus/camera/next/hardware/camera2/Camera2CoreImpl;->onPrepareReprocessCaptureRequest(Landroid/hardware/camera2/CameraDevice;Lcom/oneplus/camera/next/hardware/Camera$CaptureParams;Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)Lcom/oneplus/camera/next/hardware/OperationResult;
+@@ -14710,3 +14720,93 @@
+ 
+     return-object p0
+ .end method
++
++.method private static final portSetOemSessionPackage(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)V
++    .registers 5
++
++    const-string v0, "com.oplus.packageName"
++    const-class v1, [B
++    invoke-static {v0, v1}, Lcom/oneplus/camera/next/hardware/camera2/Camera2Kt;->newCaptureRequestKey(Ljava/lang/String;Ljava/lang/Class;)Landroid/hardware/camera2/CaptureRequest$Key;
++    move-result-object v0
++    if-eqz v0, :done
++
++    const/16 v2, 0x13
++    new-array v2, v2, [B
++    fill-array-data v2, :package_bytes
++    invoke-virtual {p0, v0, v1, v2}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
++
++
++    :done
++    return-void
++
++    :package_bytes
++    .array-data 1
++        0x63t
++        0x6ft
++        0x6dt
++        0x2et
++        0x6ft
++        0x6et
++        0x65t
++        0x70t
++        0x6ct
++        0x75t
++        0x73t
++        0x2et
++        0x63t
++        0x61t
++        0x6dt
++        0x65t
++        0x72t
++        0x61t
++        0x0t
++    .end array-data
++.end method
++
 +.method private static portAddCalibrationTags(Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;Ljava/util/HashMap;)V
 +    .registers 6
 +
@@ -51,300 +139,3 @@
 +    :cond_30
 +    return-void
 +.end method
-+
-+.method private final portKeepFrontLivePreview(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)V
-+    .registers 5
-+
-+    invoke-virtual {p0}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->getRawId()Ljava/lang/String;
-+
-+    move-result-object v0
-+
-+    const-string v1, "1"
-+
-+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-+
-+    move-result v0
-+
-+    if-eqz v0, :cond_1f
-+
-+    sget-object v0, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->KEY_LIVE_PREVIEW_ENABLE:Landroid/hardware/camera2/CaptureRequest$Key;
-+
-+    const-class v1, Ljava/lang/Integer;
-+
-+    const/4 v2, 0x1
-+
-+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-+
-+    move-result-object v2
-+
-+    invoke-virtual {p1, v0, v1, v2}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
-+
-+    const-string v0, "OPCameraPort"
-+
-+    const-string v1, "Front livePreview set in request"
-+
-+    invoke-static {v0, v1}, Landroid/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
-+
-+    :cond_1f
-+    return-void
-+.end method
-+
- .method private final prepareDistortionCorrectionDecision(Landroid/os/Bundle;Ljava/util/Set;)Lcom/oneplus/camera/next/hardware/OperationResult;
-     .registers 3
-     .annotation runtime Lcom/oneplus/camera/next/hardware/AccessOnCameraDeviceThread;
-@@ -10056,13 +10141,15 @@
- 
-     .line 2009
-     :cond_11c
-+    invoke-static {v1, v6}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->portAddCalibrationTags(Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;Ljava/util/HashMap;)V
-+
-     sget-object v2, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->FEATURE_DUMP_VENDOR_TAG_MAP:Lcom/oneplus/util/Feature;
- 
-     invoke-virtual {v2}, Lcom/oneplus/util/Feature;->isTrue()Z
- 
-     move-result v2
- 
--    if-eqz v2, :cond_12b
-+    if-eqz v2, :cond_12e
- 
-     .line 2010
-     iget-object v2, v1, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->TAG:Ljava/lang/String;
-@@ -10072,7 +10159,7 @@
-     invoke-static {v2, v9}, Lcom/oneplus/base/Log;->d(Ljava/lang/String;Ljava/lang/String;)V
- 
-     .line 2011
--    :cond_12b
-+    :cond_12e
-     invoke-virtual {v6}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
- 
-     move-result-object v2
-@@ -10081,12 +10168,12 @@
- 
-     move-result-object v2
- 
--    :goto_133
-+    :goto_136
-     invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
- 
-     move-result v6
- 
--    if-eqz v6, :cond_17f
-+    if-eqz v6, :cond_182
- 
-     invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
- 
-@@ -10113,7 +10200,7 @@
- 
-     move-result v11
- 
--    if-eqz v11, :cond_16f
-+    if-eqz v11, :cond_172
- 
-     .line 2014
-     iget-object v11, v1, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->TAG:Ljava/lang/String;
-@@ -10142,13 +10229,13 @@
- 
-     invoke-static {v11, v12}, Lcom/oneplus/base/Log;->d(Ljava/lang/String;Ljava/lang/String;)V
- 
--    goto :goto_170
--
--    :cond_16f
-+    goto :goto_173
-+
-+    :cond_172
-     const/4 v13, 0x1
- 
-     .line 2015
--    :goto_170
-+    :goto_173
-     invoke-virtual {v0, v9}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
- 
-     .line 2016
-@@ -10162,10 +10249,10 @@
- 
-     invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
- 
--    goto :goto_133
-+    goto :goto_136
- 
-     .line 2018
--    :cond_17f
-+    :cond_182
-     iget-object v2, v1, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->TAG:Ljava/lang/String;
- 
-     new-instance v6, Ljava/lang/StringBuilder;
-@@ -10253,7 +10340,7 @@
- 
-     sget-object v1, Lcom/oneplus/camera/next/hardware/OperationResult;->FAILED:Lcom/oneplus/camera/next/hardware/OperationResult;
- 
--    if-ne v0, v1, :cond_1db
-+    if-ne v0, v1, :cond_1de
- 
-     .line 2041
-     sget-object v0, Lcom/oneplus/camera/next/hardware/OperationResult;->FAILED:Lcom/oneplus/camera/next/hardware/OperationResult;
-@@ -10261,7 +10348,7 @@
-     return-object v0
- 
-     .line 2044
--    :cond_1db
-+    :cond_1de
-     invoke-virtual/range {p1 .. p1}, Lcom/oneplus/camera/next/hardware/Camera$PreviewParams;->getExtras()Lcom/oneplus/camera/next/hardware/Camera$Extras;
- 
-     move-result-object v0
-@@ -10317,13 +10404,15 @@
- 
-     .line 2060
-     :cond_1a
-+    invoke-direct {p0, p3}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->portKeepFrontLivePreview(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)V
-+
-     invoke-virtual {p2}, Lcom/oneplus/camera/next/hardware/Camera$CaptureParams;->isMultiPictureShot()Z
- 
-     move-result p1
- 
-     const/4 v0, 0x2
- 
--    if-eqz p1, :cond_49
-+    if-eqz p1, :cond_4c
- 
-     sget-object p1, Lcom/oneplus/base/HardwarePlatform;->Companion:Lcom/oneplus/base/HardwarePlatform$Companion;
- 
-@@ -10339,7 +10428,7 @@
- 
-     move-result p1
- 
--    if-gtz p1, :cond_49
-+    if-gtz p1, :cond_4c
- 
-     .line 2062
-     sget-object p1, Landroid/hardware/camera2/CaptureRequest;->CONTROL_MODE:Landroid/hardware/camera2/CaptureRequest$Key;
-@@ -10368,7 +10457,7 @@
-     invoke-virtual {p3, p1, v2, v1}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
- 
-     .line 2067
--    :cond_49
-+    :cond_4c
-     sget-object p1, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->KEY_MULTI_SHOT_COUNT:Landroid/hardware/camera2/CaptureRequest$Key;
- 
-     invoke-virtual {p2}, Lcom/oneplus/camera/next/hardware/Camera$CaptureParams;->getTargetPictureCount()I
-@@ -10401,7 +10490,7 @@
- 
-     const/4 v1, 0x1
- 
--    if-ltz p1, :cond_78
-+    if-ltz p1, :cond_7b
- 
-     .line 2071
-     sget-object p1, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->KEY_STREAM_MAP:Landroid/hardware/camera2/CaptureRequest$Key;
-@@ -10420,7 +10509,7 @@
-     invoke-virtual {p3, p1, v3, v2}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
- 
-     .line 2074
--    :cond_78
-+    :cond_7b
-     invoke-virtual {p2}, Lcom/oneplus/camera/next/hardware/Camera$CaptureParams;->getExtras()Lcom/oneplus/camera/next/hardware/Camera$Extras;
- 
-     move-result-object p1
-@@ -10435,7 +10524,7 @@
- 
-     check-cast p1, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl$CaptureDecision;
- 
--    if-eqz p1, :cond_d9
-+    if-eqz p1, :cond_dc
- 
-     .line 2076
-     iget-object v0, p0, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->TAG:Ljava/lang/String;
-@@ -10516,7 +10605,7 @@
-     invoke-virtual {p3, v0, v2, p1}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
- 
-     .line 2085
--    :cond_d9
-+    :cond_dc
-     invoke-virtual {p0}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->getAverageGyroscopeValueXY()F
- 
-     move-result p1
-@@ -10526,7 +10615,7 @@
- 
-     move-result v0
- 
--    if-eqz v0, :cond_eb
-+    if-eqz v0, :cond_ee
- 
-     .line 2087
-     iget-object p0, p0, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->TAG:Ljava/lang/String;
-@@ -10535,10 +10624,10 @@
- 
-     invoke-static {p0, p1}, Lcom/oneplus/base/Log;->w(Ljava/lang/String;Ljava/lang/String;)V
- 
--    goto :goto_10c
-+    goto :goto_10f
- 
-     .line 2090
--    :cond_eb
-+    :cond_ee
-     iget-object p0, p0, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->TAG:Ljava/lang/String;
- 
-     new-instance v0, Ljava/lang/StringBuilder;
-@@ -10570,12 +10659,12 @@
-     invoke-virtual {p3, p0, v0, p1}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
- 
-     .line 2093
--    :goto_10c
-+    :goto_10f
-     invoke-virtual {p2}, Lcom/oneplus/camera/next/hardware/Camera$CaptureParams;->isMultiPictureShot()Z
- 
-     move-result p0
- 
--    if-eqz p0, :cond_11e
-+    if-eqz p0, :cond_121
- 
-     .line 2094
-     sget-object p0, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->KEY_IS_BURST_CAPTURE:Landroid/hardware/camera2/CaptureRequest$Key;
-@@ -10589,10 +10678,10 @@
- 
-     invoke-virtual {p3, p0, p2, p1}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
- 
--    goto :goto_12a
-+    goto :goto_12d
- 
-     .line 2096
--    :cond_11e
-+    :cond_121
-     sget-object p0, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->KEY_IS_BURST_CAPTURE:Landroid/hardware/camera2/CaptureRequest$Key;
- 
-     const/4 p1, 0x0
-@@ -10607,7 +10696,7 @@
-     invoke-virtual {p3, p0, p2, p1}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
- 
-     .line 2099
--    :goto_12a
-+    :goto_12d
-     sget-object p0, Lcom/oneplus/camera/next/hardware/OperationResult;->SUCCEEDED:Lcom/oneplus/camera/next/hardware/OperationResult;
- 
-     return-object p0
-@@ -11549,6 +11638,8 @@
- 
-     .line 2310
-     :cond_20
-+    invoke-direct {p0, p4}, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->portKeepFrontLivePreview(Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;)V
-+
-     sget-object p1, Lcom/oneplus/base/HardwarePlatform;->Companion:Lcom/oneplus/base/HardwarePlatform$Companion;
- 
-     invoke-virtual {p1}, Lcom/oneplus/base/HardwarePlatform$Companion;->getCurrent()Lcom/oneplus/base/HardwarePlatform;
-@@ -11563,7 +11654,7 @@
- 
-     move-result p1
- 
--    if-ltz p1, :cond_42
-+    if-ltz p1, :cond_45
- 
-     .line 2311
-     sget-object p1, Lcom/oneplus/camera/hardware/camera2/OPCamera2CoreImpl;->KEY_STREAM_MAP:Landroid/hardware/camera2/CaptureRequest$Key;
-@@ -11588,7 +11679,7 @@
-     invoke-virtual {p4, p1, p2, p0}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
- 
-     .line 2314
--    :cond_42
-+    :cond_45
-     sget-object p0, Lcom/oneplus/camera/next/hardware/OperationResult;->SUCCEEDED:Lcom/oneplus/camera/next/hardware/OperationResult;
- 
-     return-object p0

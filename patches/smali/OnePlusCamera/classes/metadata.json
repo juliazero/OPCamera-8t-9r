@@ -1,14 +1,8 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "f4563b0c2d0b87fa6152a8baa11246879a6de363591905381a1739b8b544aad5",
-  "reference_sha256": "f4563b0c2d0b87fa6152a8baa11246879a6de363591905381a1739b8b544aad5",
+  "output_sha256": "f01e023eeb168381446e01316f7bdb5e5077b4a89d2c8c07ac8678fc3709f99f",
+  "reference_sha256": "f01e023eeb168381446e01316f7bdb5e5077b4a89d2c8c07ac8678fc3709f99f",
   "files": [
-    {
-      "path": "com/oneplus/blur/OnePlusBlurPreview.smali",
-      "input_sha256": "c3191743a57f0c7226461d857ce18a75c02bbfacd1fae98f62a6f6fb681ee709",
-      "output_sha256": "986a49d1b64a73425a88fa16ff1ac7a1a1a471617cb08372bc2e3fde5f169e0a",
-      "patch": "patches/smali/OnePlusCamera/classes/portrait-segmentation-fallback.patch"
-    },
     {
       "path": "com/oneplus/camera/capturemode/AbstractCaptureMode.smali",
       "input_sha256": "2528971a4db1a9138a03d36431901ba6a6a4233f0f538d1350ba40d0f8bdc8f4",
@@ -30,32 +24,8 @@
     {
       "path": "com/oneplus/camera/hardware/camera2/OPCamera2CoreImpl.smali",
       "input_sha256": "174108ea8eda79abda38248e8edcb370577f717cfcaabfad4491def1b937b445",
-      "output_sha256": "62ec8579c9e6fac1f2da9adf34880aa1af71625a862a99eca74a954a0bf7d43c",
+      "output_sha256": "4006fafa1b38fa3c423a45e2b7dfd4c9d02708e930c0cd661608ddb28ef7be26",
       "patch": "patches/smali/OnePlusCamera/classes/camera2-preview-calibration-and-capture.patch"
-    },
-    {
-      "path": "com/oneplus/camera/hardware/camera2/wrappers/OPFilterCameraImpl.smali",
-      "input_sha256": "2290f97be37dfe2b221c8ab09ec270b6fc6a3fab3e2c30383b4e143073af504e",
-      "output_sha256": "07f5e088152eb1ad1e8b768ae4d55bcf859881de61f4e57b39ee39711d73f7a3",
-      "patch": "patches/smali/OnePlusCamera/classes/front-preview-filter-lifecycle.patch"
-    },
-    {
-      "path": "com/oneplus/camera/hardware/camera2/wrappers/OPMirrorCameraImpl.smali",
-      "input_sha256": "5650e461a89a2e94327a5f237b07566339169d34748ac17f60cdc156596e9d35",
-      "output_sha256": "7f13857b87426ae40297deff4012e0cbc66e7c4cfdabb13024f016683bb0ef12",
-      "patch": "patches/smali/OnePlusCamera/classes/selfie-mirror.patch"
-    },
-    {
-      "path": "com/oneplus/camera/hardware/camera2/wrappers/OPNightCameraImpl.smali",
-      "input_sha256": "cb7a0abf15923e95e8da33a5c6a779900806f2df4c2f220d796c97fb2b76a46b",
-      "output_sha256": "22cc7e1fbf4d7e1c672e0248452c75ae1f0daa7d1460d21caa422157e8670ea9",
-      "patch": "patches/smali/OnePlusCamera/classes/night-processing.patch"
-    },
-    {
-      "path": "com/oneplus/camera/hardware/camera2/wrappers/OPWhiteBalanceControlCameraImpl.smali",
-      "input_sha256": "8e791ce9195c596063c42b88505ed5a2bda653b22cb9b9dd66dc3bff8f0d7a42",
-      "output_sha256": "c1a5dac7f747225ad00d48d1fceacc948ad49d24cec433a1c7a918bd9d9aacc7",
-      "patch": "patches/smali/OnePlusCamera/classes/pro-white-balance.patch"
     }
   ]
 }
