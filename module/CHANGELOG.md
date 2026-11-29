@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.6 — 2026-11-29
 
 - Fixed live filter previews in Super Macro mode using the software renderer.
 - Keep the gallery processing indicator visible during 48 MP captures.
