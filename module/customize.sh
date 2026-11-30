@@ -30,7 +30,6 @@ case "$manager" in
     ;;
 esac
 [ "$device" != lemonades ] || ui_print "! OnePlus 9R: compatibility checks only; hardware testing pending."
-[ "$manager" != kernelsu ] || ui_print "! KernelSU has not been tested on hardware."
 # Always verify the staged payload. Unknown ROM variants of auxiliary libraries
 # may be replaced by our complete payload; critical HAL preimages remain strict.
 check_existing_blob() {

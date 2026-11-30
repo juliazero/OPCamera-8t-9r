@@ -1,9 +1,9 @@
 # OPCamera for OnePlus 8T / 9R
 
 Build and install OxygenOS Camera 5.9.84 on Android 17 custom ROMs.
-Tested on OnePlus 8T with crDroid and APatch Hybrid Mount. The installer
-also supports OnePlus 9R, KernelSU and Magisk. Those combinations still
-need hardware validation.
+Tested on OnePlus 8T running crDroid. Magisk, KernelSU and APatch
+(with Hybrid Mount) have been tested. OnePlus 9R is supported by the
+installer but still needs hardware validation.
 
 ## Build
 
@@ -46,12 +46,10 @@ queued update of it. Reboot to activate `opcamera_8t_9r`. For rollback,
 disable the new module before re-enabling the old one, then reboot.
 
 The module supplies missing OEM APS libraries and patched camera components.
-Unmodified camera libraries and CFR tuning files shared by LineageOS, crDroid
-and the tested DerpFest donor are reused from the ROM; their original and
-effective SHA-256 hashes are verified at install and boot. Required SPHAL
+Unmodified camera libraries and CFR tuning files are reused from the ROM;
+their original and effective SHA-256 hashes are verified at install and boot. Required SPHAL
 contexts are still applied. The ROM retains its postprocessing HIDL boundary,
 graphics/DSP runtimes, system ABI libraries, kernel drivers and calibration.
-A complete runtime regression on LineageOS is still pending.
 
 ## GitHub releases
 

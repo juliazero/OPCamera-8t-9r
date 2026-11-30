@@ -11,16 +11,14 @@ check status.log in the module directory. Disable the module and reboot
 to stop mounting its files. Use the original signing key when updating
 installed camera APKs. Application data can be retained.
 
-Verified on a OnePlus 8T running crDroid with APatch Hybrid Mount and
-SELinux Enforcing. Magisk 31.1 photo capture and reboot were verified on the 8T.
-The 9R and KernelSU still need hardware tests.
+Verified on OnePlus 8T running crDroid with SELinux Enforcing.
+Magisk, KernelSU and APatch (with Hybrid Mount) have been tested.
+OnePlus 9R still needs hardware validation.
 
 The module supplies missing OEM APS libraries and patched camera components.
-Unmodified camera libraries and CFR tuning files shared by LineageOS, crDroid
-and the tested DerpFest donor are reused from the ROM; their original and
-effective SHA-256 hashes are verified at install and boot. Required SPHAL
+Unmodified camera libraries and CFR tuning files are reused from the ROM;
+their original and effective SHA-256 hashes are verified at install and boot. Required SPHAL
 contexts are still applied. The ROM retains its postprocessing HIDL boundary,
 graphics/DSP runtimes, system ABI libraries, kernel drivers and calibration.
-A complete runtime regression on LineageOS is still pending.
 
 See CHANGELOG.md for changes and SHA256SUMS.txt for payload hashes.
