@@ -90,20 +90,6 @@
       "output_sha256": "d497a094cadc16016e5fc56d881c72f47a8852ef14ba65d38d4a2ceaf440acec"
     },
     {
-      "destination": "system/vendor/lib64/camera/components/com.oneplus.node.preview.so",
-      "stock_path": "vendor/lib64/camera/components/com.oneplus.node.preview.so",
-      "sha256": "b56588852b37e9719de0e6299885aca7eb55f7a56f38af163f0364748fd9260a",
-      "size": 87448,
-      "output_sha256": "b56588852b37e9719de0e6299885aca7eb55f7a56f38af163f0364748fd9260a"
-    },
-    {
-      "destination": "system/vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
-      "stock_path": "vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
-      "sha256": "0d86d3aaa2423260149e56bac1f36b5cf4dd0119ed43d6ab86298f4b1ddb51d1",
-      "size": 91544,
-      "output_sha256": "0d86d3aaa2423260149e56bac1f36b5cf4dd0119ed43d6ab86298f4b1ddb51d1"
-    },
-    {
       "destination": "system/vendor/lib64/hw/camera.qcom.so",
       "stock_path": "vendor/lib64/hw/camera.qcom.so",
       "sha256": "aa046e52349c39823092549e8225f4d1e3e099fac71c9d0a713a24ea86206e05",
@@ -346,6 +332,26 @@
       "output_sha256": "1f6a06d27bec6afb858db91468a969a0940f12560b1ac01d94edf384975113d0"
     },
     {
+      "destination": "system/vendor/lib64/libarcsoft_beautyshot_4.0.so",
+      "stock_path": "vendor/lib64/libarcsoft_beautyshot_4.0.so",
+      "sha256": "d6159a3696abb624d35a9d65c42fab85d17de8be566f12b6af91922b7b18d536",
+      "size": 28798712,
+      "output_sha256": "d6159a3696abb624d35a9d65c42fab85d17de8be566f12b6af91922b7b18d536"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_dualcam_refocus_preview.so",
+      "stock_path": "vendor/lib64/libarcsoft_dualcam_refocus_preview.so",
+      "sha256": "41155b324ffc2c10cf9b24282cdcbee250795955a712decb98a1ac833cbed872",
+      "size": 702920,
+      "output_sha256": "2149d077e119c0f4796a8acd114a7dd042187686d0e1f0c24d702a47b8734d59",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib64_libarcsoft_dualcam_refocus_preview.so.json"
+        }
+      ]
+    },
+    {
       "destination": "system/vendor/lib64/libarcsoft_dualcam_refocus_right.so",
       "stock_path": "vendor/lib64/libarcsoft_dualcam_refocus_right.so",
       "sha256": "6592229a475986db2e8be527032eec690ad8b41624fd25c036fcf41564aca355",
@@ -381,6 +387,45 @@
       "output_sha256": "639c710c95bb7fe2b4a2c4462a0e87330725d7b685d08de9a1913603e4fc1c38"
     },
     {
+      "destination": "system/vendor/lib64/libarcsoft_hdrplus_hvx_stub.so",
+      "stock_path": "vendor/lib64/libarcsoft_hdrplus_hvx_stub.so",
+      "sha256": "3d88fc574cdbb758d8576fb488fca93bf9e3366c9dfdb8750ad469a17439ba1d",
+      "size": 46288,
+      "output_sha256": "7829be1108daf4726c3058fd9151b8b5ad2a815c9780cde8e63956eec5f4ed07",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib64_libarcsoft_hdrplus_hvx_stub.so.json"
+        }
+      ]
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_high_dynamic_range_v4.so",
+      "stock_path": "vendor/lib64/libarcsoft_high_dynamic_range_v4.so",
+      "sha256": "85ca20fae7a6d490c1704bc95c04e271bd6a68b1f1077e2c482c04054ee285de",
+      "size": 12460224,
+      "output_sha256": "d0338455cdcd04441106fd51eff5e44f9b2c78647bcdb892c926d6b5739dfc40",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib64_libarcsoft_high_dynamic_range_v4.so.json"
+        }
+      ]
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_hta.so",
+      "stock_path": "vendor/lib64/libarcsoft_hta.so",
+      "sha256": "84fc943132dcd9e121abd3e432c2f161ab1bfd348c2d287b9865e55a9286f6e0",
+      "size": 26208,
+      "output_sha256": "b7e0bae34deecb610aee00e528fd6fb809fc841e6f5ae7f0a2721b4a1ade8ff8",
+      "patches": [
+        {
+          "kind": "binary",
+          "path": "patches/native/lib64_libarcsoft_hta.so.json"
+        }
+      ]
+    },
+    {
       "destination": "system/vendor/lib64/libarcsoft_low_light_hdr.so",
       "stock_path": "vendor/lib64/libarcsoft_low_light_hdr.so",
       "sha256": "e1767df93ddf6a4310a20bd2e95d3f16530a6075a11a0151be56e2db45ba2218",
@@ -393,6 +438,13 @@
       "sha256": "74c36e3942925c9044f08640f3db9e4d1b4124bd5208cfa0572999d600ae3aea",
       "size": 61498008,
       "output_sha256": "74c36e3942925c9044f08640f3db9e4d1b4124bd5208cfa0572999d600ae3aea"
+    },
+    {
+      "destination": "system/vendor/lib64/libarcsoft_portrait_distortion_correction_20801.so",
+      "stock_path": "vendor/lib64/libarcsoft_portrait_distortion_correction_20801.so",
+      "sha256": "c37d692861c8b2a8ba21242294f766c07ef7f5040b9019ef60b240e411648add",
+      "size": 8771256,
+      "output_sha256": "c37d692861c8b2a8ba21242294f766c07ef7f5040b9019ef60b240e411648add"
     },
     {
       "destination": "system/vendor/lib64/libarcsoft_stripe_removal.so",

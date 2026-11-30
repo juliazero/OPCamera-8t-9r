@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- Reuse 29 unchanged camera libraries and tuning files verified against LineageOS, crDroid and the DerpFest donor. Validate original ROM hashes independently of existing module overlays and recheck effective files after reboot. Preserve required SELinux contexts and native compatibility patches.
+
+- Restore the legacy camera project ID file from the device's actual bootloader project ID when available; verify its effective mount and apply scoped SELinux labeling for DarkSight/HDR project detection.
+- Increase standard ZIP Deflate compression to level 9.
+
+- Complete the missing OEM APS payload from the pinned OxygenOS OTA and retain camera-specific compatibility patches. Preserve the ROM postprocessing HIDL boundary and shared system/GPU/DSP runtimes. Match four existing SDSPRPC symbol-version compatibility edits; check all staged files and effective mounts.
+
+- Prefer the explicit KernelSU installer marker when compatibility flags overlap. Warn about differing auxiliary ROM libraries instead of rejecting them; retain strict staged payload and critical HAL checks.
+
+- Avoid false installation failures on KernelSU and APatch by replacing the fixed metamodule path check with a requirement reminder. Effective mounts are still verified after reboot.
+
 ## 1.1.0 — 2026-11-29
 
 - Restore OEM camera identity in session and capture metadata for all eight camera devices. This restores the original HDR preview frame handling and native filter processing.

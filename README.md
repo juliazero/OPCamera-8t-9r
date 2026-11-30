@@ -35,14 +35,23 @@ requires its original signing key.
 ## Install
 
 Install the module ZIP through your root manager and reboot. APatch and
-KernelSU require an ODM-capable mounting metamodule. Magisk requires
-kernel OverlayFS. The module status in the manager reports the result of
+KernelSU require an enabled ODM-capable mounting metamodule. The installer
+prints a reminder without assuming a specific metamodule layout; startup
+checks verify the effective mounted files. Magisk requires kernel OverlayFS. The module status in the manager reports the result of
 startup checks.
 
 When upgrading from `opcamera_derp17_allinone`, install the new ZIP once
 from your root manager. Installation disables the old module and any
 queued update of it. Reboot to activate `opcamera_8t_9r`. For rollback,
 disable the new module before re-enabling the old one, then reboot.
+
+The module supplies missing OEM APS libraries and patched camera components.
+Unmodified camera libraries and CFR tuning files shared by LineageOS, crDroid
+and the tested DerpFest donor are reused from the ROM; their original and
+effective SHA-256 hashes are verified at install and boot. Required SPHAL
+contexts are still applied. The ROM retains its postprocessing HIDL boundary,
+graphics/DSP runtimes, system ABI libraries, kernel drivers and calibration.
+A complete runtime regression on LineageOS is still pending.
 
 ## GitHub releases
 

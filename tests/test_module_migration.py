@@ -34,6 +34,110 @@ class MigrationTests(unittest.TestCase):
             [SHELL, SCRIPT.as_posix(), self.root.as_posix()], capture_output=True, text=True,
         )
 
+    @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise manager detection")
+    def test_metamodule_reminder_does_not_block_installation(self):
+        installer = (MODULE / "customize.sh").read_text(encoding="utf8")
+        start = installer.index('if [ "$KSU" = true ]; then')
+        end = installer.index('# Always verify the staged payload', start)
+        detection = installer[start:end]
+        self.assertNotIn("/data/adb/metamodule", detection)
+        self.assertNotIn("metamount.sh", detection)
+        harness = (
+            'abort() { printf "%s\\n" "$*"; exit 1; }\n'
+            'ui_print() { printf "%s\\n" "$*"; }\n'
+            'APATCH=$1; KSU=$2; MAGISK_VER_CODE=$3; HYBRID_MOUNT=false\n'
+            'MODPATH=$4; device=kebab\n'
+        )
+        for flags, manager in [
+            (("true", "false", ""), "apatch"),
+            (("false", "true", ""), "kernelsu"),
+            (("true", "true", ""), "kernelsu"),
+            (("true", "true", "31000"), "kernelsu"),
+            (("false", "false", "31000"), "magisk"),
+        ]:
+            with self.subTest(manager=manager):
+                result = subprocess.run(
+                    [SHELL, "-c", harness + detection, "test", *flags, MODULE.as_posix()],
+                    capture_output=True, text=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
+                self.assertIn("/ " + manager, result.stdout)
+                self.assertEqual("ODM-capable mounting metamodule is required" in result.stdout,
+                                 manager != "magisk")
+        result = subprocess.run(
+            [SHELL, "-c", harness + detection, "test", "false", "false", "", MODULE.as_posix()],
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("Unsupported root manager", result.stdout)
+
+    @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise blob checks")
+    def test_auxiliary_blob_variants_and_strict_hal(self):
+        installer = (MODULE / "customize.sh").read_text(encoding="utf8")
+        start = installer.index("check_existing_blob() {")
+        end = installer.index("# Exact staged hash", start)
+        harness = (
+            'abort() { printf "%s\\n" "$*"; exit 1; }\n'
+            'ui_print() { printf "%s\\n" "$*"; }\n'
+        )
+        expected, known, unknown = "a"*64, "b"*64, "c"*64
+        auxiliary = "vendor/lib64/libarcsoft_mfsr_frt.so"
+        critical = [
+            "vendor/lib64/hw/camera.qcom.so",
+            "vendor/lib64/hw/com.qti.chi.override.so",
+            "vendor/lib64/camera/components/com.oneplus.node.preview.so",
+            "vendor/lib/rfsa/adsp/libhta_dsp_skel.so",
+            "odm/lib64/hta_lib/libhta_hexagon_runtime.so",
+        ]
+        for path in [auxiliary, *critical]:
+            for actual in [expected, known, unknown, ""]:
+                with self.subTest(path=path, actual=actual):
+                    result = subprocess.run(
+                        [SHELL, "-c", harness + installer[start:end] +
+                         'check_existing_blob "$@"', "test", path, expected, known, actual],
+                        capture_output=True, text=True,
+                    )
+                    allowed = bool(actual) and (actual != unknown or path == auxiliary)
+                    self.assertEqual(result.returncode == 0, allowed, result.stdout)
+                    if allowed and actual == unknown:
+                        self.assertIn("Different ROM file", result.stdout)
+        self.assertIn('abort "! Staged checksum mismatch:', installer)
+        self.assertIn('abort "! Required HAL is missing:', installer)
+
+    @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise project ID detection")
+    def test_camera_project_id(self):
+        installer = (MODULE / "customize.sh").read_text(encoding="utf8")
+        start = installer.index("valid_project_id() {")
+        end = installer.index('set_perm_recursive "$MODPATH"', start)
+        block = installer[start:end].replace("/vendor/etc/camera/projectname 2>/dev/null", "$ROMFILE 2>/dev/null")
+        block = block.replace("$ROMFILE 2>/dev/null", '"$ROMFILE" 2>/dev/null')
+        mod = self.root / "module"
+        dest = mod / "system/vendor/etc/camera/projectname"
+        dest.parent.mkdir(parents=True)
+        rom = self.root / "rom_projectname"
+        harness = (
+            'MODPATH=$1; ROMFILE=$2; BOOT_ID=$3; FALLBACK=$4\n'
+            'getprop() { case "$1" in ro.boot.prjname) printf "%s" "$BOOT_ID" ;; ro.boot.project_name) printf "%s" "$FALLBACK" ;; esac; }\n'
+            'ui_print() { printf "%s\\n" "$*"; }\n'
+            'abort() { printf "%s\\n" "$*"; exit 1; }\n'
+        )
+        for existing, boot, fallback, expected in [
+            ("19805", "19999", "", "19805"),
+            ("", "19805", "", "19805"),
+            ("bad", "", "20801", "20801"),
+            ("", "abcde", "", None),
+            ("", "123456", "", None),
+        ]:
+            with self.subTest(existing=existing, boot=boot, fallback=fallback):
+                rom.write_text(existing, encoding="ascii")
+                dest.unlink(missing_ok=True)
+                res = subprocess.run([SHELL, "-c", harness+block, "test", mod.as_posix(), rom.as_posix(), boot, fallback], capture_output=True, text=True)
+                self.assertEqual(res.returncode, 0, res.stderr+res.stdout)
+                if expected is None:
+                    self.assertFalse(dest.exists())
+                else:
+                    self.assertEqual(dest.read_bytes(), expected.encode("ascii"))
+
     def test_module_id_and_install_hook(self):
         self.assertEqual(release.read_metadata()["id"], NEW)
         installer = (MODULE / "customize.sh").read_text(encoding="utf8")

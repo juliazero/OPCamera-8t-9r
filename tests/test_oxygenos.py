@@ -25,10 +25,36 @@ class OxygenosTests(unittest.TestCase):
                 digest = meta["output_sha256"]
             self.assertEqual(row["output_sha256"],digest,row["destination"])
         files = {r["destination"]:r["output_sha256"] for r in rows}
-        self.assertEqual(len(stock_rows()),77)
+        self.assertEqual(len(stock_rows()),81)
         for line in (build.ROOT/"module/blob-allowed-hashes.txt").read_text().splitlines():
             path,digest,*_ = line.split()
             self.assertEqual(files["system/"+path],digest)
+
+    def test_self_contained_aps_payload(self):
+        packaged = {r["destination"] for r in SPEC["files"]}
+        paths = (build.ROOT/"module/sphal-paths.txt").read_text().splitlines()
+        rom_only = {
+            "/vendor/lib64/vendor.qti.hardware.camera.postproc@1.0.so",
+            "/vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so",
+        }
+        required = dict(line.split() for line in (build.ROOT/"module/rom-required-hashes.txt").read_text().splitlines())
+        self.assertEqual(len(required), 29)
+        self.assertTrue(all(len(h) == 64 for h in required.values()))
+        self.assertTrue(all("system/"+p not in packaged for p in required))
+        self.assertEqual({p for p in paths if "system"+p not in packaged}, rom_only | {"/"+p for p in required if "/"+p in paths})
+        self.assertIn("/vendor/lib64/camera/CFR_para2_OnePlus_EF017_UW_snapshot.bin", paths)
+        for name in ("libarcsoft_dualcam_refocus_preview.so",
+                     "libarcsoft_hdrplus_hvx_stub.so",
+                     "libarcsoft_high_dynamic_range_v4.so",
+                     "libarcsoft_hta.so"):
+            row = next(r for r in SPEC["files"] if r["destination"] == "system/vendor/lib64/"+name)
+            self.assertEqual(len(row["patches"]), 1)
+            patch = build.read_json(build.ROOT/row["patches"][0]["path"])
+            self.assertEqual(len(patch["edits"]), 5)
+            self.assertTrue(all(length == 2 and replacement == "0100"
+                                for _, length, replacement in patch["edits"]))
+        self.assertFalse(any(p.startswith("system/framework/") or
+                             p.startswith("system/bin/") for p in packaged))
 
     def test_delta_copy_fill_literal_and_rejection(self):
         a,b=b"abcdef",b"defZZQab"

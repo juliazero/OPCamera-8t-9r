@@ -42,6 +42,15 @@ while read -r path expected accepted; do
     fi
     check_file "$staged" "/$path"
 done < "$MODDIR/blob-allowed-hashes.txt"
+[ -s "$MODDIR/rom-required-hashes.txt" ] || fail "ROM dependency list missing"
+while read -r path expected; do
+    [ -n "$path" ] || continue
+    actual=$(sha256sum "/$path" 2>/dev/null | cut -d ' ' -f1)
+    [ "$actual" = "$expected" ] || fail "Missing or incompatible effective ROM dependency: /$path"
+done < "$MODDIR/rom-required-hashes.txt"
+if [ -f "$MODDIR/system/vendor/etc/camera/projectname" ]; then
+    check_file "$MODDIR/system/vendor/etc/camera/projectname" /vendor/etc/camera/projectname
+fi
 for path in etc/sysconfig/opcamera-hiddenapi.xml; do
     check_file "$MODDIR/system/$path" "/system/$path"
 done

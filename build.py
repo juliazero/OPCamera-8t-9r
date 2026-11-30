@@ -88,19 +88,24 @@ def package(staging,output):
     for line in (staging/"blob-allowed-hashes.txt").read_text(encoding="utf8").splitlines():
         p,h,*_=line.split()
         require(manifest["system/"+p]==h,"Native payload allowlist mismatch: "+p)
+    rom_required = staging/"rom-required-hashes.txt"
+    if rom_required.exists():
+        for line in rom_required.read_text(encoding="utf8").splitlines():
+            p,h=line.split()
+            require(len(h)==64 and "system/"+p not in items,"Redundant or invalid ROM dependency: "+p)
     require(not any(n.startswith("system/bin/") for n in items),"Unexpected system binary")
     require(not any(n.startswith("system/framework/") for n in items),"Unexpected framework payload")
     require("system/etc/permissions/opcamera-library.xml" not in items,"Unexpected extra framework registration")
     write(staging/"SHA256SUMS.txt","".join(h+"  "+n+"\n" for n,h in sorted(manifest.items())).encode())
     output.parent.mkdir(parents=True,exist_ok=True)
     tmp=output.with_suffix(".partial")
-    with zipfile.ZipFile(tmp,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+    with zipfile.ZipFile(tmp,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:
         for p in sorted(staging.rglob("*")):
             if not p.is_file():continue
             n=p.relative_to(staging).as_posix()
             i=zipfile.ZipInfo(n);i.create_system=3
             i.external_attr=(0o100755 if n.endswith(".sh") else 0o100644)<<16
-            z.writestr(i,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=6)
+            z.writestr(i,p.read_bytes(),compress_type=zipfile.ZIP_DEFLATED,compresslevel=9)
     with zipfile.ZipFile(tmp) as z:
         require(z.testzip() is None,"ZIP CRC failure")
         require(len(z.namelist())==len(set(z.namelist())),"Duplicate ZIP entries")
