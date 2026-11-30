@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.1 — 2026-11-30
 
 - Reuse 29 unchanged camera libraries and tuning files verified against LineageOS, crDroid and the DerpFest donor. Validate original ROM hashes independently of existing module overlays and recheck effective files after reboot. Preserve required SELinux contexts and native compatibility patches.
 
