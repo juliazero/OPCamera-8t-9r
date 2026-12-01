@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.3 — 2026-12-01
 
 - Restore the native settings tile in the expanded capture modes panel and shorten Polish PRO controls and dial labels to Auto.
 - Explicitly install the settings navigation icon and match its color to the title in light and dark themes.
