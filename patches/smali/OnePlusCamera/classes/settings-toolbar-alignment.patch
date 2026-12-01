@@ -1,0 +1,80 @@
+--- a/androidx/appcompat/widget/Toolbar.smali
++++ b/androidx/appcompat/widget/Toolbar.smali
+@@ -320,7 +320,7 @@
+ 
+     iput p1, p0, Landroidx/appcompat/widget/Toolbar;->mGravity:I
+ 
+-    const/16 p1, 0x30
++    const/16 p1, 0x10
+ 
+     .line 275
+     iput p1, p0, Landroidx/appcompat/widget/Toolbar;->mButtonGravity:I
+@@ -4233,6 +4233,8 @@
+ 
+     invoke-virtual {v0}, Ljava/util/ArrayList;->clear()V
+ 
++    invoke-direct/range {p0 .. p0}, Landroidx/appcompat/widget/Toolbar;->alignPortTitle()V
++
+     return-void
+ .end method
+ 
+@@ -6554,3 +6556,59 @@
+     :goto_d
+     return p0
+ .end method
++
++.method private alignPortTitle()V
++    .locals 10
++    invoke-virtual {p0},Landroidx/appcompat/widget/Toolbar;->getId()I
++    move-result v0
++    const v1,0x7f0a02bc
++    if-ne v0,v1,:done
++    iget-object v0,p0,Landroidx/appcompat/widget/Toolbar;->mTitleTextView:Landroid/widget/TextView;
++    if-eqz v0,:done
++    const/4 v1,0x0
++    invoke-virtual {v0,v1},Landroid/widget/TextView;->setTranslationY(F)V
++    iget-object v1,p0,Landroidx/appcompat/widget/Toolbar;->mNavButtonView:Landroid/widget/ImageButton;
++    if-eqz v1,:done
++    invoke-virtual {v1},Landroid/widget/ImageButton;->getParent()Landroid/view/ViewParent;
++    move-result-object v2
++    if-ne v2,p0,:done
++    iget-object v2,p0,Landroidx/appcompat/widget/Toolbar;->mSubtitleTextView:Landroid/widget/TextView;
++    if-eqz v2,:align
++    invoke-virtual {v2},Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
++    move-result-object v2
++    if-eq v2,p0,:done
++    :align
++    invoke-virtual {v0},Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
++    move-result-object v2
++    if-eqz v2,:done
++    invoke-interface {v2},Ljava/lang/CharSequence;->toString()Ljava/lang/String;
++    move-result-object v2
++    invoke-virtual {v2},Ljava/lang/String;->length()I
++    move-result v3
++    if-eqz v3,:done
++    new-instance v4,Landroid/graphics/Rect;
++    invoke-direct {v4},Landroid/graphics/Rect;-><init>()V
++    invoke-virtual {v0},Landroid/widget/TextView;->getPaint()Landroid/text/TextPaint;
++    move-result-object v5
++    const/4 v6,0x0
++    invoke-virtual {v5,v2,v6,v3,v4},Landroid/text/TextPaint;->getTextBounds(Ljava/lang/String;IILandroid/graphics/Rect;)V
++    invoke-virtual {v4},Landroid/graphics/Rect;->centerY()I
++    move-result v2
++    invoke-virtual {v0},Landroid/widget/TextView;->getBaseline()I
++    move-result v3
++    add-int/2addr v2,v3
++    invoke-virtual {v0},Landroid/widget/TextView;->getTop()I
++    move-result v3
++    add-int/2addr v2,v3
++    invoke-virtual {v1},Landroid/widget/ImageButton;->getTop()I
++    move-result v3
++    invoke-virtual {v1},Landroid/widget/ImageButton;->getBottom()I
++    move-result v4
++    add-int/2addr v3,v4
++    div-int/lit8 v3,v3,0x2
++    sub-int/2addr v3,v2
++    int-to-float v3,v3
++    invoke-virtual {v0,v3},Landroid/widget/TextView;->setTranslationY(F)V
++    :done
++    return-void
++.end method

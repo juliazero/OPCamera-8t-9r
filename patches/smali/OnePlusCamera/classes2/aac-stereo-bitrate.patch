@@ -1,0 +1,32 @@
+--- a/com/oneplus/camera/next/hardware/Camcorder$Profile.smali
++++ b/com/oneplus/camera/next/hardware/Camcorder$Profile.smali
+@@ -238,12 +238,23 @@
+ .end method
+ 
+ .method public final getAudioBitRate()I
+-    .registers 1
+-
+-    .line 399
+-    iget p0, p0, Lcom/oneplus/camera/next/hardware/Camcorder$Profile;->audioBitRate:I
+-
+-    return p0
++    .locals 2
++    iget v0,p0,Lcom/oneplus/camera/next/hardware/Camcorder$Profile;->audioEncoder:I
++    const/4 v1,0x3
++    if-ne v0,v1,:original
++    iget v0,p0,Lcom/oneplus/camera/next/hardware/Camcorder$Profile;->audioChannels:I
++    const/4 v1,0x2
++    if-ne v0,v1,:original
++    iget v0,p0,Lcom/oneplus/camera/next/hardware/Camcorder$Profile;->audioSampleRate:I
++    const v1,48000
++    if-ne v0,v1,:original
++    iget v0,p0,Lcom/oneplus/camera/next/hardware/Camcorder$Profile;->audioBitRate:I
++    const v1,192000
++    if-ge v0,v1,:original
++    return v1
++    :original
++    iget v0,p0,Lcom/oneplus/camera/next/hardware/Camcorder$Profile;->audioBitRate:I
++    return v0
+ .end method
+ 
+ .method public final getAudioChannels()I

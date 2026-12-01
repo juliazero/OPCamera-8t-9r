@@ -72,7 +72,7 @@ if [ ! -x "$BB" ]; then
   done
 fi
 [ -x "$BB" ] || abort "! BusyBox required for original ROM verification."
-"$BB" unshare -m /system/bin/sh "$MODPATH/check-rom-files.sh" "$ROM_HASHES" "$BB" || abort "! Required ROM files missing or incompatible; disable conflicting overlays if needed."
+"$BB" unshare -m /system/bin/sh "$MODPATH/check-rom-files.sh" "$ROM_HASHES" "$BB" "$MODPATH" || abort "! Required ROM files missing or incompatible; disable conflicting overlays if needed."
 # The front OEM preview graph loads these vendor-supplied libraries.
 for path in /vendor/lib64/camera/components/com.oneplus.node.preview.so /vendor/lib64/libarcsoft_beautyshot_4.0.so; do
   [ -f "$MODPATH/system$path" ] || [ -f "$path" ] || abort "! Required OEM preview library is missing: $path"
@@ -124,6 +124,9 @@ set_perm "$MODPATH/system/vendor/lib64/hw" 0 0 0755 u:object_r:vendor_hal_file:s
 for path in vendor/etc vendor/etc/camera; do
   set_perm "$MODPATH/system/$path" 0 0 0755 u:object_r:vendor_configs_file:s0
 done
+for name in media_profiles_vendor.xml media_profiles_kona.xml; do
+  [ ! -f "$MODPATH/system/vendor/etc/$name" ] || set_perm "$MODPATH/system/vendor/etc/$name" 0 0 0644 u:object_r:vendor_configs_file:s0
+done
 while read -r path expected accepted; do
   [ -n "$path" ] || continue
   case "$path" in
@@ -158,7 +161,7 @@ if [ "$manager" = magisk ]; then
 fi
 printf '%s\n' "$manager" > "$MODPATH/root-manager"
 set_perm "$MODPATH/root-manager" 0 0 0644
-for script in post-fs-data.sh service.sh apply-labels.sh boot-status.sh check-rom-files.sh; do
+for script in post-fs-data.sh service.sh apply-labels.sh boot-status.sh check-rom-files.sh stage-aac-profiles.sh; do
   set_perm "$MODPATH/$script" 0 0 0755
 done
 # Invalidate only the parsed camera package cache.

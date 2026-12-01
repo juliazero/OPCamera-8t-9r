@@ -24,3 +24,7 @@ while read -r path expected; do
   [ "$actual" = "$expected" ] || { echo "Missing or incompatible original ROM file: /$path (SHA-256: ${actual:-missing})"; exit 1; }
 done < "$LIST"
 echo "Original ROM dependencies verified"
+# Generate optional media-profile overlays from the isolated original vendor view.
+if [ "$#" -ge 3 ]; then
+  sh "${0%/*}/stage-aac-profiles.sh" "$BASE/vendor" "$3/system/vendor"
+fi

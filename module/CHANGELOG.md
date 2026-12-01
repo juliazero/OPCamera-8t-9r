@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Center settings toolbar navigation and align title glyphs optically with the back arrow.
+- Request 192 kb/s stereo AAC at 48 kHz. Stage verified ROM-derived kona and vendor AAC encoder caps without bundling or changing unrelated media profiles; check effective overlays at boot. Unknown profiles remain unchanged.
+
 ## 1.1.1 — 2026-11-30
 
 - Reuse 29 unchanged camera libraries and tuning files verified against LineageOS, crDroid and the DerpFest donor. Validate original ROM hashes independently of existing module overlays and recheck effective files after reboot. Preserve required SELinux contexts and native compatibility patches.

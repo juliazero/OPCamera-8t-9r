@@ -51,6 +51,9 @@ done < "$MODDIR/rom-required-hashes.txt"
 if [ -f "$MODDIR/system/vendor/etc/camera/projectname" ]; then
     check_file "$MODDIR/system/vendor/etc/camera/projectname" /vendor/etc/camera/projectname
 fi
+for name in media_profiles_vendor.xml media_profiles_kona.xml; do
+    [ ! -f "$MODDIR/system/vendor/etc/$name" ] || check_file "$MODDIR/system/vendor/etc/$name" "/vendor/etc/$name"
+done
 for path in etc/sysconfig/opcamera-hiddenapi.xml; do
     check_file "$MODDIR/system/$path" "/system/$path"
 done
