@@ -1,0 +1,35 @@
+--- a/com/oneplus/camera/hardware/OPCameraManager$DeviceStateCamera.smali
++++ b/com/oneplus/camera/hardware/OPCameraManager$DeviceStateCamera.smali
+@@ -289,6 +289,24 @@
+     .line 77
+     sget-object p1, Lcom/oneplus/camera/hardware/OPCameraManager$DeviceStateCamera;->KEY_BATTERY_AND_SKIN_TEMPERATURE_LIST:Landroid/hardware/camera2/CaptureRequest$Key;
+ 
++    invoke-virtual {p0}, Lcom/oneplus/camera/hardware/OPCameraManager$DeviceStateCamera;->getCharacteristics()Landroid/hardware/camera2/CameraCharacteristics;
++
++    move-result-object v0
++
++    if-eqz v0, :port_temperature_done
++
++    invoke-virtual {v0}, Landroid/hardware/camera2/CameraCharacteristics;->getAvailableCaptureRequestKeys()Ljava/util/List;
++
++    move-result-object v0
++
++    if-eqz v0, :port_temperature_done
++
++    invoke-interface {v0, p1}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
++
++    move-result v0
++
++    if-eqz v0, :port_temperature_done
++
+     const/4 p2, 0x2
+ 
+     new-array p2, p2, [F
+@@ -320,6 +338,7 @@
+ 
+     invoke-virtual {p3, p1, p0, p2}, Lcom/oneplus/camera/next/hardware/camera2/CaptureRequestBuilder;->set(Landroid/hardware/camera2/CaptureRequest$Key;Ljava/lang/Class;Ljava/lang/Object;)Lkotlin/Unit;
+ 
++    :port_temperature_done
+     .line 81
+     sget-object p0, Lcom/oneplus/camera/next/hardware/OperationResult;->SUCCEEDED:Lcom/oneplus/camera/next/hardware/OperationResult;
+ 

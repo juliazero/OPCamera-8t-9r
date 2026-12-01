@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Submit the optional OEM battery/skin temperature request only when advertised by the active camera. Read battery temperature through Android battery broadcasts, check flash sensor availability, and retain thermal flags when the OEM skin-temperature helper reports an unavailable reading.
+
 - Check whether the OEM gallery provider exists before accessing its private media flags, retaining the original MediaStore fallback. Cache missing Qualcomm BoostFramework support and correct the reflective performance-lock release argument count.
 
 - Center settings toolbar navigation and align title glyphs optically with the back arrow.

@@ -1,7 +1,7 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "de32b3e7fb645cfff7710c4f2c500b7599cb706a0ec90099ff04557a7926bb5c",
-  "reference_sha256": "de32b3e7fb645cfff7710c4f2c500b7599cb706a0ec90099ff04557a7926bb5c",
+  "output_sha256": "7eaa2c2cc9a44e16da7c5f521ef526306c6ba8adeb6ef6d54e4e3c0bc6524dc0",
+  "reference_sha256": "7eaa2c2cc9a44e16da7c5f521ef526306c6ba8adeb6ef6d54e4e3c0bc6524dc0",
   "files": [
     {
       "path": "com/oneplus/camera/capturemode/AbstractCaptureMode.smali",
@@ -38,6 +38,18 @@
       "input_sha256": "78368cd47305176f44747d9e9047bb971828fc517c6b2f4bd428e398f0b434d0",
       "output_sha256": "305f3e8baa8ba87822dd4ac4e41ac2665f6e81b7a9c7fcaccf4d842fa7aa01da",
       "patch": "patches/smali/OnePlusCamera/classes/gallery-provider-capability.patch"
+    },
+    {
+      "path": "com/oneplus/camera/hardware/OPCameraManager$DeviceStateCamera.smali",
+      "input_sha256": "803424bfeebb78327d9ddc6a8aa6d6dbaedee9ed779c0d2b8d205ef5b64f4aa9",
+      "output_sha256": "691786f3beb98e93f9dd8908385cb31e71a510808b619516338b341d09aa4f15",
+      "patch": "patches/smali/OnePlusCamera/classes/temperature-request-capability.patch"
+    },
+    {
+      "path": "com/oneplus/camera/DeviceStateManagerImpl.smali",
+      "input_sha256": "db817f63dc11a6a365e3952a222619613f63f1b37a04e7ef56c1c442d1f1731c",
+      "output_sha256": "92ace81008b2c063a6feb6aa30d9826b737c072a4e0e7da598ab82b45a1ec1b3",
+      "patch": "patches/smali/OnePlusCamera/classes/thermal-source-compatibility.patch"
     }
   ]
 }
