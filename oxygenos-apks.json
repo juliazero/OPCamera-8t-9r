@@ -80,12 +80,16 @@
       "res/xml/settings.xml": {
         "kind": "binary",
         "path": "patches/oxygenos/resources/settings.json"
+      },
+      "lib/arm64-v8a/libcamera_metadata.so": {
+        "kind": "aosp-metadata",
+        "path": "patches/oxygenos/metadata/metadata.json"
       }
     },
     "add": {},
     "entries": {
       "assets/res.dat": "fa80e57e0614c06f0a3042c6bccc322d938233cb6046a6522ea70578cd76fd06",
-      "classes.dex": "7eaa2c2cc9a44e16da7c5f521ef526306c6ba8adeb6ef6d54e4e3c0bc6524dc0",
+      "classes.dex": "68d970dbdd457f5ceca4c85dd0b1c90b04e877260d86f9e903bb0cf6a6c9a3a3",
       "classes2.dex": "6c591db3aa371eb4ff9411afafe259e2158b114816a50fc27b947c2010999e33",
       "lib/arm64-v8a/libAncHumBokeh-jni.so": "c6232733808579a1142212b07e34e65e2096baef0dfbb06b18effb81b644ed67",
       "lib/arm64-v8a/libAncHumBokeh.so": "15b5172c98ef5ea23794683a47966d99b42658b53bc6a3cdb494048987a4693a",
@@ -104,7 +108,7 @@
       "lib/arm64-v8a/libc++_shared.so": "cbf48c05fd429d280da9947a3e59623bc2918a4522e47335330b3fac8bc4c4e1",
       "lib/arm64-v8a/libcalculator_domains_skel.so": "90010c2bd7a96901b600e548e42163503562a78778189c46154af915ffca4bd2",
       "lib/arm64-v8a/libcalculator_skel.so": "17fd414c526095c88fa24c9c52c671e4415a5662534786b882bc88188a7e1f2b",
-      "lib/arm64-v8a/libcamera_metadata.so": "78aef5f6a0b4f4642be8d8749fdbbf670d2c986ab1daf417010d4ccccff376c0",
+      "lib/arm64-v8a/libcamera_metadata.so": "ff35cf66093872a80b2796a962aec79c0c41f14688d3e1a9c889c6390ad305da",
       "lib/arm64-v8a/libcutils.so": "58ec2b52925f03bacae603ba24bca940b7a7faee218d3621b7defbe85322d543",
       "lib/arm64-v8a/libcvface_api.so": "170e5ddf64ee173202088ab292b601c5376eaf28802ce22275d5c7905df46311",
       "lib/arm64-v8a/libhta.so": "01b4e0ccedbb4bc3643c7504c33f17733bb0307d9baa533da3c7f933a48208b8",
@@ -2522,6 +2526,10 @@
       "AndroidManifest.xml": {
         "kind": "binary",
         "path": "patches/manifests/OnePlusCameraPicProcService-AndroidManifest.xml.json"
+      },
+      "lib/arm64-v8a/libcamera_metadata.so": {
+        "kind": "aosp-metadata",
+        "path": "patches/oxygenos/metadata/metadata.json"
       }
     },
     "add": {
@@ -2590,7 +2598,7 @@
       "lib/arm64-v8a/libCameraNext.so": "9006e503e7436437538ad1be95775ff263216ef0dc903ae6e021eef0b1c99257",
       "lib/arm64-v8a/libOnePlusCameraPicProcService.so": "70de568c9643606605f66925d340f7037d42e5a92d10b935ee7a8459aa0f35b9",
       "lib/arm64-v8a/libc++.so": "bd457ca23a7ada0ae34377daf429812fb2d3ab1c48ea0659e88f67fc35650bec",
-      "lib/arm64-v8a/libcamera_metadata.so": "78aef5f6a0b4f4642be8d8749fdbbf670d2c986ab1daf417010d4ccccff376c0",
+      "lib/arm64-v8a/libcamera_metadata.so": "ff35cf66093872a80b2796a962aec79c0c41f14688d3e1a9c889c6390ad305da",
       "lib/arm64-v8a/libcutils.so": "58ec2b52925f03bacae603ba24bca940b7a7faee218d3621b7defbe85322d543",
       "lib/arm64-v8a/libion.so": "ec303347b0f4d8caca3c360cae40226f1de6dfba6fc8787ee4d666285539336b",
       "lib/arm64-v8a/libmpbase.so": "21b59e9753a86a03c5d7412b08266deadb945fc489fb6b8b1dd4362cb94e4fa3",

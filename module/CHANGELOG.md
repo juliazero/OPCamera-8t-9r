@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Build the app-local camera metadata library from pinned Android 17 AOSP sources using NDK r29 for both the camera and picture-processing APKs. Keep all other bundled native libraries.
+- Read actual skin temperature from the OEM thermal helper when available, otherwise discover the skin-therm or skin-therm-usr thermal zone by name, retaining existing thermal thresholds and SELinux permissions.
+
 - Submit the optional OEM battery/skin temperature request only when advertised by the active camera. Read battery temperature through Android battery broadcasts, check flash sensor availability, and retain thermal flags when the OEM skin-temperature helper reports an unavailable reading.
 
 - Check whether the OEM gallery provider exists before accessing its private media flags, retaining the original MediaStore fallback. Cache missing Qualcomm BoostFramework support and correct the reflective performance-lock release argument count.

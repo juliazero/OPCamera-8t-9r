@@ -1,7 +1,7 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "7eaa2c2cc9a44e16da7c5f521ef526306c6ba8adeb6ef6d54e4e3c0bc6524dc0",
-  "reference_sha256": "7eaa2c2cc9a44e16da7c5f521ef526306c6ba8adeb6ef6d54e4e3c0bc6524dc0",
+  "output_sha256": "68d970dbdd457f5ceca4c85dd0b1c90b04e877260d86f9e903bb0cf6a6c9a3a3",
+  "reference_sha256": "68d970dbdd457f5ceca4c85dd0b1c90b04e877260d86f9e903bb0cf6a6c9a3a3",
   "files": [
     {
       "path": "com/oneplus/camera/capturemode/AbstractCaptureMode.smali",
@@ -48,7 +48,7 @@
     {
       "path": "com/oneplus/camera/DeviceStateManagerImpl.smali",
       "input_sha256": "db817f63dc11a6a365e3952a222619613f63f1b37a04e7ef56c1c442d1f1731c",
-      "output_sha256": "92ace81008b2c063a6feb6aa30d9826b737c072a4e0e7da598ab82b45a1ec1b3",
+      "output_sha256": "34926eec38082ea38b1759de4e9635744e3cf3d153618d15d5adfb9544fd0bb3",
       "patch": "patches/smali/OnePlusCamera/classes/thermal-source-compatibility.patch"
     }
   ]

@@ -1,0 +1,12 @@
+/* NDK adapter for AOSP platform logging. Keep validation and security events. */
+#pragma once
+#include <android/log.h>
+#include <dlfcn.h>
+#define ALOGE(...) __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, __VA_ARGS__)
+static inline int opcamera_error_write_log(int tag, const char *subtag) {
+    typedef int (*error_writer)(int, const char *, int, const char *, unsigned int);
+    error_writer write_error = (error_writer)dlsym(RTLD_DEFAULT, "__android_log_error_write");
+    if (write_error) return write_error(tag, subtag, -1, 0, 0);
+    return __android_log_print(ANDROID_LOG_ERROR, LOG_TAG, "Security event %d: %s", tag, subtag);
+}
+#define android_errorWriteLog(tag, subtag) opcamera_error_write_log((tag), (subtag))

@@ -1,9 +1,17 @@
 # Native camera metadata compatibility
 
-## Device QA (OnePlus 8T, crDroid Android 17)
+The older OxygenOS app-local `libcamera_metadata.so` could not append new standard camera metadata tags from Android 17. Replacing it with the installed ROM library fixed the sampled errors, but removal of the app-local copy caused the camera to exit; private platform libraries are not necessarily available through the application linker namespace. No further bundled native libraries are removed.
 
-The stock APK bundles an older libcamera_metadata.so. The application-specific copy rejected newer standard tags when creating capture-decision metadata, while the platform also loaded its own library. An isolated test APK replaced only the bundled arm64 library with the current ROM /system/lib64/libcamera_metadata.so (SHA-256 7e7bfa597eff6c4c8f5717b5f33d922c7d1c2b56bf3e5f779f145dc1ce63710c). The native imports of libCameraNext.so were present and inspected metadata size/vendor-ID operations agreed. Four photos were saved; the sampled post-test logs contained no unknown-tag or append failures. Subsequent camera mode switching with the thermal patches also produced no such failures. These are limited tests, not an ABI compatibility proof or exhaustive image-quality validation.
+## Reproducible app-local library
 
-The temperature-request and DeviceStateManager patches are integrated as checked smali diffs. The native substitution is **not included** in the reproducible release build: the test library is specific to the installed ROM. Do not copy it into other ROMs or replace the platform library globally. A release solution needs a reproducible compatible app-local library or a validated per-ROM mechanism, including picture-processing compatibility and full capture/recording regression testing. The stock native entry remains unchanged for now.
+The build now replaces the existing arm64 library in both OnePlusCamera.apk and OnePlusCameraPicProcService.apk with a library compiled from pinned Apache-licensed AOSP Android 17 sources. The original OEM input SHA-256, source revisions and source SHA-256 values, NDK r29 compiler build and Windows tool hashes, and exact output hash are in `patches/oxygenos/metadata/metadata.json`. The adapter uses NDK logging APIs and retains AOSP metadata validation and security-event reporting. No ROM library is redistributed or overwritten. The module includes the AOSP license notice.
 
-No synthetic temperature values are supplied and no system thermal thresholds or HAL protections are changed. A real skin temperature source accessible to the camera application remains unresolved.
+Windows builds automatically fetch only the required pinned NDK r29 compiler and arm64 headers/stubs; other hosts can supply official NDK r29 with `--ndk` (or `ANDROID_NDK_HOME`). The builder rejects unexpected source, tool or output hashes; the exact output was rebuilt independently on Windows. Offline builds require populated source/tool caches or the already hash-verified generated library. Non-Windows compilation was not tested.
+
+## Physical device QA
+
+OnePlus 8T, crDroid Android 17: the native smoke test loaded the source-built library and verified the name/type, insertion, append, validation, readback and vendor ID for all 19 previously rejected standard tags. Results matched the installed platform library. All required metadata imports of libCameraNext.so and libOnePlusCameraPicProcService.so were satisfied. The two test APKs were signed and installed. The camera started, initialized capture-decision processing, and loaded its own rebuilt library; sampled logs showed no unknown-tag or append errors. Full capture/recording regression and the integrated ZIP install are left to device testing.
+
+## Thermal readings
+
+The app keeps the OEM thermal helper when it returns a reading. Otherwise it discovers `skin-therm` (preferred) or `skin-therm-usr` by the reported thermal-zone type and reads millidegrees Celsius, without fixed zone indices. The real reading of 28.616 C was confirmed in the app on the 8T. No extra SELinux permission, root helper, synthetic temperatures, threshold modifications or HAL changes are introduced. A missing or invalid reading does not clear thermal protection flags. The battery uses ACTION_BATTERY_CHANGED; an absent flash sensor remains unavailable.

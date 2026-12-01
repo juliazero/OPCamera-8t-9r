@@ -23,7 +23,7 @@ runs:
         path: |
           .tools
           .work/oxygenos-files
-        key: ${{ runner.os }}-opcamera-v1-${{ hashFiles('oxygenos-sources.json', 'oxygenos-apks.json', 'scripts/toolchain.py') }}
+        key: ${{ runner.os }}-opcamera-v1-${{ hashFiles('oxygenos-sources.json', 'oxygenos-apks.json', 'scripts/toolchain.py', 'scripts/metadata_library.py', 'patches/oxygenos/metadata/**') }}
     - name: Validate and build
       shell: pwsh
       env:

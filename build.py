@@ -12,7 +12,7 @@ import sys
 import tempfile
 import zipfile
 
-from scripts import release, stock_dex, stock_extract, stock_native, toolchain as tc, unified_diff
+from scripts import metadata_library, release, stock_dex, stock_extract, stock_native, toolchain as tc, unified_diff
 
 ROOT = Path(__file__).resolve().parent
 SPEC = stock_extract.SPEC
@@ -140,6 +140,8 @@ def stock_apk(stock, dest, cfg, tools, key, pw, work):
                         data=apply_binary(data,meta)
                     elif kind=="delta":
                         data=stock_native.apply_delta(data,meta)
+                    elif kind=="aosp-metadata":
+                        data=metadata_library.rebuild(data,meta,tools.get("ndk"))
                     else:
                         raise ValueError("Unknown stock APK patch type")
             if name == "AndroidManifest.xml" and "manifest_post_patch" in cfg:
@@ -194,6 +196,7 @@ def main():
     parser.add_argument("--jadx",type=Path)
     parser.add_argument("--sdk",type=Path)
     parser.add_argument("--erofs",type=Path)
+    parser.add_argument("--ndk",type=Path,help="Official Android NDK r29 (automatically fetched on Windows)")
     args = parser.parse_args()
     require(sys.version_info >= (3,12),"Python 3.12+ required")
     if args.online_zip and args.offline:
@@ -224,6 +227,7 @@ def main():
                 stock_extract.extract_all(missing,ota,stock,tools["erofs"])
                 print("OTA bytes downloaded:",source.transferred,flush=True)
 
+    tools["ndk"] = args.ndk
     if args.signing_key:
         key, pw = args.signing_key.resolve(), args.signing_password_file.resolve()
         require(key.is_file() and pw.is_file(),"Missing signing key or password file")

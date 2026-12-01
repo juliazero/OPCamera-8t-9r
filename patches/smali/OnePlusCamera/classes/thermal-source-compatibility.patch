@@ -1,9 +1,19 @@
 --- a/com/oneplus/camera/DeviceStateManagerImpl.smali
 +++ b/com/oneplus/camera/DeviceStateManagerImpl.smali
-@@ -589,6 +589,15 @@
+@@ -140,6 +140,8 @@
+ 
+ .field private isFlashTemperatureAvailable:Z
+ 
++.field private portSkinPath:Ljava/io/File;
++
+ .field private supportedOS1TemperatureObserver:Landroid/database/ContentObserver;
+ 
+ 
+@@ -588,6 +590,15 @@
+     .registers 8
      .annotation runtime Lcom/oneplus/base/AccessOnWorkerThread;
      .end annotation
- 
++
 +    sget-object v0, Lcom/oneplus/camera/DeviceStateManagerImpl;->DEVICE_TEMPERATURE_PATH:Ljava/lang/String;
 +    const-string v1, "/sys/class/power_supply/battery/temp"
 +    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -12,11 +22,10 @@
 +    invoke-direct {p0}, Lcom/oneplus/camera/DeviceStateManagerImpl;->portReadBatteryTemperature()V
 +    return-void
 +    :port_original_device
-+
+ 
      .line 102
      :try_start_0
-     new-instance v0, Ljava/io/FileInputStream;
-@@ -783,6 +792,14 @@
+@@ -783,6 +794,14 @@
  
      .line 135
      :cond_7
@@ -31,17 +40,34 @@
      :try_start_7
      new-instance v0, Ljava/io/FileInputStream;
  
-@@ -1101,6 +1118,9 @@
-     invoke-virtual {v0}, Lcom/oplus/util/OplusHoraeThermalHelper;->getCurrentThermal()F
+@@ -1090,21 +1109,11 @@
+     if-le v0, v1, :cond_19
  
-     move-result v0
-+    const/high16 v1, -0x40800000
-+    cmpl-float v1, v0, v1
-+    if-eqz v1, :goto_f8
+     .line 187
+-    invoke-static {}, Lcom/oplus/util/OplusHoraeThermalHelper;->getInstance()Lcom/oplus/util/OplusHoraeThermalHelper;
+-
+-    move-result-object v0
+-
+-    const-string v1, "OplusHoraeThermalHelper.getInstance()"
+-
+-    invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->checkExpressionValueIsNotNull(Ljava/lang/Object;Ljava/lang/String;)V
+-
+-    invoke-virtual {v0}, Lcom/oplus/util/OplusHoraeThermalHelper;->getCurrentThermal()F
+-
+-    move-result v0
+-
+-    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+-
+-    move-result-object v0
++    invoke-direct {p0}, Lcom/oneplus/camera/DeviceStateManagerImpl;->portReadSkinTemperature()Ljava/lang/Float;
++
++    move-result-object v0
++
++    if-eqz v0, :goto_f8
  
-     invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
+     goto :goto_4f
  
-@@ -2583,3 +2603,51 @@
+@@ -2583,3 +2592,200 @@
      :cond_30
      return-void
  .end method
@@ -92,4 +118,153 @@
 +    move-result-wide v1
 +    invoke-virtual {v0, v1, v2}, Lcom/oneplus/threading/UniqueDispatcherOperation;->schedule(J)Z
 +    return-void
++.end method
++
++# Preserve OEM thermal service on devices that actually provide it. Fall back to
++# the original skin-therm sensor by type, never a hard-coded thermal_zone index.
++.method private final portReadSkinTemperature()Ljava/lang/Float;
++    .locals 8
++    :try_start_oem
++    invoke-static {}, Lcom/oplus/util/OplusHoraeThermalHelper;->getInstance()Lcom/oplus/util/OplusHoraeThermalHelper;
++    move-result-object v0
++    if-eqz v0, :fallback
++    invoke-virtual {v0}, Lcom/oplus/util/OplusHoraeThermalHelper;->getCurrentThermal()F
++    move-result v0
++    const/high16 v1, -0x40800000
++    cmpl-float v1, v0, v1
++    if-eqz v1, :fallback
++    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
++    move-result-object v0
++    :try_end_oem
++    .catch Ljava/lang/RuntimeException; {:try_start_oem .. :try_end_oem} :oem_failed
++    .catch Ljava/lang/LinkageError; {:try_start_oem .. :try_end_oem} :oem_failed
++    return-object v0
++    :oem_failed
++    move-exception v0
++    :fallback
++    iget-object v0, p0, Lcom/oneplus/camera/DeviceStateManagerImpl;->portSkinPath:Ljava/io/File;
++    if-eqz v0, :discover
++    invoke-static {v0}, Lcom/oneplus/camera/DeviceStateManagerImpl;->portReadSkinFile(Ljava/io/File;)Ljava/lang/Float;
++    move-result-object v1
++    if-nez v1, :return_cached
++    const/4 v0, 0x0
++    iput-object v0, p0, Lcom/oneplus/camera/DeviceStateManagerImpl;->portSkinPath:Ljava/io/File;
++    :discover
++    new-instance v0, Ljava/io/File;
++    const-string v1, "/sys/class/thermal"
++    invoke-direct {v0, v1}, Ljava/io/File;-><init>(Ljava/lang/String;)V
++    invoke-virtual {v0}, Ljava/io/File;->listFiles()[Ljava/io/File;
++    move-result-object v0
++    const/4 v5, 0x0
++    const/4 v6, 0x0
++    if-eqz v0, :unavailable
++    array-length v1, v0
++    const/4 v2, 0x0
++    :loop
++    if-ge v2, v1, :choose
++    aget-object v3, v0, v2
++    invoke-virtual {v3}, Ljava/io/File;->getName()Ljava/lang/String;
++    move-result-object v4
++    const-string v7, "thermal_zone"
++    invoke-virtual {v4, v7}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
++    move-result v4
++    if-eqz v4, :next
++    new-instance v4, Ljava/io/File;
++    const-string v7, "type"
++    invoke-direct {v4, v3, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++    invoke-static {v4}, Lcom/oneplus/camera/DeviceStateManagerImpl;->portReadThermalText(Ljava/io/File;)Ljava/lang/String;
++    move-result-object v4
++    const-string v7, "skin-therm"
++    invoke-virtual {v7, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v7
++    if-eqz v7, :check_secondary
++    new-instance v5, Ljava/io/File;
++    const-string v7, "temp"
++    invoke-direct {v5, v3, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++    goto :next
++    :check_secondary
++    const-string v7, "skin-therm-usr"
++    invoke-virtual {v7, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v7
++    if-eqz v7, :next
++    new-instance v6, Ljava/io/File;
++    const-string v7, "temp"
++    invoke-direct {v6, v3, v7}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
++    :next
++    add-int/lit8 v2, v2, 0x1
++    goto :loop
++    :choose
++    if-eqz v5, :secondary
++    invoke-static {v5}, Lcom/oneplus/camera/DeviceStateManagerImpl;->portReadSkinFile(Ljava/io/File;)Ljava/lang/Float;
++    move-result-object v1
++    if-nez v1, :selected
++    :secondary
++    if-eqz v6, :unavailable
++    move-object v5, v6
++    invoke-static {v5}, Lcom/oneplus/camera/DeviceStateManagerImpl;->portReadSkinFile(Ljava/io/File;)Ljava/lang/Float;
++    move-result-object v1
++    if-eqz v1, :unavailable
++    :selected
++    iput-object v5, p0, Lcom/oneplus/camera/DeviceStateManagerImpl;->portSkinPath:Ljava/io/File;
++    iget-object v0, p0, Lcom/oneplus/camera/DeviceStateManagerImpl;->TAG:Ljava/lang/String;
++    const-string v2, "Skin temperature sensor: "
++    invoke-static {v0, v2, v5}, Lcom/oneplus/base/Log;->d(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V
++    :return_cached
++    return-object v1
++    :unavailable
++    const/4 v0, 0x0
++    return-object v0
++.end method
++
++.method private static portReadThermalText(Ljava/io/File;)Ljava/lang/String;
++    .locals 3
++    :try_start
++    invoke-virtual {p0}, Ljava/io/File;->toPath()Ljava/nio/file/Path;
++    move-result-object v0
++    invoke-static {v0}, Ljava/nio/file/Files;->readAllBytes(Ljava/nio/file/Path;)[B
++    move-result-object v0
++    new-instance v1, Ljava/lang/String;
++    sget-object v2, Ljava/nio/charset/StandardCharsets;->UTF_8:Ljava/nio/charset/Charset;
++    invoke-direct {v1, v0, v2}, Ljava/lang/String;-><init>([BLjava/nio/charset/Charset;)V
++    invoke-virtual {v1}, Ljava/lang/String;->trim()Ljava/lang/String;
++    move-result-object v0
++    :try_end
++    .catch Ljava/io/IOException; {:try_start .. :try_end} :failed
++    .catch Ljava/lang/RuntimeException; {:try_start .. :try_end} :failed
++    return-object v0
++    :failed
++    move-exception v0
++    const/4 v0, 0x0
++    return-object v0
++.end method
++
++.method private static portReadSkinFile(Ljava/io/File;)Ljava/lang/Float;
++    .locals 3
++    invoke-static {p0}, Lcom/oneplus/camera/DeviceStateManagerImpl;->portReadThermalText(Ljava/io/File;)Ljava/lang/String;
++    move-result-object v0
++    if-eqz v0, :invalid
++    :try_start
++    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
++    move-result v0
++    :try_end
++    .catch Ljava/lang/NumberFormatException; {:try_start .. :try_end} :failed
++    const/4 v1, -0x1
++    if-eq v0, v1, :invalid
++    int-to-float v0, v0
++    const/high16 v1, 0x447a0000    # 1000.0f
++    div-float/2addr v0, v1
++    const/high16 v1, -0x3e380000    # -25.0f
++    cmpg-float v2, v0, v1
++    if-lez v2, :invalid
++    const/high16 v1, 0x42c80000    # 100.0f
++    cmpl-float v2, v0, v1
++    if-gez v2, :invalid
++    invoke-static {v0}, Ljava/lang/Float;->valueOf(F)Ljava/lang/Float;
++    move-result-object v0
++    return-object v0
++    :failed
++    move-exception v0
++    :invalid
++    const/4 v0, 0x0
++    return-object v0
 +.end method

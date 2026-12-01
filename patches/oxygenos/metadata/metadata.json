@@ -1,0 +1,70 @@
+{
+  "input_sha256": "78aef5f6a0b4f4642be8d8749fdbbf670d2c986ab1daf417010d4ccccff376c0",
+  "output_sha256": "ff35cf66093872a80b2796a962aec79c0c41f14688d3e1a9c889c6390ad305da",
+  "output_size": 58480,
+  "ndk_version": "r29",
+  "clang_build": "13989888",
+  "windows_archive_size": 833850862,
+  "windows_tool_sha256": {
+    "bin/clang.exe": "f2e1b93d9dd27b847773e7de61b00f1b49ae27eb20ba434297cc020f768a1dfb",
+    "bin/ld.lld.exe": "1260f9d6e0522bd476d040203998fa03406607971c13a9aa74f3f66f1e6d1c5d",
+    "bin/libwinpthread-1.dll": "288afc25cb603c631dc93fe244804790886f7bff887e47b40fda14313e42ff45",
+    "bin/libxml2.dll": "ba94b99f37ac33f8615c4183fd0ce43e0392027a922ea6d9d5f69ae13227e207"
+  },
+  "sources": {
+    "NOTICE": {
+      "project": "system/media",
+      "revision": "440eb272fd3da0ca7bdae932e61e7fd9be1fd324",
+      "path": "NOTICE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "camera/libcamera_metadata.map.txt": {
+      "project": "system/media",
+      "revision": "440eb272fd3da0ca7bdae932e61e7fd9be1fd324",
+      "path": "camera/libcamera_metadata.map.txt",
+      "sha256": "e4df560e24aa1ecacd61764bfc0df30bbc4adc65ed2708d81e49b4c08df74d62"
+    },
+    "camera/src/camera_metadata.c": {
+      "project": "system/media",
+      "revision": "440eb272fd3da0ca7bdae932e61e7fd9be1fd324",
+      "path": "camera/src/camera_metadata.c",
+      "sha256": "85ecf1c37b235a970478380950b19d456a171d95bf39eb5c142ec01a97875d69"
+    },
+    "camera/src/camera_metadata_tag_info.c": {
+      "project": "system/media",
+      "revision": "440eb272fd3da0ca7bdae932e61e7fd9be1fd324",
+      "path": "camera/src/camera_metadata_tag_info.c",
+      "sha256": "fd6c3e9c54e1497c4f1ec937070a81e6335429abc6701ab2c843d8f0e3802335"
+    },
+    "camera/include/system/camera_metadata.h": {
+      "project": "system/media",
+      "revision": "440eb272fd3da0ca7bdae932e61e7fd9be1fd324",
+      "path": "camera/include/system/camera_metadata.h",
+      "sha256": "9ab39fbb48499125217f6d6efe1b003489635baa8e93129403a41768e3d46046"
+    },
+    "camera/include/system/camera_metadata_tags.h": {
+      "project": "system/media",
+      "revision": "440eb272fd3da0ca7bdae932e61e7fd9be1fd324",
+      "path": "camera/include/system/camera_metadata_tags.h",
+      "sha256": "bde84090ba7cb609ac4f52163f33c05c4a1d2ad54e46b9ca79fca1117e622613"
+    },
+    "camera/include/system/camera_vendor_tags.h": {
+      "project": "system/media",
+      "revision": "440eb272fd3da0ca7bdae932e61e7fd9be1fd324",
+      "path": "camera/include/system/camera_vendor_tags.h",
+      "sha256": "6b276278f1a900a055a87c7ee65d33ab2beafbf4403c53d0d56c38c833278749"
+    },
+    "private/camera/include/camera_metadata_hidden.h": {
+      "project": "system/media",
+      "revision": "440eb272fd3da0ca7bdae932e61e7fd9be1fd324",
+      "path": "private/camera/include/camera_metadata_hidden.h",
+      "sha256": "1e1121d4df6a7900e005dc8f384b3faeb0a519260ea998ac703b5fd3c5c8d83b"
+    },
+    "compat/cutils/compiler.h": {
+      "project": "system/core",
+      "revision": "545d2487e38192a2ce25040897ced877cf6b4f53",
+      "path": "libcutils/include/cutils/compiler.h",
+      "sha256": "b544a1f41e0ec7592773af661cd21ba53c3e1165dd4a67c32d6cd9d79cf2abd6"
+    }
+  }
+}
