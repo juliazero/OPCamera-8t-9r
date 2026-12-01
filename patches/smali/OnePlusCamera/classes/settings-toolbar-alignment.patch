@@ -18,7 +18,7 @@
      return-void
  .end method
  
-@@ -6554,3 +6556,59 @@
+@@ -6554,3 +6556,63 @@
      :goto_d
      return p0
  .end method
@@ -38,6 +38,10 @@
 +    invoke-virtual {v1},Landroid/widget/ImageButton;->getParent()Landroid/view/ViewParent;
 +    move-result-object v2
 +    if-ne v2,p0,:done
++    # Match the visible settings title in either theme.
++    invoke-virtual {v0},Landroid/widget/TextView;->getCurrentTextColor()I
++    move-result v2
++    invoke-virtual {v1,v2},Landroid/widget/ImageButton;->setColorFilter(I)V
 +    iget-object v2,p0,Landroidx/appcompat/widget/Toolbar;->mSubtitleTextView:Landroid/widget/TextView;
 +    if-eqz v2,:align
 +    invoke-virtual {v2},Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;

@@ -1,7 +1,7 @@
 {
   "input_sha256": "b72da21821ba36fc5ab30f0d3881f70da10793cec7d6a3df034a2e7de4ad50d8",
-  "output_sha256": "6c591db3aa371eb4ff9411afafe259e2158b114816a50fc27b947c2010999e33",
-  "reference_sha256": "6c591db3aa371eb4ff9411afafe259e2158b114816a50fc27b947c2010999e33",
+  "output_sha256": "66c931484156dbb6bf4ac78e1fdd00d7ee4e9ce0e2726b69af23a25c0d08c843",
+  "reference_sha256": "66c931484156dbb6bf4ac78e1fdd00d7ee4e9ce0e2726b69af23a25c0d08c843",
   "files": [
     {
       "path": "com/oneplus/camera/next/hardware/camera2/Camera2CoreImpl.smali",
@@ -32,6 +32,18 @@
       "input_sha256": "bc19fbb749c7c2fc6c31a11a93751bdc02bb1cbeae3a16217cdb039209c10f1e",
       "output_sha256": "a044dc61036b06ace434d2e4af5cde6a283e4849c4d6009c239cc796350524ab",
       "patch": "patches/smali/OnePlusCamera/classes2/optional-perflock.patch"
+    },
+    {
+      "path": "com/oneplus/camera/ui/CaptureModesPanelImpl.smali",
+      "input_sha256": "47ad7c398557228e846d4e845bce76af5567931da1e7fbb243efd09bbb45dc75",
+      "output_sha256": "e88682e8241d12c38b14beb487743875bcdb5f0b9d2b628348e02abb6f50c66d",
+      "patch": "patches/smali/OnePlusCamera/classes2/capture-modes-settings-tile.patch"
+    },
+    {
+      "path": "com/oneplus/camera/settings/AbstractSettingsActivity.smali",
+      "input_sha256": "21c78cf5bd6b4db9cc34ba96b4a1773250c57dff58dd259dde2b27c7d10069b1",
+      "output_sha256": "ca16b628f683aab34db176e069fc637a95cda5d1c44d960f3a5b7fc31b2e117e",
+      "patch": "patches/smali/OnePlusCamera/classes2/settings-navigation-icon.patch"
     }
   ]
 }

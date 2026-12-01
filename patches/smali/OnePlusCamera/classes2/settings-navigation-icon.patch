@@ -1,0 +1,13 @@
+--- a/com/oneplus/camera/settings/AbstractSettingsActivity.smali
++++ b/com/oneplus/camera/settings/AbstractSettingsActivity.smali
+@@ -302,6 +302,10 @@
+ 
+     if-eqz p1, :cond_8a
+ 
++    # Do not depend on the OEM toolbar style to supply a navigation drawable.
++    const v0, 0x7f08001c
++    invoke-virtual {p1,v0}, Landroidx/appcompat/widget/Toolbar;->setNavigationIcon(I)V
++
+     const/4 v0, 0x0
+ 
+     .line 59

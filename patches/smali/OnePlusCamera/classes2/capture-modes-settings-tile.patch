@@ -1,0 +1,19 @@
+--- a/com/oneplus/camera/ui/CaptureModesPanelImpl.smali
++++ b/com/oneplus/camera/ui/CaptureModesPanelImpl.smali
+@@ -4176,15 +4176,7 @@
+ 
+     if-nez v4, :cond_1a5
+ 
+-    .line 1035
+-    sget-object v4, Lcom/oneplus/camera/ui/CaptureModesPanelImpl;->FEATURE_ENABLE_SETTINGS_BUTTON:Lcom/oneplus/util/Feature;
+-
+-    invoke-virtual {v4}, Lcom/oneplus/util/Feature;->isTrue()Z
+-
+-    move-result v4
+-
+-    if-eqz v4, :cond_1a5
+-
++    # Use the original settings tile; service and secure checks remain.
+     .line 1037
+     new-instance v4, Lcom/oneplus/camera/ui/CaptureModesPanelImpl$SettingsItemViewHolder;
+ 

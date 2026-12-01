@@ -32,6 +32,28 @@ code come from [`module/module.prop`](module/module.prop). Keep the local
 signing key in `.keys/` for future APK updates. An existing installation
 requires its original signing key.
 
+### Repeated local builds
+
+Create `.keys/local-build.json` (ignored by Git) with your existing signing
+file paths and, optionally, cached tool paths. Example (replace the paths):
+
+```json
+{
+  "signing_key": "C:/path/to/opcamera.p12",
+  "signing_password_file": "C:/path/to/password.txt",
+  "signing_alias": "opcamera",
+  "jadx": ".tools/jadx/lib/jadx-1.5.7-all.jar",
+  "sdk": ".tools/android-sdk/android-16"
+}
+```
+
+Then use `python -m scripts.build_local`. It builds offline by default into
+a unique ZIP in `dist/`, retaining all stock hash and APK verification.
+Use `--online` to allow downloads. A missing or incomplete signing profile
+is rejected rather than silently generating a different signing key.
+The profile must contain file paths only, not key bytes or password values.
+The CI and release workflow continue to use `build.py` directly.
+
 ## Install
 
 Install the module ZIP through your root manager and reboot. APatch and

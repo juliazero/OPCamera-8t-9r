@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Restore the native settings tile in the expanded capture modes panel and shorten Polish PRO controls and dial labels to Auto.
+- Explicitly install the settings navigation icon and match its color to the title in light and dark themes.
+- Add reusable local build profiles, configurable signing aliases and early stock-cache verification.
+
 ## 1.1.2 — 2026-12-01
 
 - Build the app-local camera metadata library from pinned Android 17 AOSP sources using NDK r29 for both the camera and picture-processing APKs. Keep all other bundled native libraries.

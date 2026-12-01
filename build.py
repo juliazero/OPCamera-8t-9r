@@ -114,7 +114,7 @@ def package(staging,output):
     tmp.replace(output)
     print("Built:",output,"\nSHA-256:",tc.filehash(output),"\nVerified payload entries:",len(manifest),flush=True)
 
-def stock_apk(stock, dest, cfg, tools, key, pw, work):
+def stock_apk(stock, dest, cfg, tools, key, pw, work, signing_alias="opcamera"):
     work.mkdir(parents=True,exist_ok=True)
     original = verify_input(stock,cfg["stock_path"],cfg["sha256"])
     dexdir = work/"dex"
@@ -156,7 +156,7 @@ def stock_apk(stock, dest, cfg, tools, key, pw, work):
             z.writestr(name,data)
     tc.run(tools["align"],"-P","16","-f","4",unsigned,aligned)
     dest.parent.mkdir(parents=True,exist_ok=True)
-    tc.run(*tools["apksigner"],"sign","--ks",key,"--ks-key-alias","opcamera",
+    tc.run(*tools["apksigner"],"sign","--ks",key,"--ks-key-alias",signing_alias,
            "--ks-pass","file:"+str(pw),"--v1-signing-enabled","false","--v2-signing-enabled","true",
            "--v3-signing-enabled","true","--v4-signing-enabled","false","--out",dest,aligned)
     verify_apk(dest,cfg,tools)
@@ -197,18 +197,26 @@ def main():
     parser.add_argument("--sdk",type=Path)
     parser.add_argument("--erofs",type=Path)
     parser.add_argument("--ndk",type=Path,help="Official Android NDK r29 (automatically fetched on Windows)")
+    parser.add_argument("--signing-alias",default="opcamera",help="Alias for an existing local signing key")
     args = parser.parse_args()
     require(sys.version_info >= (3,12),"Python 3.12+ required")
     if args.online_zip and args.offline:
         parser.error("--online-zip and --offline cannot be combined")
     if (args.signing_key is None) != (args.signing_password_file is None):
         parser.error("--signing-key and --signing-password-file must be provided together")
+    if args.signing_alias != "opcamera" and args.signing_key is None:
+        parser.error("--signing-alias requires an existing --signing-key")
     output = args.output or ROOT/"dist"/release.zip_name(release.read_metadata()["version"])
     require(not output.exists(),"Output already exists; choose another --output")
 
     stock = args.stock.resolve()
     rows = stock_extract.stock_rows()
     missing = [row for row in rows if not (stock/row["stock_path"]).is_file()]
+    # Reject damaged stock cache entries before starting assembly or signing.
+    for row in rows:
+        cached = stock/row["stock_path"]
+        if cached.is_file():
+            require(tc.filehash(cached)==row["sha256"],"Invalid stock cache entry: "+row["stock_path"])
     require(not (args.offline and missing and args.local_zip is None),"Offline mode: supply --local-zip or populate the stock cache")
     if args.local_zip is not None:
         # Check an explicit ZIP even when every extracted file is cached.
@@ -241,7 +249,7 @@ def main():
         shutil.copytree(ROOT/"module",staging,ignore=shutil.ignore_patterns("update.json"))
         stage_files(stock,staging)
         for dest,cfg in APKS.items():
-            stock_apk(stock,staging/dest,cfg,tools,key,pw,work/Path(dest).stem)
+            stock_apk(stock,staging/dest,cfg,tools,key,pw,work/Path(dest).stem,args.signing_alias)
         package(staging,output.resolve())
 
 
