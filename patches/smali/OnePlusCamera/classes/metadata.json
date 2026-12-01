@@ -1,7 +1,7 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "e85a629f271ad1b9fcdad9a1bbb5231ed9ab1ea3f53f24ce398369af5196c089",
-  "reference_sha256": "e85a629f271ad1b9fcdad9a1bbb5231ed9ab1ea3f53f24ce398369af5196c089",
+  "output_sha256": "de32b3e7fb645cfff7710c4f2c500b7599cb706a0ec90099ff04557a7926bb5c",
+  "reference_sha256": "de32b3e7fb645cfff7710c4f2c500b7599cb706a0ec90099ff04557a7926bb5c",
   "files": [
     {
       "path": "com/oneplus/camera/capturemode/AbstractCaptureMode.smali",
@@ -32,6 +32,12 @@
       "input_sha256": "03177342a0bfef9da38a352a98f813818c56ed5e734409f87d7e449cbb01efc2",
       "output_sha256": "c308afcf5d9316e9ca7dfc55630bce0b302f22e922cee26feafa8ccde0e39f34",
       "patch": "patches/smali/OnePlusCamera/classes/settings-toolbar-alignment.patch"
+    },
+    {
+      "path": "com/oneplus/camera/io/FileManagerImpl.smali",
+      "input_sha256": "78368cd47305176f44747d9e9047bb971828fc517c6b2f4bd428e398f0b434d0",
+      "output_sha256": "305f3e8baa8ba87822dd4ac4e41ac2665f6e81b7a9c7fcaccf4d842fa7aa01da",
+      "patch": "patches/smali/OnePlusCamera/classes/gallery-provider-capability.patch"
     }
   ]
 }

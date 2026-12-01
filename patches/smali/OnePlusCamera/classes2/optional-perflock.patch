@@ -1,0 +1,97 @@
+--- a/com/oneplus/util/PerfLock.smali
++++ b/com/oneplus/util/PerfLock.smali
+@@ -20,6 +20,8 @@
+ 
+ .field public static currentHandle:I = -0x1
+ 
++.field private static volatile boostUnavailable:Z
++
+ 
+ # direct methods
+ .method static constructor <clinit>()V
+@@ -49,6 +51,12 @@
+ .method public static acquire(I)I
+     .registers 9
+ 
++    sget-boolean v0, Lcom/oneplus/util/PerfLock;->boostUnavailable:Z
++    if-eqz v0, :port_acquire
++    const/4 v0, -0x1
++    return v0
++    :port_acquire
++
+     .line 34
+     :try_start_0
+     sget-object v0, Lcom/oneplus/util/PerfLock;->TAG:Ljava/lang/String;
+@@ -121,9 +129,17 @@
+ 
+     sput p0, Lcom/oneplus/util/PerfLock;->currentHandle:I
+     :try_end_40
++    .catch Ljava/lang/ClassNotFoundException; {:try_start_0 .. :try_end_40} :port_missing
+     .catchall {:try_start_0 .. :try_end_40} :catchall_41
+ 
+     goto :goto_49
++
++    :port_missing
++    move-exception v0
++    const/4 v0, 0x1
++    sput-boolean v0, Lcom/oneplus/util/PerfLock;->boostUnavailable:Z
++    const/4 v0, -0x1
++    return v0
+ 
+     :catchall_41
+     move-exception p0
+@@ -158,6 +174,14 @@
+ .method public static release(I)I
+     .registers 8
+ 
++    if-lez p0, :port_no_handle
++    sget-boolean v0, Lcom/oneplus/util/PerfLock;->boostUnavailable:Z
++    if-eqz v0, :port_release
++    :port_no_handle
++    const/4 v0, -0x1
++    return v0
++    :port_release
++
+     .line 59
+     :try_start_0
+     sget-object v0, Lcom/oneplus/util/PerfLock;->TAG:Ljava/lang/String;
+@@ -199,9 +223,7 @@
+ 
+     move-result-object v0
+ 
+-    const/4 v2, 0x2
+-
+-    new-array v2, v2, [Ljava/lang/Object;
++    new-array v2, v3, [Ljava/lang/Object;
+ 
+     .line 63
+     invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+@@ -209,10 +231,6 @@
+     move-result-object p0
+ 
+     aput-object p0, v2, v6
+-
+-    const-string p0, ""
+-
+-    aput-object p0, v2, v3
+ 
+     invoke-virtual {v0, v1, v2}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
+ 
+@@ -224,9 +242,17 @@
+ 
+     move-result p0
+     :try_end_3a
++    .catch Ljava/lang/ClassNotFoundException; {:try_start_0 .. :try_end_3a} :port_missing
+     .catchall {:try_start_0 .. :try_end_3a} :catchall_3b
+ 
+     goto :goto_44
++
++    :port_missing
++    move-exception v0
++    const/4 v0, 0x1
++    sput-boolean v0, Lcom/oneplus/util/PerfLock;->boostUnavailable:Z
++    const/4 v0, -0x1
++    return v0
+ 
+     :catchall_3b
+     move-exception p0

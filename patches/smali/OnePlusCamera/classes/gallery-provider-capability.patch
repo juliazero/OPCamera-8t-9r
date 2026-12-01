@@ -1,0 +1,29 @@
+--- a/com/oneplus/camera/io/FileManagerImpl.smali
++++ b/com/oneplus/camera/io/FileManagerImpl.smali
+@@ -2220,6 +2220,26 @@
+ 
+     move-result-object v8
+ 
++    invoke-virtual {v8}, Lcom/oneplus/base/GlobalContext;->getPackageManager()Landroid/content/pm/PackageManager;
++
++    move-result-object v13
++
++    const-string v14, "oneplus.gallery"
++
++    const/4 v15, 0x0
++
++    invoke-virtual {v13, v14, v15}, Landroid/content/pm/PackageManager;->resolveContentProvider(Ljava/lang/String;I)Landroid/content/pm/ProviderInfo;
++
++    move-result-object v13
++
++    if-nez v13, :port_gallery_available
++
++    # Preserve the existing no-provider fallback after finding a MediaStore row.
++    const/4 v1, 0x1
++
++    return v1
++
++    :port_gallery_available
+     invoke-virtual {v8}, Lcom/oneplus/base/GlobalContext;->getContentResolver()Landroid/content/ContentResolver;
+ 
+     move-result-object v8

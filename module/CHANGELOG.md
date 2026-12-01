@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Check whether the OEM gallery provider exists before accessing its private media flags, retaining the original MediaStore fallback. Cache missing Qualcomm BoostFramework support and correct the reflective performance-lock release argument count.
+
 - Center settings toolbar navigation and align title glyphs optically with the back arrow.
 - Request 192 kb/s stereo AAC at 48 kHz. Stage verified ROM-derived kona and vendor AAC encoder caps without bundling or changing unrelated media profiles; check effective overlays at boot. Unknown profiles remain unchanged.
 
