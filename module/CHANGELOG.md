@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.2 — 2026-12-01
 
 - Build the app-local camera metadata library from pinned Android 17 AOSP sources using NDK r29 for both the camera and picture-processing APKs. Keep all other bundled native libraries.
 - Read actual skin temperature from the OEM thermal helper when available, otherwise discover the skin-therm or skin-therm-usr thermal zone by name, retaining existing thermal thresholds and SELinux permissions.
