@@ -59,13 +59,33 @@ for path in etc/sysconfig/opcamera-hiddenapi.xml; do
 done
 check_app() {
     check_file "$MODDIR/system/product/priv-app/$2/$2.apk" "/product/priv-app/$2/$2.apk"
-    actual="$(pm path --user 0 "$1" 2>/dev/null | sed -n 's/^package://p' | head -n 1)"
-    [ -n "$actual" ] || fail "Package unavailable: $1"
-    check_file "$MODDIR/system/product/priv-app/$2/$2.apk" "$actual"
+    actual="$(pm path --user 0 "$1" 2>/dev/null)"
+    case "$actual" in
+        "package:/product/priv-app/$2/$2.apk"|"package:/system/product/priv-app/$2/$2.apk") ;;
+        *) fail "Package unavailable or shadowed: $1 ($actual)" ;;
+    esac
+    /system/bin/cmd package list packages -s --user 0 "$1" | grep -Fxq "package:$1" || fail "Not registered as system app: $1"
+    check_file "$MODDIR/system/product/priv-app/$2/$2.apk" "${actual#package:}"
 }
 check_app com.oneplus.camera OnePlusCamera
 check_app com.oneplus.camera.pictureprocessing OnePlusCameraPicProcService
 check_app com.oneplus.camera.service OnePlusCameraService
+if [ -f "$MODDIR/rom-camera-replacements.txt" ]; then
+    while IFS= read -r dir; do
+        case "$dir" in
+            /system/product/*) dir="/product/${dir#/system/product/}" ;;
+            /system/system_ext/*) dir="/system_ext/${dir#/system/system_ext/}" ;;
+            /system/vendor/*) dir="/vendor/${dir#/system/vendor/}" ;;
+        esac
+        for old in "$dir"/*.apk; do
+            [ -f "$old" ] || continue
+            case "$old" in
+                /product/priv-app/OnePlusCamera/OnePlusCamera.apk|/product/priv-app/OnePlusCameraService/OnePlusCameraService.apk|/product/priv-app/OnePlusCameraPicProcService/OnePlusCameraPicProcService.apk) continue ;;
+            esac
+            fail "ROM camera replacement failed: $old"
+        done
+    done < "$MODDIR/rom-camera-replacements.txt"
+fi
 [ "$(getprop persist.vendor.camera.EnableBeautyPreviewZero)" = 0 ] || fail "Preview level zero property not applied"
 [ "$(getenforce)" = Enforcing ] || fail "SELinux is not Enforcing"
 i=0

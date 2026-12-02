@@ -56,6 +56,15 @@ The CI and release workflow continue to use `build.py` directly.
 
 ## Install
 
+ROM-bundled OnePlus Camera, CameraService and PicProcService are detected by
+package name. Dedicated APK directories under system, system_ext, product
+and vendor are replaced systemlessly; unsupported or shared directories
+are rejected. Remove any user-installed copy or system-app update before
+installation. No package is automatically uninstalled and no app data is
+explicitly cleared. Disable the module and reboot to restore ROM files.
+Different ROM signatures/shared UIDs may require manual resolution.
+ROM-bundled replacement still needs physical validation.
+
 Install the module ZIP through your root manager and reboot. APatch and
 KernelSU require an enabled ODM-capable mounting metamodule. The installer
 prints a reminder without assuming a specific metamodule layout; startup

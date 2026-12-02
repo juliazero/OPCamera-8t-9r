@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Detect ROM-bundled camera, camera service and picture-processing APKs by package name and mask their original directories systemlessly. Preserve replacement masks on module updates; remove user-installed APKs or updates before installation.
+
 ## 1.1.3 — 2026-12-01
 
 - Restore the native settings tile in the expanded capture modes panel and shorten Polish PRO controls and dial labels to Auto.

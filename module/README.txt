@@ -6,6 +6,11 @@ require an enabled ODM-capable mounting metamodule. Installation prints a
 reminder; actual mounted files are checked after reboot. Magisk requires
 kernel OverlayFS.
 
+ROM-bundled camera, service and picture-processing APKs in supported
+directories are masked systemlessly. Remove user-installed copies or
+updates before installing. ROM signature conflicts may require manual
+resolution.
+
 The module description reports startup status. If it reports a failure,
 check status.log in the module directory. Disable the module and reboot
 to stop mounting its files. Use the original signing key when updating

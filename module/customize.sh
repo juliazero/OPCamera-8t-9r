@@ -95,6 +95,8 @@ for old in opcamera_derp17_kebab opcamera_derp17_blobs opcamera_derp17_aps_compa
     [ ! -d "$d" ] || [ -f "$d/disable" ] || [ -f "$d/remove" ] || abort "! Disable legacy module $old and reboot before installing."
   done
 done
+# Detect and mask ROM-bundled camera APK directories before installation.
+. "$MODPATH/check-camera-package.sh" || abort "! Camera package conflict. See preceding message; remove old user APKs or updates first."
 # The stock APS reads a five-digit hardware project ID from this legacy file.
 # OxygenOS 14 OTA does not contain it; recover it from the actual device, not a model default.
 valid_project_id() {
@@ -161,7 +163,7 @@ if [ "$manager" = magisk ]; then
 fi
 printf '%s\n' "$manager" > "$MODPATH/root-manager"
 set_perm "$MODPATH/root-manager" 0 0 0644
-for script in post-fs-data.sh service.sh apply-labels.sh boot-status.sh check-rom-files.sh stage-aac-profiles.sh; do
+for script in post-fs-data.sh service.sh apply-labels.sh boot-status.sh check-rom-files.sh stage-aac-profiles.sh check-camera-package.sh; do
   set_perm "$MODPATH/$script" 0 0 0755
 done
 # Invalidate only the parsed camera package cache.
