@@ -40,6 +40,7 @@ while read -r path expected accepted; do
     if [ "$manager" = magisk ]; then
         case "$path" in odm/*) staged="$MODDIR/odm-files/${path#odm/}" ;; esac
     fi
+    [ "$(sha256sum "$staged" 2>/dev/null | cut -d ' ' -f1)" = "$expected" ] || fail "Staged checksum mismatch: $path"
     check_file "$staged" "/$path"
 done < "$MODDIR/blob-allowed-hashes.txt"
 [ -s "$MODDIR/rom-required-hashes.txt" ] || fail "ROM dependency list missing"

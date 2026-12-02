@@ -72,37 +72,38 @@ class MigrationTests(unittest.TestCase):
         self.assertIn("Unsupported root manager", result.stdout)
 
     @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise blob checks")
-    def test_auxiliary_blob_variants_and_strict_hal(self):
+    def test_replacement_payload_validation(self):
+        import hashlib
         installer = (MODULE / "customize.sh").read_text(encoding="utf8")
-        start = installer.index("check_existing_blob() {")
-        end = installer.index("# Exact staged hash", start)
-        harness = (
-            'abort() { printf "%s\\n" "$*"; exit 1; }\n'
-            'ui_print() { printf "%s\\n" "$*"; }\n'
-        )
-        expected, known, unknown = "a"*64, "b"*64, "c"*64
-        auxiliary = "vendor/lib64/libarcsoft_mfsr_frt.so"
-        critical = [
-            "vendor/lib64/hw/camera.qcom.so",
-            "vendor/lib64/hw/com.qti.chi.override.so",
-            "vendor/lib64/camera/components/com.oneplus.node.preview.so",
-            "vendor/lib/rfsa/adsp/libhta_dsp_skel.so",
-            "odm/lib64/hta_lib/libhta_hexagon_runtime.so",
-        ]
-        for path in [auxiliary, *critical]:
-            for actual in [expected, known, unknown, ""]:
-                with self.subTest(path=path, actual=actual):
-                    result = subprocess.run(
-                        [SHELL, "-c", harness + installer[start:end] +
-                         'check_existing_blob "$@"', "test", path, expected, known, actual],
-                        capture_output=True, text=True,
-                    )
-                    allowed = bool(actual) and (actual != unknown or path == auxiliary)
-                    self.assertEqual(result.returncode == 0, allowed, result.stdout)
-                    if allowed and actual == unknown:
-                        self.assertIn("Different ROM file", result.stdout)
-        self.assertIn('abort "! Staged checksum mismatch:', installer)
-        self.assertIn('abort "! Required HAL is missing:', installer)
+        start = installer.index("# Always verify the staged payload")
+        end = installer.index("# Removed duplicates", start)
+        block = installer[start:end]
+        harness = 'abort() { printf "%s\n" "$*"; exit 1; }\nMODPATH=$1\n'
+        paths = ["vendor/lib64/hw/camera.qcom.so",
+                 "vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
+                 "vendor/lib/rfsa/adsp/libhta_dsp_skel.so",
+                 "odm/lib64/hta_lib/libhta_hexagon_runtime.so",
+                 "vendor/lib64/libarcsoft_mfsr_frt.so"]
+        for path in paths:
+            target = self.root / "system" / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            data = path.encode()
+            target.write_bytes(data)
+        manifest = self.root / "blob-allowed-hashes.txt"
+        manifest.write_text("".join(f"{p} {hashlib.sha256(p.encode()).hexdigest()} {'b'*64}\n" for p in paths), encoding="ascii")
+        def run():
+            return subprocess.run([SHELL, "-c", harness + block, "test", self.root.as_posix()], capture_output=True, text=True)
+        self.assertEqual(run().returncode, 0)
+        for path in paths:
+            target = self.root / "system" / path
+            target.write_bytes(b"corrupt")
+            self.assertNotEqual(run().returncode, 0)
+            target.unlink()
+            self.assertNotEqual(run().returncode, 0)
+            target.write_bytes(path.encode())
+        self.assertEqual(run().returncode, 0)
+        self.assertNotIn('sha256sum "/$path"', block)
+        self.assertIn('Required ROM files missing or incompatible', installer)
 
     @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise project ID detection")
     def test_camera_project_id(self):

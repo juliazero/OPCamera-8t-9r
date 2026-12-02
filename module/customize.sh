@@ -30,37 +30,13 @@ case "$manager" in
     ;;
 esac
 [ "$device" != lemonades ] || ui_print "! OnePlus 9R: compatibility checks only; hardware testing pending."
-# Always verify the staged payload. Unknown ROM variants of auxiliary libraries
-# may be replaced by our complete payload; critical HAL preimages remain strict.
-check_existing_blob() {
-  path="$1"
-  expected="$2"
-  accepted="$3"
-  actual="$4"
-  [ -n "$actual" ] || abort "! Cannot read /$path"
-  case " $expected $accepted " in
-    *" $actual "*) return 0 ;;
-  esac
-  case "$path" in
-    vendor/lib64/hw/*|vendor/lib64/camera/components/*|vendor/lib/rfsa/adsp/*|odm/lib64/hta_lib/*)
-      abort "! Incompatible existing HAL file: /$path" ;;
-    *)
-      ui_print "! Different ROM file: /$path; using module version."
-      ui_print "- Existing SHA-256: $actual" ;;
-  esac
-}
-# Exact staged hash, then known stock/previous patch hashes. Required HAL files must exist.
+# Always verify the staged payload; replaced ROM files are not preimages.
+[ -s "$MODPATH/blob-allowed-hashes.txt" ] || abort "! Native payload list missing."
 while read -r path expected accepted; do
   [ -n "$path" ] || continue
   staged="$MODPATH/system/$path"
   [ -f "$staged" ] || abort "! Missing staged file: $path"
   [ "$(sha256sum "$staged" | cut -d ' ' -f1)" = "$expected" ] || abort "! Staged checksum mismatch: $path"
-  if [ -e "/$path" ] || [ -L "/$path" ]; then
-    actual="$(sha256sum "/$path" 2>/dev/null | cut -d ' ' -f1)"
-    check_existing_blob "$path" "$expected" "$accepted" "$actual"
-  else
-    case "$path" in vendor/lib64/hw/*|vendor/lib64/camera/components/*|vendor/lib/rfsa/adsp/libhta_dsp_skel.so) abort "! Required HAL is missing: /$path" ;; esac
-  fi
 done < "$MODPATH/blob-allowed-hashes.txt"
 # Removed duplicates must exist on the original ROM, even during an upgrade.
 ROM_HASHES="$MODPATH/rom-required-hashes.txt"
