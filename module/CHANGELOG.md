@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.5 — 2026-12-02
 
 - Validate bundled native replacement files rather than requiring exact hashes of the ROM files they replace. Keep checks for dependencies supplied by the ROM and verify effective mounts after boot.
 - Retry camera enumeration on the camera-device dispatcher when the provider is not ready after boot. Wait for a stable camera ID list, avoid caching an empty list, and cancel pending retries when the camera manager is released.
