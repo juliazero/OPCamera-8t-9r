@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.4 — 2026-12-02
 
 - Detect ROM-bundled camera, camera service and picture-processing APKs by package name and mask their original directories systemlessly. Preserve replacement masks on module updates; remove user-installed APKs or updates before installation.
 
