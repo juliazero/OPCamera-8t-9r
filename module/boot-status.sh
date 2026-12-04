@@ -89,15 +89,15 @@ if [ -f "$MODDIR/rom-camera-replacements.txt" ]; then
 fi
 [ "$(getprop persist.vendor.camera.EnableBeautyPreviewZero)" = 0 ] || fail "Preview level zero property not applied"
 [ "$(getenforce)" = Enforcing ] || fail "SELinux is not Enforcing"
+# Never dump the camera HAL during boot. A prematurely closed dumpsys pipe
+# can deliver SIGPIPE to the legacy HIDL provider. Camera IDs and readiness
+# are checked by the application before publishing its camera list.
 i=0
-while :; do
-    count="$(dumpsys -t 5 media.camera 2>/dev/null | awk '/Number of camera devices:/{print $NF; exit}')"
-    case "$count" in ''|*[!0-9]*) count=0 ;; esac
-    [ "$count" -ge 8 ] && break
-    [ "$i" -lt 15 ] || fail "Expected at least 8 camera devices; found $count"
+while [ "$(service check media.camera 2>/dev/null)" != 'Service media.camera: found' ]; do
+    [ "$i" -lt 15 ] || fail 'Camera service unavailable'
     sleep 2
     i=$((i+1))
 done
-log "PASS: native files, OEM support files, effective APKs, SELinux, camera devices=$count"
+log "PASS: native files, OEM support files, effective APKs, SELinux, camera Binder service registered; app verifies camera IDs"
 status '[✓] Working' || exit 1
 

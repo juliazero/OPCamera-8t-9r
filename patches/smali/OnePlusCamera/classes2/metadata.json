@@ -1,12 +1,12 @@
 {
   "input_sha256": "b72da21821ba36fc5ab30f0d3881f70da10793cec7d6a3df034a2e7de4ad50d8",
-  "output_sha256": "222a8a5606ac1e06f75d2ed6d18030a79305504c998c9d3dc08aed63d8c84a20",
-  "reference_sha256": "222a8a5606ac1e06f75d2ed6d18030a79305504c998c9d3dc08aed63d8c84a20",
+  "output_sha256": "92d339699c077d38e1960f1186c7434ff8465754d3b09ea1944a16b241a6e514",
+  "reference_sha256": "92d339699c077d38e1960f1186c7434ff8465754d3b09ea1944a16b241a6e514",
   "files": [
     {
       "path": "com/oneplus/camera/next/hardware/camera2/Camera2CoreImpl.smali",
       "input_sha256": "159480da8a9f0278e4234399a1a903b0e326165f3702683bf07e2fc91746ba35",
-      "output_sha256": "83f685bd9c7ced5b58e86d6e16a0a12d42df722bf01f2175eee13ce175220715",
+      "output_sha256": "21d2b730828819acf303a76dbad0c134820ae63d86617aa391eb42bf9ce8e04a",
       "patch": "patches/smali/OnePlusCamera/classes2/camera2-session-compatibility.patch"
     },
     {
@@ -18,7 +18,7 @@
     {
       "path": "com/oneplus/camera/ui/ThumbnailIconImpl.smali",
       "input_sha256": "7f31c22be5df1525e9cf7fba04115f0885e34f6acf675f33adea9afe232bfdc7",
-      "output_sha256": "d53884f94127ac1aed7893f517d118db98f3cffb617a7fb4f4255a8fe77e9201",
+      "output_sha256": "efe5e6c29272432c76711fc90a1c10723d1bf7a697b4da749d89bdcde9a7f024",
       "patch": "patches/smali/OnePlusCamera/classes2/gallery-thumbnail-readiness.patch"
     },
     {
@@ -48,7 +48,7 @@
     {
       "path": "com/oneplus/camera/next/hardware/CameraManager.smali",
       "input_sha256": "59316819087d9b93971d40401a503b01cf4717ba44de5b064fea1b0709c34639",
-      "output_sha256": "c91044ffa4eb9a4e1076eca354eb7eebff6aee6dc451d9a041d046481a79bbe5",
+      "output_sha256": "139e79c195c59f0bfb1d51a451490f2a7e624917b6661a83ce06d6ff6f4be95c",
       "patch": "patches/smali/OnePlusCamera/classes2/camera-provider-startup.patch"
     }
   ]

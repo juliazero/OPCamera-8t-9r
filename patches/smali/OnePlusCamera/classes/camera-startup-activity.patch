@@ -1,0 +1,367 @@
+--- a/com/oneplus/camera/CameraActivity.smali
++++ b/com/oneplus/camera/CameraActivity.smali
+@@ -737,7 +737,7 @@
+ 
+ .field private static final TIMEOUT_INFINITE:J = -0x1L
+ 
+-.field private static final TIMEOUT_WAITING_FOR_CAMERA_LIST:J = 0xbb8L
++.field private static final TIMEOUT_WAITING_FOR_CAMERA_LIST:J = 0x5dcL
+ 
+ .field private static final UI_UPDATE_FLAG_DEBUG_ITEM_ALL:J
+ 
+@@ -1195,6 +1195,10 @@
+ .field private windowRotation:Lcom/oneplus/base/Rotation;
+ 
+ 
++.field private startupMessageView:Landroid/widget/TextView;
++.field private startupMessageSince:J
++.field private startupMessageFailed:Z
++
+ # direct methods
+ .method static constructor <clinit>()V
+     .registers 10
+@@ -4736,7 +4740,7 @@
+     .line 1186
+     iget-object p0, p0, Lcom/oneplus/camera/CameraActivity;->timeoutWaitingForCameraListOperation:Lcom/oneplus/threading/UniqueDispatcherOperation;
+ 
+-    const-wide/16 v0, 0xbb8
++    const-wide/16 v0, 0x5dc
+ 
+     invoke-virtual {p0, v0, v1}, Lcom/oneplus/threading/UniqueDispatcherOperation;->schedule(J)Z
+ 
+@@ -4745,6 +4749,7 @@
+ 
+     .line 1190
+     :cond_2b
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->hideCameraInitialization()V
+     iget-object v1, p0, Lcom/oneplus/camera/CameraActivity;->timeoutWaitingForCameraListOperation:Lcom/oneplus/threading/UniqueDispatcherOperation;
+ 
+     invoke-virtual {v1}, Lcom/oneplus/threading/UniqueDispatcherOperation;->cancel()Z
+@@ -8249,7 +8254,7 @@
+     invoke-direct {p0, p1, p2}, Lcom/oneplus/camera/CameraActivity;->stopCameraPreview(J)V
+ 
+     .line 2968
+-    invoke-virtual {p0}, Lcom/oneplus/camera/CameraActivity;->finish()V
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->showCameraStartupFailure()V
+ 
+     return-void
+ 
+@@ -9114,7 +9119,7 @@
+ .end method
+ 
+ .method private final onTimeoutWaitingForCameraList()V
+-    .registers 3
++    .registers 5
+     .annotation runtime Lcom/oneplus/base/AccessOnDependencyThread;
+     .end annotation
+ 
+@@ -9145,16 +9150,34 @@
+ 
+     goto :goto_1f
+ 
++    :cond_15
+     .line 4022
+-    :cond_15
+-    iget-object v0, p0, Lcom/oneplus/camera/CameraActivity;->TAG:Ljava/lang/String;
+-
+-    const-string v1, "onTimeoutWaitingForCameraList()"
+-
+-    invoke-static {v0, v1}, Lcom/oneplus/base/Log;->e(Ljava/lang/String;Ljava/lang/String;)V
+-
+-    .line 4023
+-    invoke-virtual {p0}, Lcom/oneplus/camera/CameraActivity;->finish()V
++    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
++    move-result v0
++    if-nez v0, :cond_1f
++    invoke-virtual {p0}, Landroid/app/Activity;->isDestroyed()Z
++    move-result v0
++    if-nez v0, :cond_1f
++    iget-object v0, p0, Lcom/oneplus/camera/CameraActivity;->cameraManager:Lcom/oneplus/camera/next/hardware/CameraManager;
++    if-eqz v0, :retry_wait
++    sget-object v1, Lcom/oneplus/camera/next/hardware/CameraManager;->PROP_CAMERAS:Lcom/oneplus/base/PropertyKey;
++    invoke-virtual {v0, v1}, Lcom/oneplus/camera/next/hardware/CameraManager;->get(Lcom/oneplus/base/PropertyKey;)Ljava/lang/Object;
++    move-result-object v0
++    check-cast v0, Ljava/util/List;
++    if-eqz v0, :retry_wait
++    invoke-interface {v0}, Ljava/util/List;->isEmpty()Z
++    move-result v0
++    if-nez v0, :retry_wait
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->checkCameraList()V
++    goto :cond_1f
++    :retry_wait
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->updateStartupFailureTimeout()V
++    const-string v0, "OPCameraStartup"
++    const-string v1, "Camera list still pending; keeping activity open"
++    invoke-static {v0, v1}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
++    iget-object v0, p0, Lcom/oneplus/camera/CameraActivity;->timeoutWaitingForCameraListOperation:Lcom/oneplus/threading/UniqueDispatcherOperation;
++    const-wide/16 v1, 0x5dc
++    invoke-virtual {v0, v1, v2}, Lcom/oneplus/threading/UniqueDispatcherOperation;->reschedule(J)Z
+ 
+     :cond_1f
+     :goto_1f
+@@ -17888,7 +17911,7 @@
+ 
+     .line 2864
+     :goto_99
+-    invoke-virtual {p0}, Lcom/oneplus/camera/CameraActivity;->finish()V
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->showCameraStartupFailure()V
+ 
+     return-void
+ .end method
+@@ -19300,6 +19323,7 @@
+ .method protected onDestroy()V
+     .registers 8
+ 
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->hideCameraInitialization()V
+     .line 3341
+     iget-object v0, p0, Lcom/oneplus/camera/CameraActivity;->cameraManager:Lcom/oneplus/camera/next/hardware/CameraManager;
+ 
+@@ -20188,6 +20212,7 @@
+ .method protected onPause()V
+     .registers 11
+ 
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->hideCameraInitialization()V
+     .line 3587
+     iget-object v0, p0, Lcom/oneplus/camera/CameraActivity;->timeoutWaitingForCameraListOperation:Lcom/oneplus/threading/UniqueDispatcherOperation;
+ 
+@@ -21021,7 +21046,7 @@
+     .line 3881
+     iget-object v0, p0, Lcom/oneplus/camera/CameraActivity;->timeoutWaitingForCameraListOperation:Lcom/oneplus/threading/UniqueDispatcherOperation;
+ 
+-    const-wide/16 v3, 0xbb8
++    const-wide/16 v3, 0x5dc
+ 
+     invoke-virtual {v0, v3, v4}, Lcom/oneplus/threading/UniqueDispatcherOperation;->reschedule(J)Z
+ 
+@@ -23945,3 +23970,231 @@
+     :goto_169
+     return v2
+ .end method
++
++.method private final showCameraInitialization()V
++    .locals 5
++    invoke-virtual {p0}, Landroid/app/Activity;->isFinishing()Z
++    move-result v0
++    if-nez v0, :done
++    invoke-virtual {p0}, Landroid/app/Activity;->isDestroyed()Z
++    move-result v0
++    if-nez v0, :done
++    iget-object v0, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageView:Landroid/widget/TextView;
++    if-eqz v0, :create
++    invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
++    move-result-object v1
++    if-nez v1, :done
++    :create
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v2
++    iput-wide v2, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageSince:J
++    new-instance v0, Landroid/widget/TextView;
++    invoke-direct {v0, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
++    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++    move-result-object v1
++    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
++    move-result-object v2
++    invoke-virtual {v2}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
++    move-result-object v2
++    const/4 v3, 0x0
++    invoke-virtual {v2, v3}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
++    move-result-object v2
++    invoke-virtual {v2}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
++    move-result-object v2
++    const-string v3, "pl"
++    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v2
++    if-eqz v2, :english
++    const-string v2, "Inicjalizowanie aparatu…"
++    goto :message
++    :english
++    const-string v2, "Initializing camera…"
++    :message
++    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++    const/4 v2, -0x1
++    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextColor(I)V
++    const/high16 v2, 0x41800000
++    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setTextSize(F)V
++    const/16 v2, 0x11
++    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setGravity(I)V
++    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++    move-result-object v1
++    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
++    const/high16 v2, 0x41a00000
++    mul-float/2addr v2, v1
++    float-to-int v2, v2
++    const/high16 v3, 0x41400000
++    mul-float/2addr v3, v1
++    float-to-int v4, v3
++    invoke-virtual {v0, v2, v4, v2, v4}, Landroid/widget/TextView;->setPadding(IIII)V
++    new-instance v2, Landroid/graphics/drawable/GradientDrawable;
++    invoke-direct {v2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
++    const v4, -0x1fe8e8e9
++    invoke-virtual {v2, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
++    invoke-virtual {v2, v3}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
++    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
++    const/high16 v2, 0x41000000
++    mul-float/2addr v2, v1
++    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setElevation(F)V
++    const/4 v2, 0x1
++    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setAccessibilityLiveRegion(I)V
++    new-instance v1, Landroid/widget/FrameLayout$LayoutParams;
++    const/4 v2, -0x2
++    const/16 v3, 0x11
++    invoke-direct {v1, v2, v2, v3}, Landroid/widget/FrameLayout$LayoutParams;-><init>(III)V
++    invoke-virtual {p0, v0, v1}, Landroid/app/Activity;->addContentView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
++    iput-object v0, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageView:Landroid/widget/TextView;
++    :done
++    return-void
++.end method
++
++.method private final hideCameraInitialization()V
++    .locals 3
++    const/4 v2, 0x0
++    iput-boolean v2, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageFailed:Z
++    const-wide/16 v1, 0x0
++    iput-wide v1, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageSince:J
++    iget-object v0, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageView:Landroid/widget/TextView;
++    if-eqz v0, :done
++    const/4 v1, 0x0
++    iput-object v1, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageView:Landroid/widget/TextView;
++    invoke-virtual {v0}, Landroid/widget/TextView;->getParent()Landroid/view/ViewParent;
++    move-result-object v1
++    instance-of v2, v1, Landroid/view/ViewGroup;
++    if-eqz v2, :done
++    check-cast v1, Landroid/view/ViewGroup;
++    invoke-virtual {v1, v0}, Landroid/view/ViewGroup;->removeView(Landroid/view/View;)V
++    :done
++    return-void
++.end method
++
++.method private final updateStartupFailureTimeout()V
++    .locals 5
++    iget-boolean v0, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageFailed:Z
++    if-nez v0, :done
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->showCameraInitialization()V
++    iget-wide v0, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageSince:J
++    const-wide/16 v2, 0x0
++    cmp-long v4, v0, v2
++    if-eqz v4, :done
++    invoke-static {}, Landroid/os/SystemClock;->elapsedRealtime()J
++    move-result-wide v2
++    sub-long/2addr v2, v0
++    const-wide/16 v0, 0x6f54
++    cmp-long v4, v2, v0
++    if-ltz v4, :done
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->showCameraStartupFailure()V
++    :done
++    return-void
++.end method
++
++.method private final showCameraStartupFailure()V
++    .locals 8
++    iget-boolean v0, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageFailed:Z
++    if-nez v0, :done
++    invoke-direct {p0}, Lcom/oneplus/camera/CameraActivity;->showCameraInitialization()V
++    iget-object v0, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageView:Landroid/widget/TextView;
++    if-eqz v0, :done
++    const/4 v1, 0x1
++    iput-boolean v1, p0, Lcom/oneplus/camera/CameraActivity;->startupMessageFailed:Z
++    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++    move-result-object v1
++    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
++    move-result-object v2
++    invoke-virtual {v2}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
++    move-result-object v2
++    const/4 v3, 0x0
++    invoke-virtual {v2, v3}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
++    move-result-object v2
++    invoke-virtual {v2}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
++    move-result-object v2
++    const-string v3, "pl"
++    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v2
++    if-eqz v2, :english
++    const-string v2, "Nie uda?o si? uruchomi? aparatu.\nSpr?buj ponownie. Zeskanuj kod, aby zg?osi? problem.\nOPC-01"
++    goto :message
++    :english
++    const-string v2, "Camera initialization failed.\nTry again. Scan to report the issue.\nOPC-01"
++    :message
++    invoke-virtual {v0, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++    const-string v2, "iVBORw0KGgoAAAANSUhEUgAAAKQAAACkAQAAAAAxzrjsAAABWUlEQVR4nO2XsXEDQQwDlxrnYAfff1nfAVgBHEhWYFmBZIZidESww+fgjvwKjzGXP0T4qG+pVdU9dPcMVdUbXBIlMomcaxLvfEU1ojiPmqb6DcJTtZIWwW8TnqgNY/ofhEc1BuNjKtdkgVuhQPd8QF64byRJogiMlCQbfuDOjGMbdnz2BRRGHrWHTGXpXlzNJUchsrf6YNlCMnaSRa7AEIHAK/0lAcVJkG+nJa7h3lxprQ+J4yCDrCX/XqBa3cNJ4KDndcLf9ToJuTbXMSv1VqDScLZgDGhjHpMAgUTGcnZ89gU+KNMgjvMYv0h4Xq9iRYnEWn9JgkTAEWTRv5BIBtto550kIVbsn6G5xk0SEIqsiBXuz3wbgyrNeMW/F1DCKZoGLL1OeKJW0yDhnprpxb3Eg8ucQocXuVK3OIB5k/A7bvukEoew+P5OFQc1DC2gl/aox/j8t6yp38NSKF3vbDqhAAAAAElFTkSuQmCC"
++    const/4 v3, 0x0
++    invoke-static {v2, v3}, Landroid/util/Base64;->decode(Ljava/lang/String;I)[B
++    move-result-object v2
++    array-length v4, v2
++    invoke-static {v2, v3, v4}, Landroid/graphics/BitmapFactory;->decodeByteArray([BII)Landroid/graphics/Bitmap;
++    move-result-object v2
++    if-eqz v2, :done
++    new-instance v4, Landroid/graphics/drawable/BitmapDrawable;
++    invoke-direct {v4, v1, v2}, Landroid/graphics/drawable/BitmapDrawable;-><init>(Landroid/content/res/Resources;Landroid/graphics/Bitmap;)V
++    invoke-virtual {v4, v3}, Landroid/graphics/drawable/BitmapDrawable;->setFilterBitmap(Z)V
++    invoke-virtual {v1}, Landroid/content/res/Resources;->getDisplayMetrics()Landroid/util/DisplayMetrics;
++    move-result-object v1
++    iget v1, v1, Landroid/util/DisplayMetrics;->density:F
++    const/high16 v5, 0x43340000
++    mul-float/2addr v5, v1
++    float-to-int v5, v5
++    invoke-virtual {v4, v3, v3, v5, v5}, Landroid/graphics/drawable/BitmapDrawable;->setBounds(IIII)V
++    invoke-direct {p0, v0, v4}, Lcom/oneplus/camera/CameraActivity;->setStartupReportLink(Landroid/widget/TextView;Landroid/graphics/drawable/Drawable;)V
++    :done
++    return-void
++.end method
++
++.method private final setStartupReportLink(Landroid/widget/TextView;Landroid/graphics/drawable/Drawable;)V
++    .locals 8
++    new-instance v0, Landroid/text/SpannableStringBuilder;
++    invoke-virtual {p1}, Landroid/widget/TextView;->getText()Ljava/lang/CharSequence;
++    move-result-object v1
++    invoke-direct {v0, v1}, Landroid/text/SpannableStringBuilder;-><init>(Ljava/lang/CharSequence;)V
++    const-string v1, "\n\n"
++    invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
++    invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->length()I
++    move-result v2
++    const-string v3, "￼"
++    invoke-virtual {v0, v3}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
++    new-instance v3, Landroid/text/style/ImageSpan;
++    invoke-direct {v3, p2}, Landroid/text/style/ImageSpan;-><init>(Landroid/graphics/drawable/Drawable;)V
++    add-int/lit8 v4, v2, 0x1
++    const/16 v5, 0x21
++    invoke-virtual {v0, v3, v2, v4, v5}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
++    invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
++    invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->length()I
++    move-result v2
++    invoke-virtual {p0}, Landroid/content/Context;->getResources()Landroid/content/res/Resources;
++    move-result-object v1
++    invoke-virtual {v1}, Landroid/content/res/Resources;->getConfiguration()Landroid/content/res/Configuration;
++    move-result-object v1
++    invoke-virtual {v1}, Landroid/content/res/Configuration;->getLocales()Landroid/os/LocaleList;
++    move-result-object v1
++    const/4 v4, 0x0
++    invoke-virtual {v1, v4}, Landroid/os/LocaleList;->get(I)Ljava/util/Locale;
++    move-result-object v1
++    invoke-virtual {v1}, Ljava/util/Locale;->getLanguage()Ljava/lang/String;
++    move-result-object v1
++    const-string v3, "pl"
++    invoke-virtual {v3, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
++    move-result v1
++    if-eqz v1, :english
++    const-string v1, "Zg?o? problem na GitHubie"
++    goto :link
++    :english
++    const-string v1, "Report an issue on GitHub"
++    :link
++    invoke-virtual {v0, v1}, Landroid/text/SpannableStringBuilder;->append(Ljava/lang/CharSequence;)Landroid/text/SpannableStringBuilder;
++    new-instance v3, Landroid/text/style/URLSpan;
++    const-string v1, "https://github.com/juliazero/OPCamera-8t-9r/issues/new"
++    invoke-direct {v3, v1}, Landroid/text/style/URLSpan;-><init>(Ljava/lang/String;)V
++    invoke-virtual {v0}, Landroid/text/SpannableStringBuilder;->length()I
++    move-result v4
++    invoke-virtual {v0, v3, v2, v4, v5}, Landroid/text/SpannableStringBuilder;->setSpan(Ljava/lang/Object;III)V
++    const v1, -0x6f3507
++    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setLinkTextColor(I)V
++    const/4 v1, 0x1
++    invoke-virtual {p1, v1}, Landroid/widget/TextView;->setLinksClickable(Z)V
++    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
++    invoke-static {}, Landroid/text/method/LinkMovementMethod;->getInstance()Landroid/text/method/MovementMethod;
++    move-result-object v0
++    invoke-virtual {p1, v0}, Landroid/widget/TextView;->setMovementMethod(Landroid/text/method/MovementMethod;)V
++    return-void
++.end method

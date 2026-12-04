@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- Validate lens-distortion modes against Camera2 characteristics. Restore FAST ultra-wide preview correction on the supported OnePlus logical camera using the existing CHI crop adapter, retain native APS correction for stills, and handle the legacy HAL missing request-key declaration.
+
+- Prefer OxygenOS Gallery when available; fall back to the system gallery review action and then the standard viewer. Preserve secure camera handling.
+
+- Avoid dumping the legacy camera HAL during boot: a closed dumpsys pipe can terminate the provider with SIGPIPE. Check Binder registration instead; the app validates the complete camera list.
+
+- Keep the camera activity open while the provider finishes enumeration and retry the camera-list check instead of closing after the startup timeout.
+- Show a delayed initialization message after 1.5 seconds while the camera list is pending. After 30 seconds, display a failure message and an offline QR code and clickable link to GitHub Issues.
+- Display a failure message rather than immediately closing the activity after a camera device error.
+
 ## 1.1.5 — 2026-12-02
 
 - Validate bundled native replacement files rather than requiring exact hashes of the ROM files they replace. Keep checks for dependencies supplied by the ROM and verify effective mounts after boot.

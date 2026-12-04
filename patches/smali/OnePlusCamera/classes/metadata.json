@@ -1,7 +1,7 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "d02ea0bb68773f6486693ef8929d4cedf0f28c542dd5fde3ab28a2d076563945",
-  "reference_sha256": "d02ea0bb68773f6486693ef8929d4cedf0f28c542dd5fde3ab28a2d076563945",
+  "output_sha256": "c6622ca04264688a011e70b6c722fd17f0d9c8e115bec39ce9fdfdadacff477d",
+  "reference_sha256": "c6622ca04264688a011e70b6c722fd17f0d9c8e115bec39ce9fdfdadacff477d",
   "files": [
     {
       "path": "com/oneplus/camera/capturemode/AbstractCaptureMode.smali",
@@ -50,6 +50,12 @@
       "input_sha256": "db817f63dc11a6a365e3952a222619613f63f1b37a04e7ef56c1c442d1f1731c",
       "output_sha256": "34926eec38082ea38b1759de4e9635744e3cf3d153618d15d5adfb9544fd0bb3",
       "patch": "patches/smali/OnePlusCamera/classes/thermal-source-compatibility.patch"
+    },
+    {
+      "path": "com/oneplus/camera/CameraActivity.smali",
+      "patch": "patches/smali/OnePlusCamera/classes/camera-startup-activity.patch",
+      "input_sha256": "4e2946e340ced7cde58245e6bc5f1454cbac352415f598aebd3e5150b4ce947d",
+      "output_sha256": "67ff529ce19d98f476f77ec77b2fffc30e29d0b6a149f07564d6ce1a853e5952"
     }
   ]
 }
