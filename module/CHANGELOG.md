@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.6 — 2026-12-04
 
 - Validate lens-distortion modes against Camera2 characteristics. Restore FAST ultra-wide preview correction on the supported OnePlus logical camera using the existing CHI crop adapter, retain native APS correction for stills, and handle the legacy HAL missing request-key declaration.
 
