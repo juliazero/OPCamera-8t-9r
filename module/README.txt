@@ -6,6 +6,11 @@ require an enabled ODM-capable mounting metamodule. Installation prints a
 reminder; actual mounted files are checked after reboot. Magisk requires
 kernel OverlayFS.
 
+For KernelSU / KernelSU Next, disable Umount modules in the manager
+settings and reboot. Otherwise the system APK may be hidden from app
+processes, causing missing icons, labels or startup failures. This global
+setting affects other apps using default profiles.
+
 ROM-bundled camera, service and picture-processing APKs in supported
 directories are masked systemlessly. Remove user-installed copies or
 updates before installing. ROM signature conflicts may require manual
