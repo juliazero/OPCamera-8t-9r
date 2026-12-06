@@ -30,6 +30,19 @@ class OxygenosTests(unittest.TestCase):
             path,digest,*_ = line.split()
             self.assertEqual(files["system/"+path],digest)
 
+    def test_optional_service_brightness_writes_are_permission_gated(self):
+        cfg = APKS["system/product/priv-app/OnePlusCameraService/OnePlusCameraService.apk"]
+        spec = cfg["patches"]["classes.dex"]
+        self.assertEqual(spec["kind"], "smali")
+        meta = build.read_json(build.ROOT / spec["path"])
+        diff = (build.ROOT / meta["files"][0]["patch"]).read_text("utf8")
+        self.assertEqual(diff.count("Settings$System;->canWrite(Landroid/content/Context;)Z"), 4)
+        for name in ("setAutoBrightnessAdjustmentInternal", "setHBMInternal"):
+            self.assertEqual(diff.count("if-eqz v3, :port_settings_unavailable_" + name), 2)
+            self.assertIn("+:port_settings_unavailable_" + name, diff.replace("+    :", "+:"))
+        self.assertNotIn("WRITE_SETTINGS", (build.ROOT / "module/sepolicy.rule").read_text())
+        self.assertNotIn("WRITE_SETTINGS", (build.ROOT / "patches/oxygenos/config/com.oneplus.camera.service.xml").read_text())
+
     def test_self_contained_aps_payload(self):
         packaged = {r["destination"] for r in SPEC["files"]}
         paths = (build.ROOT/"module/sphal-paths.txt").read_text().splitlines()

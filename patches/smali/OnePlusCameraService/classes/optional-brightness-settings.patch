@@ -1,0 +1,86 @@
+--- a/com/oneplus/camera/service/CameraService.smali
++++ b/com/oneplus/camera/service/CameraService.smali
+@@ -2576,7 +2576,15 @@
+ 
+     const-string v2, "boost_brightness_normal"
+ 
++    invoke-static {p0}, Landroid/provider/Settings$System;->canWrite(Landroid/content/Context;)Z
++
++    move-result v3
++
++    if-eqz v3, :port_settings_unavailable_setAutoBrightnessAdjustmentInternal
++
+     invoke-static {v1, v2, p1}, Landroid/provider/Settings$System;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++
++    move-result v3
+ 
+     goto :goto_5c
+ 
+@@ -2605,7 +2613,15 @@
+ 
+     const-string v2, "screen_auto_brightness_adj"
+ 
++    invoke-static {p0}, Landroid/provider/Settings$System;->canWrite(Landroid/content/Context;)Z
++
++    move-result v3
++
++    if-eqz v3, :port_settings_unavailable_setAutoBrightnessAdjustmentInternal
++
+     invoke-static {v1, v2, p1}, Landroid/provider/Settings$System;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++
++    move-result v3
+ 
+     goto :goto_5c
+ 
+@@ -2664,6 +2680,9 @@
+     :cond_5c
+     :goto_5c
+     return v3
++
++    :port_settings_unavailable_setAutoBrightnessAdjustmentInternal
++    return v0
+ 
+     :catch_5d
+     move-exception p1
+@@ -3368,7 +3387,15 @@
+ 
+     const-string v2, "boost_brightness_hdr"
+ 
++    invoke-static {p0}, Landroid/provider/Settings$System;->canWrite(Landroid/content/Context;)Z
++
++    move-result v3
++
++    if-eqz v3, :port_settings_unavailable_setHBMInternal
++
+     invoke-static {v1, v2, p1}, Landroid/provider/Settings$System;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++
++    move-result v3
+ 
+     goto :goto_64
+ 
+@@ -3405,7 +3432,15 @@
+ 
+     const-string v2, "screen_auto_brightness_adj"
+ 
++    invoke-static {p0}, Landroid/provider/Settings$System;->canWrite(Landroid/content/Context;)Z
++
++    move-result v3
++
++    if-eqz v3, :port_settings_unavailable_setHBMInternal
++
+     invoke-static {v1, v2, p1}, Landroid/provider/Settings$System;->putString(Landroid/content/ContentResolver;Ljava/lang/String;Ljava/lang/String;)Z
++
++    move-result v3
+ 
+     goto :goto_64
+ 
+@@ -3464,6 +3499,9 @@
+     :cond_64
+     :goto_64
+     return v3
++
++    :port_settings_unavailable_setHBMInternal
++    return v0
+ 
+     :catch_65
+     move-exception p1

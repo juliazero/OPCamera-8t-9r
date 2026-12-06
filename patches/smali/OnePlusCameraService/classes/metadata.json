@@ -1,0 +1,13 @@
+{
+  "input_sha256": "b8b0b28ba84a1d50e0194030e68f2cc52ff14b72112013b82b9c3bd59e8875a8",
+  "output_sha256": "97e530a5f3817cbe656099b90eda6e7fe6069459bb2e6281a082be53d0e7d3d2",
+  "reference_sha256": "97e530a5f3817cbe656099b90eda6e7fe6069459bb2e6281a082be53d0e7d3d2",
+  "files": [
+    {
+      "path": "com/oneplus/camera/service/CameraService.smali",
+      "input_sha256": "5df04dc0a2d52b3f3796c928e72dc77c72b14477b673d1fbdfd4697367a52d0b",
+      "output_sha256": "d65dedfad8ff72504522a066d11370dca3724e4674ea701aaee3ec67b3a26736",
+      "patch": "patches/smali/OnePlusCameraService/classes/optional-brightness-settings.patch"
+    }
+  ]
+}

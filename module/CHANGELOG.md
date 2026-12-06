@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Check WRITE_SETTINGS access before optional OEM auto-brightness and HDR brightness writes. Keep the actual write result; avoid permission exceptions without granting new privileges.
+
 - Leave global foreground and background CPU-set management to Android instead of the legacy CHI camera CPU-set writer. Preserve the existing semaphore and lock protocol; no SELinux or cpuset permission changes.
 
 ## 1.1.6 — 2026-12-04

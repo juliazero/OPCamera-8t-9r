@@ -4027,13 +4027,17 @@
       "AndroidManifest.xml": {
         "kind": "binary",
         "path": "patches/manifests/OnePlusCameraService-AndroidManifest.xml.json"
+      },
+      "classes.dex": {
+        "kind": "smali",
+        "path": "patches/smali/OnePlusCameraService/classes/metadata.json"
       }
     },
     "add": {},
     "entries": {
       "resources.arsc": "a8cb856393e149edcafa6fa3bf710a0da7922878932d949e8be87ebbd616d327",
       "AndroidManifest.xml": "84e0a722971d040800c82ba5e682a2cf94939e29893b78b5fcaae94cb0ed0bb2",
-      "classes.dex": "b8b0b28ba84a1d50e0194030e68f2cc52ff14b72112013b82b9c3bd59e8875a8"
+      "classes.dex": "97e530a5f3817cbe656099b90eda6e7fe6069459bb2e6281a082be53d0e7d3d2"
     },
     "size": 49567
   }
