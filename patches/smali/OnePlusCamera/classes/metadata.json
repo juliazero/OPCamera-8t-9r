@@ -1,7 +1,7 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "c6622ca04264688a011e70b6c722fd17f0d9c8e115bec39ce9fdfdadacff477d",
-  "reference_sha256": "c6622ca04264688a011e70b6c722fd17f0d9c8e115bec39ce9fdfdadacff477d",
+  "output_sha256": "3194582de8d24150cbe1ff69ffe001b8039a6f6cac9fe3a5214ab89def270105",
+  "reference_sha256": "3194582de8d24150cbe1ff69ffe001b8039a6f6cac9fe3a5214ab89def270105",
   "files": [
     {
       "path": "com/oneplus/camera/capturemode/AbstractCaptureMode.smali",
@@ -56,6 +56,12 @@
       "patch": "patches/smali/OnePlusCamera/classes/camera-startup-activity.patch",
       "input_sha256": "4e2946e340ced7cde58245e6bc5f1454cbac352415f598aebd3e5150b4ce947d",
       "output_sha256": "67ff529ce19d98f476f77ec77b2fffc30e29d0b6a149f07564d6ce1a853e5952"
+    },
+    {
+      "path": "com/oneplus/camera/CameraActivity.smali",
+      "input_sha256": "67ff529ce19d98f476f77ec77b2fffc30e29d0b6a149f07564d6ce1a853e5952",
+      "output_sha256": "45bc85b20f5a3f17811bcbe27eee848dc40b686547048e7a5d912bff7e908c4f",
+      "patch": "patches/smali/OnePlusCamera/classes/outdoor-window-brightness.patch"
     }
   ]
 }

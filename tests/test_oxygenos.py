@@ -30,6 +30,30 @@ class OxygenosTests(unittest.TestCase):
             path,digest,*_ = line.split()
             self.assertEqual(files["system/"+path],digest)
 
+    def test_outdoor_brightness_is_window_local_and_reversible(self):
+        cfg = APKS["system/product/priv-app/OnePlusCamera/OnePlusCamera.apk"]
+        spec = cfg["patches"]["classes.dex"]
+        meta = build.read_json(build.ROOT / spec["port"])
+        entries = [e for e in meta["files"] if e["path"] == "com/oneplus/camera/CameraActivity.smali"]
+        self.assertEqual(len(entries), 2)
+        self.assertEqual(entries[0]["output_sha256"], entries[1]["input_sha256"])
+        self.assertEqual(meta["output_sha256"], cfg["entries"]["classes.dex"])
+        diff = (build.ROOT / entries[1]["patch"]).read_text("utf8")
+        self.assertIn("SensorEventListener;", diff)
+        self.assertIn("getDefaultSensor(I)", diff)
+        self.assertIn("screen_brightness_mode", diff)
+        self.assertIn("isPowerSaveMode()Z", diff)
+        self.assertIn("getCurrentThermalStatus()I", diff)
+        self.assertIn("hasWindowFocus()Z", diff)
+        self.assertIn("unregisterListener", diff)
+        self.assertIn("portPauseBrightness()V", diff)
+        self.assertIn("portRestoreBrightness()V", diff)
+        self.assertIn("0x461c4000", diff)
+        self.assertIn("0x45bb8000", diff)
+        self.assertIn("screenBrightness:F", diff)
+        self.assertNotIn("Settings$System;->put", diff)
+        self.assertNotIn("setColorMode(I)", diff)
+
     def test_optional_service_brightness_writes_are_permission_gated(self):
         cfg = APKS["system/product/priv-app/OnePlusCameraService/OnePlusCameraService.apk"]
         spec = cfg["patches"]["classes.dex"]

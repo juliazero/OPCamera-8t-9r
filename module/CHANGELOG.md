@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Add window-local outdoor preview brightness using the ambient light sensor in automatic brightness mode. Restore the system preference when the camera loses focus; respect power saving, thermal status and existing window overrides.
+
 - Check WRITE_SETTINGS access before optional OEM auto-brightness and HDR brightness writes. Keep the actual write result; avoid permission exceptions without granting new privileges.
 
 - Leave global foreground and background CPU-set management to Android instead of the legacy CHI camera CPU-set writer. Preserve the existing semaphore and lock protocol; no SELinux or cpuset permission changes.
