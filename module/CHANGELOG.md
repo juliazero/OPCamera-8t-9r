@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Leave global foreground and background CPU-set management to Android instead of the legacy CHI camera CPU-set writer. Preserve the existing semaphore and lock protocol; no SELinux or cpuset permission changes.
+
 ## 1.1.6 — 2026-12-04
 
 - Validate lens-distortion modes against Camera2 characteristics. Restore FAST ultra-wide preview correction on the supported OnePlus logical camera using the existing CHI crop adapter, retain native APS correction for stills, and handle the legacy HAL missing request-key declaration.

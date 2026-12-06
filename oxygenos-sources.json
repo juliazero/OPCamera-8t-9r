@@ -107,7 +107,7 @@
       "stock_path": "vendor/lib64/hw/com.qti.chi.override.so",
       "sha256": "4e474286d43ee252298ccd712d0b20ae87d30614e5e706e72124b959bd31c0dd",
       "size": 3848488,
-      "output_sha256": "18256b69a0a1ee1aa85a1f096018a1ccdc3b0f99bc449d0219e8ec1af042ce5f",
+      "output_sha256": "09ec71761d01703615d16fa194457440389994cec5c75b233163c7620b2343cd",
       "patches": [
         {
           "kind": "delta",
@@ -116,6 +116,10 @@
         {
           "kind": "binary",
           "path": "patches/native/lib64_hw_com.qti.chi.override.so.json"
+        },
+        {
+          "kind": "binary",
+          "path": "patches/native/lib64_hw_com.qti.chi.override.cpuset.json"
         }
       ]
     },
