@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.7 — 2026-12-06
 
 - Add window-local outdoor preview brightness using the ambient light sensor in automatic brightness mode. Restore the system preference when the camera loses focus; respect power saving, thermal status and existing window overrides.
 
