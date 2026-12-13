@@ -137,7 +137,7 @@ if [ "$manager" = magisk ]; then
 fi
 printf '%s\n' "$manager" > "$MODPATH/root-manager"
 set_perm "$MODPATH/root-manager" 0 0 0644
-for script in post-fs-data.sh service.sh apply-labels.sh boot-status.sh check-rom-files.sh stage-aac-profiles.sh check-camera-package.sh; do
+for script in post-fs-data.sh service.sh boot-status.sh check-rom-files.sh stage-aac-profiles.sh check-camera-package.sh; do
   set_perm "$MODPATH/$script" 0 0 0755
 done
 # Invalidate only the parsed camera package cache.

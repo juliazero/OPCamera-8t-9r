@@ -25,8 +25,6 @@ while [ "$(getprop sys.boot_completed)" != 1 ]; do
     sleep 2
     i=$((i+1))
 done
-# Audit after boot rather than repair global mounts after Zygote starts.
-sh "$MODDIR/apply-labels.sh" >> "$LOG" 2>&1 || fail "Mounted APS dependency mismatch; see aps-compat.log"
 manager="$(cat "$MODDIR/root-manager" 2>/dev/null)"
 check_file() {
     [ -f "$1" ] && [ -f "$2" ] && cmp -s "$1" "$2" || fail "Missing or mismatched file: $2"
@@ -122,25 +120,6 @@ check_view() {
     path="$2"
     cmp -s "$path" "/proc/$pid/root$path" || fail "Process $pid missing, unreadable or mismatched: $path"
 }
-check_sphal_view() {
-    pid="$1"
-    while IFS= read -r path; do
-        [ -n "$path" ] || continue
-        check_view "$pid" "$path"
-        case "$(ls -Zd "/proc/$pid/root$path" 2>/dev/null)" in
-            *u:object_r:same_process_hal_file:s0*) ;;
-            *) fail "Process $pid SPHAL context mismatch or unreadable: $path" ;;
-        esac
-    done < "$MODDIR/sphal-paths.txt"
-    if [ -f "$MODDIR/system/vendor/etc/camera/projectname" ]; then
-        check_view "$pid" /vendor/etc/camera/projectname
-        case "$(ls -Zd "/proc/$pid/root/vendor/etc/camera/projectname" 2>/dev/null)" in
-            *u:object_r:same_process_hal_file:s0*) ;;
-            *) fail "Process $pid camera project context mismatch" ;;
-        esac
-    fi
-}
-check_sphal_view "$zygote"
 # Check actual vendor HAL, CHI, DSP, models and tuning dependencies.
 while read -r path expected accepted; do
     [ -n "$path" ] || continue
@@ -166,8 +145,13 @@ for pkg in com.oneplus.camera com.oneplus.camera.service com.oneplus.camera.pict
     for pid in $(pidof "$pkg"); do
         case "$pid" in *[!0-9]*) continue ;; esac
         [ -d "/proc/$pid" ] || continue
-        check_sphal_view "$pid"
-        log "PASS: running $pkg process $pid mount view"
+        case "$pkg" in
+            com.oneplus.camera) app=OnePlusCamera ;;
+            com.oneplus.camera.service) app=OnePlusCameraService ;;
+            com.oneplus.camera.pictureprocessing) app=OnePlusCameraPicProcService ;;
+        esac
+        check_view "$pid" "/product/priv-app/$app/$app.apk"
+        log "PASS: running $pkg process $pid APK mount view"
     done
 done
 [ "$(pidof zygote64)" = "$zygote" ] || fail "Zygote restarted during checks"

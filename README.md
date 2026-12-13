@@ -60,7 +60,7 @@ The checks do not open the camera or take a picture.
 ## Troubleshooting
 
 If the camera does not work, check that the required metamodule is enabled and
-that the device has rebooted. See `status.log` and `aps-compat.log` in
+that the device has rebooted. See `status.log` in
 `/data/adb/modules/opcamera_8t_9r/`.
 
 [Report an issue](https://github.com/juliazero/OPCamera-8t-9r/issues) with your

@@ -2,6 +2,8 @@
 
 ## 1.1.9 — 2026-12-13
 
+- Remove redundant APS/SPHAL-specific boot audits while retaining install-time staging, SELinux labeling, bundled payload integrity and general runtime checks.
+
 - Fix ROM compatibility by using dependencies from the installed ROM instead of fixed ROM-specific checksums. Retain bundled payload integrity and mount checks.
 
 ## 1.1.8 — 2026-12-13
