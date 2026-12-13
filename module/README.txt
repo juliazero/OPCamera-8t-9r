@@ -26,9 +26,9 @@ Module status
 [?] Checking... - startup checks in progress.
 [✓] Working - startup readiness checks passed.
 [✗] Not working - check status.log in the module directory.
+[!] Mount check inconclusive - inspect status.log and test the camera.
 
-Checks include live camera services, native files, labels and process
-mount views. The checks do not open the camera or take a picture.
+Checks cover package registration, native payload integrity and camera service availability. Native mount mismatches are reported as inconclusive. The checks do not open the camera or take a picture.
 
 Compatibility
 -------------

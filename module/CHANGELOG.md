@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Simplify boot diagnostics. Keep native mount mismatches as warnings without changing mount setup.
+
 ## 1.1.10 — 2026-12-13
 
 - Remove redundant APS/SPHAL-specific boot audits while retaining install-time staging, SELinux labeling, bundled payload integrity and general runtime checks.

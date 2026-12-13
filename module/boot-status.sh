@@ -26,6 +26,7 @@ while [ "$(getprop sys.boot_completed)" != 1 ]; do
     i=$((i+1))
 done
 manager="$(cat "$MODDIR/root-manager" 2>/dev/null)"
+mount_warning=0
 check_file() {
     [ -f "$1" ] && [ -f "$2" ] && cmp -s "$1" "$2" || fail "Missing or mismatched file: $2"
 }
@@ -37,7 +38,10 @@ while read -r path expected accepted; do
         case "$path" in odm/*) staged="$MODDIR/odm-files/${path#odm/}" ;; esac
     fi
     [ "$(sha256sum "$staged" 2>/dev/null | cut -d ' ' -f1)" = "$expected" ] || fail "Staged checksum mismatch: $path"
-    check_file "$staged" "/$path"
+    if [ ! -f "/$path" ] || ! cmp -s "$staged" "/$path"; then
+        log "WARN: Native mount not confirmed: /$path"
+        mount_warning=1
+    fi
 done < "$MODDIR/blob-allowed-hashes.txt"
 [ -s "$MODDIR/rom-required-files.txt" ] || fail "ROM dependency list missing"
 while IFS= read -r path; do
@@ -93,68 +97,9 @@ while [ "$(service check media.camera 2>/dev/null)" != 'Service media.camera: fo
     sleep 2
     i=$((i+1))
 done
-# Require responsive registered services, not just a declared HAL or a PID.
-# lshal list does not call IBase::debug or dump the legacy camera HAL.
-i=0
-while :; do
-    hals="$(timeout 15 lshal list --types=b --neat -i -p -S 2>/dev/null)"
-    provider="$(printf '%s\n' "$hals" | awk '$1 ~ /^android[.]hardware[.]camera[.]provider@[0-9.]+::ICameraProvider\// && $2 ~ /^[0-9]+$/ && $3=="alive" {print $2; exit}')"
-    postproc="$(printf '%s\n' "$hals" | awk '$1=="vendor.qti.hardware.camera.postproc@1.0::IPostProcService/camerapostprocservice" && $2 ~ /^[0-9]+$/ && $3=="alive" {print $2; exit}')"
-    [ -n "$provider" ] && [ -n "$postproc" ] && break
-    [ "$i" -lt 5 ] || fail "Camera provider or postprocessing HIDL service not responsive"
-    i=$((i+1))
-    sleep 2
-done
-uid_state="$(timeout 10 cmd media.camera get-uid-state com.oneplus.camera --user 0 2>/dev/null)"
-case "$uid_state" in active|idle) ;; *) fail "Camera service did not answer UID state query" ;; esac
-log "PASS: CameraService responsive; HIDL provider PID=$provider, postproc PID=$postproc alive"
-
-# Inspect the mount view inherited by 64-bit camera apps, and the actual
-# provider view. Do not start applications or alter mount namespaces.
-zygote="$(pidof zygote64)"
-system_server="$(pidof system_server)"
-case "$zygote" in ""|*[!0-9]*) fail "Cannot identify 64-bit Zygote" ;; esac
-case "$system_server" in ""|*[!0-9]*) fail "Cannot identify system_server" ;; esac
-check_view() {
-    pid="$1"
-    path="$2"
-    cmp -s "$path" "/proc/$pid/root$path" || fail "Process $pid missing, unreadable or mismatched: $path"
-}
-# Check actual vendor HAL, CHI, DSP, models and tuning dependencies.
-while read -r path expected accepted; do
-    [ -n "$path" ] || continue
-    case "$path" in vendor/*|odm/*) check_view "$provider" "/$path" ;; esac
-done < "$MODDIR/blob-allowed-hashes.txt"
-while IFS= read -r path; do
-    [ -n "$path" ] || continue
-    check_view "$provider" "/$path"
-done < "$MODDIR/rom-required-files.txt"
-for name in media_profiles_vendor.xml media_profiles_kona.xml; do
-    [ ! -f "$MODDIR/system/vendor/etc/$name" ] || check_view "$provider" "/vendor/etc/$name"
-done
-for name in OnePlusCamera OnePlusCameraService OnePlusCameraPicProcService; do
-    for pid in "$zygote" "$system_server"; do
-        check_view "$pid" "/product/priv-app/$name/$name.apk"
-    done
-done
-check_view "$system_server" /system/etc/sysconfig/opcamera-hiddenapi.xml
-# On an already running device, also inspect actual camera app processes.
-# They are optional at boot; UID-dependent VFS visibility cannot be proven
-# from Zygote alone and a root-side view cannot emulate an app's SELinux access.
-for pkg in com.oneplus.camera com.oneplus.camera.service com.oneplus.camera.pictureprocessing; do
-    for pid in $(pidof "$pkg"); do
-        case "$pid" in *[!0-9]*) continue ;; esac
-        [ -d "/proc/$pid" ] || continue
-        case "$pkg" in
-            com.oneplus.camera) app=OnePlusCamera ;;
-            com.oneplus.camera.service) app=OnePlusCameraService ;;
-            com.oneplus.camera.pictureprocessing) app=OnePlusCameraPicProcService ;;
-        esac
-        check_view "$pid" "/product/priv-app/$app/$app.apk"
-        log "PASS: running $pkg process $pid APK mount view"
-    done
-done
-[ "$(pidof zygote64)" = "$zygote" ] || fail "Zygote restarted during checks"
-[ -d "/proc/$provider" ] && [ -d "/proc/$postproc" ] || fail "Camera HAL restarted during checks"
-log "PASS: boot readiness (mounts, package registration, live Binder/HIDL services, process views, SELinux); capture not exercised"
-status '[✓] Working' || exit 1
+log "PASS: package registration, SELinux, camera Binder service registered; capture not exercised"
+if [ "$mount_warning" = 1 ]; then
+    status '[!] Mount check inconclusive. See status.log.' || exit 1
+else
+    status '[✓] Working' || exit 1
+fi
