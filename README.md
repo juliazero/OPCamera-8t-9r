@@ -1,6 +1,6 @@
 # OPCamera for OnePlus 8T / 9R
 
-A port of the original OxygenOS Camera 5.9.84 for Android 17 custom ROMs.
+A port of the original OxygenOS Camera 5.9.84 for supported Android custom ROMs.
 It runs as a systemless root module and retains the original camera interface
 and device-specific image processing.
 
@@ -10,10 +10,12 @@ and device-specific image processing.
 
 - OnePlus 8T: tested on crDroid 17.
 - OnePlus 9R: supported by the installer, not yet tested on hardware.
-- Root: Magisk, APatch or KernelSU.
+- Root: Magisk, APatch and KernelSU.
 
-Android 17 is required. Other ROMs may work, but compatibility depends on
-their camera stack.
+Android 17 (SDK 37) is required.
+
+Other ROMs may work, but compatibility depends on their camera stack.
+SELinux can remain Enforcing.
 
 OxygenOS Gallery is not supported by this port. It may work if installed,
 but compatibility is not guaranteed. The camera prefers it when available
@@ -23,13 +25,13 @@ and otherwise opens a compatible gallery.
 
 ### Requirements
 
-- OnePlus 8T / 9R running an Android 17 custom ROM.
+- OnePlus 8T / 9R running a supported Android version (see Compatibility above).
 - Magisk, APatch or KernelSU (including KernelSU Next).
 - **APatch / KernelSU:** install and enable a mounting metamodule with ODM support, such as [Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount), then reboot.
-- **Magisk:** kernel OverlayFS support is required. No separate mounting metamodule is needed.
+- **Magisk:** Kernel OverlayFS support is required. No separate metamodule is needed.
 - **KernelSU / KernelSU Next:** disable **Umount modules** in the manager settings and reboot. This global setting also affects other apps using default profiles.
 
-Magic Mount and OverlayFS have been tested with APatch and Hybrid Mount on the OnePlus 8T. Other mounting backends, including VFS, have not been verified with this update.
+Magic Mount and OverlayFS have been tested with APatch and Hybrid Mount on the OnePlus 8T. Other mounting backends, including VFS, have not been verified.
 
 ### Steps
 
@@ -41,7 +43,8 @@ Magic Mount and OverlayFS have been tested with APatch and Hybrid Mount on the O
 
 ROM-bundled camera components are replaced systemlessly where supported.
 For updates, install the new ZIP over the existing module and reboot.
-The installer also migrates the old `opcamera_derp17_allinone` module automatically.
+
+The installer automatically migrates the old `opcamera_derp17_allinone` module.
 
 ### Module status
 
@@ -60,7 +63,7 @@ that the device has rebooted. See `status.log` and `aps-compat.log` in
 `/data/adb/modules/opcamera_8t_9r/`.
 
 [Report an issue](https://github.com/juliazero/OPCamera-8t-9r/issues) with your
-device, ROM build, root manager, mounting backend, module version and relevant logs.
+device, ROM build, kernel, root manager, mounting backend, module version and relevant logs.
 
 Disable the module and reboot to restore the ROM's original camera components.
 
