@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Simplify the installer header and mounting requirement message. Add clear installation instructions and a link below the release changelog.
+
+- Stage every declared SPHAL dependency, including both ROM postprocessing HIDL libraries, with verified bytes and labels before mounting. Replace late bind repair with a read-only mount audit, preserve ODM labels in Magisk, and report three-state boot readiness using live Binder/HIDL service checks and process mount views, without opening the camera.
+
 ## 1.1.7 — 2026-12-06
 
 - Add window-local outdoor preview brightness using the ambient light sensor in automatic brightness mode. Restore the system preference when the camera loses focus; respect power saving, thermal status and existing window overrides.

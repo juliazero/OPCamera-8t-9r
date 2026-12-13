@@ -70,15 +70,11 @@ class OxygenosTests(unittest.TestCase):
     def test_self_contained_aps_payload(self):
         packaged = {r["destination"] for r in SPEC["files"]}
         paths = (build.ROOT/"module/sphal-paths.txt").read_text().splitlines()
-        rom_only = {
-            "/vendor/lib64/vendor.qti.hardware.camera.postproc@1.0.so",
-            "/vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so",
-        }
         required = dict(line.split() for line in (build.ROOT/"module/rom-required-hashes.txt").read_text().splitlines())
-        self.assertEqual(len(required), 29)
+        self.assertEqual(len(required), 31)
         self.assertTrue(all(len(h) == 64 for h in required.values()))
         self.assertTrue(all("system/"+p not in packaged for p in required))
-        self.assertEqual({p for p in paths if "system"+p not in packaged}, rom_only | {"/"+p for p in required if "/"+p in paths})
+        self.assertEqual({p for p in paths if "system"+p not in packaged}, {"/"+p for p in required if "/"+p in paths})
         self.assertIn("/vendor/lib64/camera/CFR_para2_OnePlus_EF017_UW_snapshot.bin", paths)
         for name in ("libarcsoft_dualcam_refocus_preview.so",
                      "libarcsoft_hdrplus_hvx_stub.so",

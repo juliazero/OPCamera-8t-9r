@@ -4,7 +4,7 @@ A port of the original OxygenOS Camera 5.9.84 for Android 17 custom ROMs.
 It runs as a systemless root module and retains the original camera interface
 and device-specific image processing.
 
-[Download the latest release](https://github.com/juliazero/OPCamera-8t-9r/releases/latest) | [Changelog](module/CHANGELOG.md)
+[Download the latest release](https://github.com/juliazero/OPCamera-8t-9r/releases/latest) | [Changelog](module/CHANGELOG.md) | [Installation](#installation)
 
 ## Compatibility
 
@@ -15,37 +15,54 @@ and device-specific image processing.
 Android 17 is required. Other ROMs may work, but compatibility depends on
 their camera stack.
 
-Magisk requires kernel OverlayFS. APatch and KernelSU require an enabled
-mounting metamodule that supports ODM.
-
 OxygenOS Gallery is not supported by this port. It may work if installed,
 but compatibility is not guaranteed. The camera prefers it when available
 and otherwise opens a compatible gallery.
 
 ## Installation
 
-For KernelSU and KernelSU Next, disable **Umount modules** in the manager
-settings before rebooting. Otherwise Android may register the camera while
-its APK is hidden from the launcher and other app processes, causing a
-missing icon or app name and startup failures. Reboot after changing this
-setting. This global setting also affects other apps using default profiles.
+### Requirements
 
-1. Download the module ZIP from [Releases](https://github.com/juliazero/OPCamera-8t-9r/releases).
-2. If you have a user-installed OnePlus Camera APK or an app update, remove it first.
-3. Install the ZIP using your root manager.
-4. Reboot and open the camera.
+- OnePlus 8T / 9R running an Android 17 custom ROM.
+- Magisk, APatch or KernelSU (including KernelSU Next).
+- **APatch / KernelSU:** install and enable a mounting metamodule with ODM support, such as [Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount), then reboot.
+- **Magisk:** kernel OverlayFS support is required. No separate mounting metamodule is needed.
+- **KernelSU / KernelSU Next:** disable **Umount modules** in the manager settings and reboot. This global setting also affects other apps using default profiles.
+
+Magic Mount and OverlayFS have been tested with APatch and Hybrid Mount on the OnePlus 8T. Other mounting backends, including VFS, have not been verified with this update.
+
+### Steps
+
+1. Download the latest module ZIP from [Releases](https://github.com/juliazero/OPCamera-8t-9r/releases/latest).
+2. Remove any user-installed OnePlus Camera APK or app update, if present.
+3. Install the ZIP in your root manager (not in recovery).
+4. Reboot.
+5. Check the module status in the root manager, then open Camera.
 
 ROM-bundled camera components are replaced systemlessly where supported.
-Disable the module and reboot to restore them.
+For updates, install the new ZIP over the existing module and reboot.
+The installer also migrates the old `opcamera_derp17_allinone` module automatically.
 
-If you still use the old `opcamera_derp17_allinone` module, install this
-module over it and reboot. The installer disables the old module automatically.
+### Module status
+
+| Status | Meaning |
+| --- | --- |
+| [?] Checking... | Startup checks in progress. |
+| [✓] Working | Startup readiness checks passed. |
+| [✗] Not working | An issue was detected. See `status.log`. |
+
+The checks do not open the camera or take a picture.
 
 ## Troubleshooting
 
-If the camera does not start, check the module status in your root manager.
-If the issue persists, [open an issue](https://github.com/juliazero/OPCamera-8t-9r/issues)
-and include your device, ROM, root manager, module version and relevant logs.
+If the camera does not work, check that the required metamodule is enabled and
+that the device has rebooted. See `status.log` and `aps-compat.log` in
+`/data/adb/modules/opcamera_8t_9r/`.
+
+[Report an issue](https://github.com/juliazero/OPCamera-8t-9r/issues) with your
+device, ROM build, root manager, mounting backend, module version and relevant logs.
+
+Disable the module and reboot to restore the ROM's original camera components.
 
 ## Building from source
 

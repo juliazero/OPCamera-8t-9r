@@ -33,6 +33,16 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 release.release_version(*args)
 
+    def test_native_header_tracks_release_version(self):
+        for mode, expected in (("current", "1.1.6"), ("patch", "1.1.7")):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                metadata = Path(tmp)/"module.prop"
+                metadata.write_text("id=opcamera_8t_9r\nname=OPCamera v1.0.0\nversion=1.1.6\nversionCode=123\n", encoding="utf8")
+                with patch.object(release, "MODULE_PROP", metadata), patch.object(release, "read_metadata", side_effect=lambda: release.properties(metadata.read_text(encoding="utf8"))), patch.object(release, "latest_tag_version", return_value=None):
+                    version, _ = release.resolve(mode, "")
+                self.assertEqual(version, expected)
+                self.assertEqual(release.properties(metadata.read_text(encoding="utf8"))["name"], f"OPCamera v{expected}")
+
     def test_artifact_metadata(self):
         meta = release.read_metadata()
         version = meta["version"]
@@ -47,7 +57,7 @@ class ReleaseTests(unittest.TestCase):
             release.make_assets(folder)
             self.assertEqual(json.loads((folder / "update.json").read_text(encoding="utf8")), release.update_data(meta))
             self.assertEqual((folder / "CHANGELOG.md").read_text(encoding="utf8"), changelog)
-            self.assertEqual((folder / "release-notes.md").read_text(encoding="utf8"), "- Current change")
+            self.assertEqual((folder / "release-notes.md").read_text(encoding="utf8"), "## Changelog\n\n- Current change\n\n[Installation instructions](https://github.com/juliazero/OPCamera-8t-9r/blob/main/README.md#installation)\n")
             with patch.object(release, "read_metadata", return_value={**meta, "versionCode": "2147483647"}):
                 with self.assertRaisesRegex(ValueError, "differs"):
                     release.make_assets(folder)

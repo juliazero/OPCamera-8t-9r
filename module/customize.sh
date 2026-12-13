@@ -19,14 +19,13 @@ elif [ -n "$MAGISK_VER_CODE" ]; then
 else
   abort "! Unsupported root manager."
 fi
-version="$(sed -n 's/^version=//p' "$MODPATH/module.prop")"
-ui_print "- OPCamera $version / $device / $manager"
+# Separate the native root-manager banner from installer messages.
+ui_print " "
 # Mount providers differ between root managers and their versions.
 # Check the actual mounted files after reboot rather than guessing by file name.
 case "$manager" in
   apatch|kernelsu)
-    ui_print "! An enabled ODM-capable mounting metamodule is required."
-    ui_print "- Mount compatibility will be checked after reboot."
+    ui_print "! Metamodule required (APatch / KernelSU)."
     ;;
 esac
 [ "$device" != lemonades ] || ui_print "! OnePlus 9R: compatibility checks only; hardware testing pending."
@@ -54,15 +53,10 @@ for path in /vendor/lib64/camera/components/com.oneplus.node.preview.so /vendor/
   [ -f "$MODPATH/system$path" ] || [ -f "$path" ] || abort "! Required OEM preview library is missing: $path"
 done
 
-# All declared APS/SPHAL libraries must be present in the payload or target ROM.
+# Every declared SPHAL dependency must be part of the final mount payload.
 while IFS= read -r path; do
   [ -n "$path" ] || continue
-  case "$path" in
-    /vendor/lib64/vendor.qti.hardware.camera.postproc@1.0.so|/vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so)
-      [ -f "$path" ] || abort "! Required ROM postproc interface missing: $path" ;;
-    *)
-      [ -f "$MODPATH/system$path" ] || grep -Fq "${path#/} " "$ROM_HASHES" || abort "! Required staged or ROM APS file missing: $path" ;;
-  esac
+  [ -f "$MODPATH/system$path" ] || abort "! Missing staged APS file: $path"
 done < "$MODPATH/sphal-paths.txt"
 
 # Refuse conflicting split-module installations.
@@ -118,7 +112,11 @@ case "$(ls -Zd "$MODPATH/system/vendor/lib64/hw")" in *u:object_r:vendor_hal_fil
 case "$(ls -Zd "$MODPATH/system/vendor/etc/camera")" in *u:object_r:vendor_configs_file:s0*) ;; *) abort "! Camera config directory context mismatch" ;; esac
 while IFS= read -r path; do
   [ -n "$path" ] || continue
-  [ ! -f "$MODPATH/system$path" ] || set_perm "$MODPATH/system$path" 0 0 0644 u:object_r:same_process_hal_file:s0
+  set_perm "$MODPATH/system$path" 0 0 0644 u:object_r:same_process_hal_file:s0
+  case "$(ls -Zd "$MODPATH/system$path")" in
+    *u:object_r:same_process_hal_file:s0*) ;;
+    *) abort "! Staged APS context mismatch: $path" ;;
+  esac
 done < "$MODPATH/sphal-paths.txt"
 if [ -f "$MODPATH/system/vendor/etc/camera/projectname" ]; then
   set_perm "$MODPATH/system/vendor/etc/camera/projectname" 0 0 0644 u:object_r:same_process_hal_file:s0

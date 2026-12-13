@@ -57,13 +57,14 @@ class MigrationTests(unittest.TestCase):
         ]:
             with self.subTest(manager=manager):
                 result = subprocess.run(
-                    [SHELL, "-c", harness + detection, "test", *flags, MODULE.as_posix()],
+                    [SHELL, "-c", harness + detection + '\nprintf "manager=%s\\n" "$manager"\n', "test", *flags, MODULE.as_posix()],
                     capture_output=True, text=True,
                 )
                 self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
-                self.assertIn("/ " + manager, result.stdout)
-                self.assertEqual("ODM-capable mounting metamodule is required" in result.stdout,
-                                 manager != "magisk")
+                expected = [" ", "manager=" + manager]
+                if manager != "magisk":
+                    expected.insert(1, "! Metamodule required (APatch / KernelSU).")
+                self.assertEqual(result.stdout.splitlines(), expected)
         result = subprocess.run(
             [SHELL, "-c", harness + detection, "test", "false", "false", "", MODULE.as_posix()],
             capture_output=True, text=True,

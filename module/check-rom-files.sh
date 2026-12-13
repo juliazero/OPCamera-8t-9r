@@ -26,5 +26,18 @@ done < "$LIST"
 echo "Original ROM dependencies verified"
 # Generate optional media-profile overlays from the isolated original vendor view.
 if [ "$#" -ge 3 ]; then
+  # Stage only hash-pinned ROM dependencies that are also APS/SPHAL paths.
+  # Mount these with the module from boot, rather than relying solely on a
+  # late bind mount that may not propagate into an existing app namespace.
+  while read -r path expected; do
+    [ -n "$path" ] || continue
+    grep -Fxq "/$path" "$3/sphal-paths.txt" || continue
+    dest="$3/system/$path"
+    [ ! -e "$dest" ] || { echo "Unexpected staged ROM dependency: $path"; exit 1; }
+    mkdir -p "${dest%/*}"
+    cp "$BASE/$path" "$dest"
+    [ "$(sha256sum "$dest" | cut -d ' ' -f1)" = "$expected" ] || exit 1
+    echo "Staged verified APS dependency: /$path"
+  done < "$LIST"
   sh "${0%/*}/stage-aac-profiles.sh" "$BASE/vendor" "$3/system/vendor"
 fi

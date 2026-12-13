@@ -1,0 +1,82 @@
+import hashlib
+from pathlib import Path
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+MODULE = Path(__file__).resolve().parents[1] / "module"
+SHELL = shutil.which("sh")
+if not SHELL:
+    git = shutil.which("git")
+    if git:
+        SHELL = next((str(p/"usr/bin/sh.exe") for p in Path(git).resolve().parents
+                      if (p/"usr/bin/sh.exe").is_file()), None)
+
+class MountManifestTests(unittest.TestCase):
+    def test_all_sphal_dependencies_are_staged(self):
+        sphal = (MODULE/"sphal-paths.txt").read_text().splitlines()
+        rom = {"/"+l.split()[0] for l in (MODULE/"rom-required-hashes.txt").read_text().splitlines()}
+        bundled = {"/"+l.split()[0] for l in (MODULE/"blob-allowed-hashes.txt").read_text().splitlines()}
+        self.assertEqual(len(sphal), len(set(sphal)))
+        self.assertFalse(rom & bundled)
+        self.assertFalse(set(sphal) - rom - bundled)
+
+    def test_no_late_mount_repair_or_false_working_status(self):
+        audit = (MODULE/"apply-labels.sh").read_text()
+        self.assertNotIn("mount --bind", audit)
+        self.assertNotIn("chcon ", audit)
+        self.assertIn("cmp -s", audit)
+        boot = (MODULE/"boot-status.sh").read_text(encoding="utf8")
+        self.assertIn("capture not exercised", boot)
+        self.assertNotIn("Mounted - verify camera capture", boot)
+        self.assertIn("status '[✓] Working'", boot)
+        self.assertIn("status '[✗] Not working.", boot)
+        self.assertIn("status '[?] Checking...'", boot)
+        self.assertIn("lshal list --types=b --neat -i -p -S", boot)
+        self.assertIn("cmd media.camera get-uid-state", boot)
+        self.assertIn('check_sphal_view "$zygote"', boot)
+        self.assertIn('check_view "$provider" "/$path"', boot)
+        self.assertNotIn("am start", boot)
+        self.assertNotIn("input tap", boot)
+
+@unittest.skipUnless(SHELL, "POSIX shell required")
+class ApsStageTests(unittest.TestCase):
+    def test_stage_only_pinned_sphal_dependencies(self):
+        script = (MODULE/"check-rom-files.sh").read_text("utf8")
+        start = script.index('  while read -r path expected; do', script.index('# Stage only hash-pinned'))
+        stop = script.index('  sh "${0%/*}/stage-aac-profiles.sh"', start)
+        stage = script[start:stop]
+        for mode in ("valid", "tampered", "collision"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                original = root/"original"
+                mod = root/"module"
+                mod.mkdir()
+                paths = ("vendor/lib64/libPolarrRender.so", "vendor/lib64/libcamxstatscore.so")
+                for path in paths:
+                    f = original/path
+                    f.parent.mkdir(parents=True, exist_ok=True)
+                    f.write_bytes(b"verified")
+                digest = hashlib.sha256(b"verified").hexdigest()
+                listing = root/"hashes.txt"
+                listing.write_text("".join(f"{p} {digest}\n" for p in paths), "ascii", newline="\n")
+                (mod/"sphal-paths.txt").write_text("/"+paths[0]+"\n", "ascii", newline="\n")
+                dest = mod/"system"/paths[0]
+                if mode == "tampered":
+                    (original/paths[0]).write_bytes(b"wrong")
+                if mode == "collision":
+                    dest.parent.mkdir(parents=True)
+                    dest.write_bytes(b"existing")
+                result = subprocess.run([SHELL, "-c", 'set -eu\nLIST=$1; BASE=$2\n'+stage,
+                                         "test", listing.as_posix(), original.as_posix(), mod.as_posix()],
+                                        capture_output=True, text=True, timeout=15)
+                self.assertEqual(result.returncode == 0, mode == "valid", result.stdout+result.stderr)
+                self.assertFalse((mod/"system"/paths[1]).exists())
+                if mode == "valid":
+                    self.assertEqual(dest.read_bytes(), b"verified")
+                if mode == "collision":
+                    self.assertEqual(dest.read_bytes(), b"existing")
+
+if __name__ == "__main__":
+    unittest.main()
