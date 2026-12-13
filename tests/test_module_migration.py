@@ -104,7 +104,7 @@ class MigrationTests(unittest.TestCase):
             target.write_bytes(path.encode())
         self.assertEqual(run().returncode, 0)
         self.assertNotIn('sha256sum "/$path"', block)
-        self.assertIn('Required ROM files missing or incompatible', installer)
+        self.assertIn('Required ROM files missing or unreadable', installer)
 
     @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise project ID detection")
     def test_camera_project_id(self):

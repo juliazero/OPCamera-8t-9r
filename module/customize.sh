@@ -38,8 +38,8 @@ while read -r path expected accepted; do
   [ "$(sha256sum "$staged" | cut -d ' ' -f1)" = "$expected" ] || abort "! Staged checksum mismatch: $path"
 done < "$MODPATH/blob-allowed-hashes.txt"
 # Removed duplicates must exist on the original ROM, even during an upgrade.
-ROM_HASHES="$MODPATH/rom-required-hashes.txt"
-[ -s "$ROM_HASHES" ] || abort "! ROM dependency list missing."
+ROM_FILES="$MODPATH/rom-required-files.txt"
+[ -s "$ROM_FILES" ] || abort "! ROM dependency list missing."
 BB="$(command -v busybox 2>/dev/null)"
 if [ ! -x "$BB" ]; then
   for candidate in /data/adb/ap/bin/busybox /data/adb/ksu/bin/busybox /data/adb/magisk/busybox; do
@@ -47,7 +47,7 @@ if [ ! -x "$BB" ]; then
   done
 fi
 [ -x "$BB" ] || abort "! BusyBox required for original ROM verification."
-"$BB" unshare -m /system/bin/sh "$MODPATH/check-rom-files.sh" "$ROM_HASHES" "$BB" "$MODPATH" || abort "! Required ROM files missing or incompatible; disable conflicting overlays if needed."
+"$BB" unshare -m /system/bin/sh "$MODPATH/check-rom-files.sh" "$ROM_FILES" "$BB" "$MODPATH" || abort "! Required ROM files missing or unreadable; disable conflicting overlays if needed."
 # The front OEM preview graph loads these vendor-supplied libraries.
 for path in /vendor/lib64/camera/components/com.oneplus.node.preview.so /vendor/lib64/libarcsoft_beautyshot_4.0.so; do
   [ -f "$MODPATH/system$path" ] || [ -f "$path" ] || abort "! Required OEM preview library is missing: $path"
@@ -125,7 +125,7 @@ for path in vendor/lib64/hw/camera.qcom.so vendor/lib64/hw/com.qti.chi.override.
   if [ -f "$MODPATH/system/$path" ]; then
     case "$(ls -Z "$MODPATH/system/$path")" in *u:object_r:vendor_file:s0*) ;; *) abort "! HAL context mismatch: $path" ;; esac
   else
-    grep -Fq "$path " "$ROM_HASHES" || abort "! Missing staged HAL: $path"
+    grep -Fxq "$path" "$ROM_FILES" || abort "! Missing staged HAL: $path"
   fi
 done
 # Classic Magisk does not consistently mount a standalone /odm.

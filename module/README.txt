@@ -40,7 +40,8 @@ ROM-bundled camera components are replaced systemlessly where supported.
 Disable the module and reboot to restore the ROM's original camera components.
 ROM signature conflicts may require manual resolution.
 All declared SPHAL dependencies are staged and labelled before mounting.
-ROM dependencies are hash-verified. The mounting backend must preserve
+ROM dependencies are taken from the installed ROM without fixed hashes.
+The mounting backend must preserve
 SELinux contexts and expose the files to camera processes.
 
 Full instructions:

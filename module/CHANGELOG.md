@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix ROM compatibility by using dependencies from the installed ROM instead of fixed ROM-specific checksums. Retain bundled payload integrity and mount checks.
+
 ## 1.1.8 — 2026-12-13
 
 - Simplify the installer header and mounting requirement message. Add clear installation instructions and a link below the release changelog.

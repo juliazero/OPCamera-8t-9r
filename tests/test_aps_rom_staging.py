@@ -1,4 +1,3 @@
-import hashlib
 from pathlib import Path
 import shutil
 import subprocess
@@ -16,7 +15,7 @@ if not SHELL:
 class MountManifestTests(unittest.TestCase):
     def test_all_sphal_dependencies_are_staged(self):
         sphal = (MODULE/"sphal-paths.txt").read_text().splitlines()
-        rom = {"/"+l.split()[0] for l in (MODULE/"rom-required-hashes.txt").read_text().splitlines()}
+        rom = {"/"+l for l in (MODULE/"rom-required-files.txt").read_text().splitlines()}
         bundled = {"/"+l.split()[0] for l in (MODULE/"blob-allowed-hashes.txt").read_text().splitlines()}
         self.assertEqual(len(sphal), len(set(sphal)))
         self.assertFalse(rom & bundled)
@@ -42,41 +41,52 @@ class MountManifestTests(unittest.TestCase):
 
 @unittest.skipUnless(SHELL, "POSIX shell required")
 class ApsStageTests(unittest.TestCase):
-    def test_stage_only_pinned_sphal_dependencies(self):
+    def test_stage_rom_specific_sphal_dependencies(self):
         script = (MODULE/"check-rom-files.sh").read_text("utf8")
-        start = script.index('  while read -r path expected; do', script.index('# Stage only hash-pinned'))
+        start = script.index('while IFS= read -r path; do')
         stop = script.index('  sh "${0%/*}/stage-aac-profiles.sh"', start)
-        stage = script[start:stop]
-        for mode in ("valid", "tampered", "collision"):
+        stage = script[start:stop] + "\nfi\n"
+        for mode in ("crdroid", "derpfest", "missing", "empty", "collision"):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 original = root/"original"
                 mod = root/"module"
                 mod.mkdir()
-                paths = ("vendor/lib64/libPolarrRender.so", "vendor/lib64/libcamxstatscore.so")
+                paths = ("vendor/lib64/vendor.qti.hardware.camera.postproc@1.0.so",
+                         "vendor/lib64/libcamxstatscore.so")
+                content = ("ROM-specific bytes:" + mode).encode()
                 for path in paths:
                     f = original/path
                     f.parent.mkdir(parents=True, exist_ok=True)
-                    f.write_bytes(b"verified")
-                digest = hashlib.sha256(b"verified").hexdigest()
-                listing = root/"hashes.txt"
-                listing.write_text("".join(f"{p} {digest}\n" for p in paths), "ascii", newline="\n")
+                    f.write_bytes(content)
+                listing = root/"files.txt"
+                listing.write_text("\n".join(paths)+"\n", "ascii", newline="\n")
                 (mod/"sphal-paths.txt").write_text("/"+paths[0]+"\n", "ascii", newline="\n")
                 dest = mod/"system"/paths[0]
-                if mode == "tampered":
-                    (original/paths[0]).write_bytes(b"wrong")
+                if mode == "missing":
+                    (original/paths[0]).unlink()
+                if mode == "empty":
+                    (original/paths[0]).write_bytes(b"")
                 if mode == "collision":
                     dest.parent.mkdir(parents=True)
                     dest.write_bytes(b"existing")
                 result = subprocess.run([SHELL, "-c", 'set -eu\nLIST=$1; BASE=$2\n'+stage,
                                          "test", listing.as_posix(), original.as_posix(), mod.as_posix()],
                                         capture_output=True, text=True, timeout=15)
-                self.assertEqual(result.returncode == 0, mode == "valid", result.stdout+result.stderr)
+                self.assertEqual(result.returncode == 0, mode in ("crdroid", "derpfest"), result.stdout+result.stderr)
                 self.assertFalse((mod/"system"/paths[1]).exists())
-                if mode == "valid":
-                    self.assertEqual(dest.read_bytes(), b"verified")
+                if mode in ("crdroid", "derpfest"):
+                    self.assertEqual(dest.read_bytes(), content)
                 if mode == "collision":
                     self.assertEqual(dest.read_bytes(), b"existing")
+
+    def test_no_fixed_rom_hashes_at_install_or_boot(self):
+        for name in ("check-rom-files.sh", "customize.sh", "boot-status.sh"):
+            source = (MODULE/name).read_text("utf8")
+            self.assertNotIn("rom-required-hashes", source)
+        source = (MODULE/"check-rom-files.sh").read_text("utf8")
+        self.assertNotIn("sha256sum", source)
+        self.assertIn('cmp -s "$BASE/$path" "$dest"', source)
 
 if __name__ == "__main__":
     unittest.main()

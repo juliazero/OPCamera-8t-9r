@@ -43,6 +43,7 @@ Magic Mount and OverlayFS have been tested with APatch and Hybrid Mount on the O
 
 ROM-bundled camera components are replaced systemlessly where supported.
 For updates, install the new ZIP over the existing module and reboot.
+Reinstall the module after a ROM update to refresh its ROM-supplied libraries.
 
 The installer automatically migrates the old `opcamera_derp17_allinone` module.
 

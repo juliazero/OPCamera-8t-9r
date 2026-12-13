@@ -41,12 +41,11 @@ while read -r path expected accepted; do
     [ "$(sha256sum "$staged" 2>/dev/null | cut -d ' ' -f1)" = "$expected" ] || fail "Staged checksum mismatch: $path"
     check_file "$staged" "/$path"
 done < "$MODDIR/blob-allowed-hashes.txt"
-[ -s "$MODDIR/rom-required-hashes.txt" ] || fail "ROM dependency list missing"
-while read -r path expected; do
+[ -s "$MODDIR/rom-required-files.txt" ] || fail "ROM dependency list missing"
+while IFS= read -r path; do
     [ -n "$path" ] || continue
-    actual=$(sha256sum "/$path" 2>/dev/null | cut -d ' ' -f1)
-    [ "$actual" = "$expected" ] || fail "Missing or incompatible effective ROM dependency: /$path"
-done < "$MODDIR/rom-required-hashes.txt"
+    [ -s "/$path" ] || fail "Missing or empty effective ROM dependency: /$path"
+done < "$MODDIR/rom-required-files.txt"
 if [ -f "$MODDIR/system/vendor/etc/camera/projectname" ]; then
     check_file "$MODDIR/system/vendor/etc/camera/projectname" /vendor/etc/camera/projectname
 fi
@@ -143,12 +142,14 @@ check_sphal_view() {
 }
 check_sphal_view "$zygote"
 # Check actual vendor HAL, CHI, DSP, models and tuning dependencies.
-for manifest in blob-allowed-hashes.txt rom-required-hashes.txt; do
-    while read -r path expected accepted; do
-        [ -n "$path" ] || continue
-        case "$path" in vendor/*|odm/*) check_view "$provider" "/$path" ;; esac
-    done < "$MODDIR/$manifest"
-done
+while read -r path expected accepted; do
+    [ -n "$path" ] || continue
+    case "$path" in vendor/*|odm/*) check_view "$provider" "/$path" ;; esac
+done < "$MODDIR/blob-allowed-hashes.txt"
+while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    check_view "$provider" "/$path"
+done < "$MODDIR/rom-required-files.txt"
 for name in media_profiles_vendor.xml media_profiles_kona.xml; do
     [ ! -f "$MODDIR/system/vendor/etc/$name" ] || check_view "$provider" "/vendor/etc/$name"
 done

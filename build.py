@@ -88,11 +88,13 @@ def package(staging,output):
     for line in (staging/"blob-allowed-hashes.txt").read_text(encoding="utf8").splitlines():
         p,h,*_=line.split()
         require(manifest["system/"+p]==h,"Native payload allowlist mismatch: "+p)
-    rom_required = staging/"rom-required-hashes.txt"
-    if rom_required.exists():
-        for line in rom_required.read_text(encoding="utf8").splitlines():
-            p,h=line.split()
-            require(len(h)==64 and "system/"+p not in items,"Redundant or invalid ROM dependency: "+p)
+    rom_required = staging/"rom-required-files.txt"
+    required = rom_required.read_text(encoding="utf8").splitlines()
+    require(bool(required) and len(set(required)) == len(required), "Invalid ROM dependency list")
+    for p in required:
+        require(p.startswith(("vendor/", "odm/")) and all(part not in ("", ".", "..") for part in p.split("/"))
+                and not any(c.isspace() for c in p) and "system/"+p not in items,
+                "Redundant or invalid ROM dependency: "+p)
     require(not any(n.startswith("system/bin/") for n in items),"Unexpected system binary")
     require(not any(n.startswith("system/framework/") for n in items),"Unexpected framework payload")
     require("system/etc/permissions/opcamera-library.xml" not in items,"Unexpected extra framework registration")
