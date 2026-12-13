@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.10 — 2026-12-13
 
 - Remove redundant APS/SPHAL-specific boot audits while retaining install-time staging, SELinux labeling, bundled payload integrity and general runtime checks.
 
