@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.8 — 2026-12-13
 
 - Simplify the installer header and mounting requirement message. Add clear installation instructions and a link below the release changelog.
 
