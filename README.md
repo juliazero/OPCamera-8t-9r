@@ -31,7 +31,7 @@ and otherwise opens a compatible gallery.
 - **Magisk:** Kernel OverlayFS support is required. No separate metamodule is needed.
 - **KernelSU / KernelSU Next:** disable **Umount modules** in the manager settings and reboot. This global setting also affects other apps using default profiles.
 
-Magic Mount and OverlayFS have been tested with APatch and Hybrid Mount on the OnePlus 8T. Other mounting backends, including VFS, have not been verified.
+Magic Mount and OverlayFS have been tested successfully with APatch and Hybrid Mount on the OnePlus 8T. Other mounting backends, including VFS, have not been verified.
 
 ### Steps
 
@@ -43,7 +43,7 @@ Magic Mount and OverlayFS have been tested with APatch and Hybrid Mount on the O
 
 ROM-bundled camera components are replaced systemlessly where supported.
 For updates, install the new ZIP over the existing module and reboot.
-Reinstall the module after a ROM update to refresh its ROM-supplied libraries.
+Reinstall the module after a ROM update to refresh its ROM-derived configuration.
 
 The installer automatically migrates the old `opcamera_derp17_allinone` module.
 
@@ -70,7 +70,7 @@ Disable the module and reboot to restore the ROM's original camera components.
 
 ## Building from source
 
-The GitHub Actions **Build OPCamera** workflow builds the module automatically.
+The GitHub Actions **Build OPCamera** workflow builds the module for pull requests and manual runs.
 To build locally using the same method, install Python 3.12+ and Java 25 on Windows
 and run:
 

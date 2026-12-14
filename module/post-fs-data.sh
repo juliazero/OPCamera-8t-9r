@@ -24,14 +24,7 @@ if [ "$(cat "$MODDIR/root-manager" 2>/dev/null)" = magisk ]; then
     # restorecon may have run after installation.
     find "$ODM" -type d -exec chcon u:object_r:vendor_file:s0 {} \;
     find "$ODM" -type f -exec chcon u:object_r:vendor_file:s0 {} \;
-    while IFS= read -r path; do
-      case "$path" in
-        /odm/lib64/*)
-          f="$MODDIR/odm-files/${path#/odm/}"
-          [ -f "$f" ] && chcon u:object_r:same_process_hal_file:s0 "$f" || exit 1
-          ;;
-      esac
-    done < "$MODDIR/sphal-paths.txt"
+    [ ! -f "$ODM/hta_lib/libhta_hexagon_runtime.so" ] || chcon u:object_r:same_process_hal_file:s0 "$ODM/hta_lib/libhta_hexagon_runtime.so"
     if mount -t overlay -o "ro,lowerdir=$ODM:/odm/lib64" OPCamera /odm/lib64; then
       echo "ODM overlay mounted" > "$MODDIR/odm.log"
     else

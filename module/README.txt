@@ -26,23 +26,20 @@ Module status
 [?] Checking... - startup checks in progress.
 [✓] Working - startup readiness checks passed.
 [✗] Not working - check status.log in the module directory.
-[!] Mount check inconclusive - inspect status.log and test the camera.
 
-Checks cover package registration, native payload integrity and camera service availability. Native mount mismatches are reported as inconclusive. The checks do not open the camera or take a picture.
+Checks cover native files, OEM support files, effective APKs, SELinux and camera service availability. The checks do not open the camera or take a picture.
 
 Compatibility
 -------------
 OnePlus 8T has been tested with SELinux Enforcing.
 Magisk, KernelSU and APatch (Hybrid Mount) have been tested.
+Magic Mount and OverlayFS have been tested successfully on the OnePlus 8T.
 OnePlus 9R and VFS still require hardware validation.
 
 ROM-bundled camera components are replaced systemlessly where supported.
 Disable the module and reboot to restore the ROM's original camera components.
 ROM signature conflicts may require manual resolution.
-All declared SPHAL dependencies are staged and labelled before mounting.
-ROM dependencies are taken from the installed ROM without fixed hashes.
-The mounting backend must preserve
-SELinux contexts and expose the files to camera processes.
+ROM-supplied dependencies are checked for presence, not ROM-specific hashes. The original APS SELinux compatibility setup is retained.
 
 Full instructions:
 https://github.com/juliazero/OPCamera-8t-9r/blob/main/README.md#installation

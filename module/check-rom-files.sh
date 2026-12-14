@@ -23,18 +23,7 @@ while IFS= read -r path; do
   [ -s "$BASE/$path" ] || { echo "Missing or empty original ROM file: /$path"; exit 1; }
 done < "$LIST"
 echo "Original ROM dependencies found"
-# Stage the actual ROM's APS/SPHAL dependencies. Do not pin their hashes to
-# another ROM build. Bundled OEM payloads are still independently verified.
+# Generate optional media-profile overlays from the isolated original vendor view.
 if [ "$#" -ge 3 ]; then
-  while IFS= read -r path; do
-    [ -n "$path" ] || continue
-    grep -Fxq "/$path" "$3/sphal-paths.txt" || continue
-    dest="$3/system/$path"
-    [ ! -e "$dest" ] || { echo "Unexpected staged ROM dependency: $path"; exit 1; }
-    mkdir -p "${dest%/*}"
-    cp "$BASE/$path" "$dest"
-    cmp -s "$BASE/$path" "$dest" || { echo "ROM dependency copy failed: /$path"; exit 1; }
-    echo "Staged ROM dependency: /$path"
-  done < "$LIST"
   sh "${0%/*}/stage-aac-profiles.sh" "$BASE/vendor" "$3/system/vendor"
 fi

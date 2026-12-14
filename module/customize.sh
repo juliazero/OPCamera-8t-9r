@@ -19,7 +19,6 @@ elif [ -n "$MAGISK_VER_CODE" ]; then
 else
   abort "! Unsupported root manager."
 fi
-# Separate the native root-manager banner from installer messages.
 ui_print " "
 # Mount providers differ between root managers and their versions.
 # Check the actual mounted files after reboot rather than guessing by file name.
@@ -53,10 +52,15 @@ for path in /vendor/lib64/camera/components/com.oneplus.node.preview.so /vendor/
   [ -f "$MODPATH/system$path" ] || [ -f "$path" ] || abort "! Required OEM preview library is missing: $path"
 done
 
-# Every declared SPHAL dependency must be part of the final mount payload.
+# All declared APS/SPHAL libraries must be present in the payload or target ROM.
 while IFS= read -r path; do
   [ -n "$path" ] || continue
-  [ -f "$MODPATH/system$path" ] || abort "! Missing staged APS file: $path"
+  case "$path" in
+    /vendor/lib64/vendor.qti.hardware.camera.postproc@1.0.so|/vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so)
+      [ -f "$path" ] || abort "! Required ROM postproc interface missing: $path" ;;
+    *)
+      [ -f "$MODPATH/system$path" ] || grep -Fxq "${path#/}" "$ROM_FILES" || abort "! Required staged or ROM APS file missing: $path" ;;
+  esac
 done < "$MODPATH/sphal-paths.txt"
 
 # Refuse conflicting split-module installations.
@@ -112,11 +116,7 @@ case "$(ls -Zd "$MODPATH/system/vendor/lib64/hw")" in *u:object_r:vendor_hal_fil
 case "$(ls -Zd "$MODPATH/system/vendor/etc/camera")" in *u:object_r:vendor_configs_file:s0*) ;; *) abort "! Camera config directory context mismatch" ;; esac
 while IFS= read -r path; do
   [ -n "$path" ] || continue
-  set_perm "$MODPATH/system$path" 0 0 0644 u:object_r:same_process_hal_file:s0
-  case "$(ls -Zd "$MODPATH/system$path")" in
-    *u:object_r:same_process_hal_file:s0*) ;;
-    *) abort "! Staged APS context mismatch: $path" ;;
-  esac
+  [ ! -f "$MODPATH/system$path" ] || set_perm "$MODPATH/system$path" 0 0 0644 u:object_r:same_process_hal_file:s0
 done < "$MODPATH/sphal-paths.txt"
 if [ -f "$MODPATH/system/vendor/etc/camera/projectname" ]; then
   set_perm "$MODPATH/system/vendor/etc/camera/projectname" 0 0 0644 u:object_r:same_process_hal_file:s0
@@ -137,7 +137,7 @@ if [ "$manager" = magisk ]; then
 fi
 printf '%s\n' "$manager" > "$MODPATH/root-manager"
 set_perm "$MODPATH/root-manager" 0 0 0644
-for script in post-fs-data.sh service.sh boot-status.sh check-rom-files.sh stage-aac-profiles.sh check-camera-package.sh; do
+for script in post-fs-data.sh service.sh apply-labels.sh boot-status.sh check-rom-files.sh stage-aac-profiles.sh check-camera-package.sh; do
   set_perm "$MODPATH/$script" 0 0 0755
 done
 # Invalidate only the parsed camera package cache.

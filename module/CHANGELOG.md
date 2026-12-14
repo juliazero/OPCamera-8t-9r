@@ -2,21 +2,11 @@
 
 ## Unreleased
 
-- Simplify boot diagnostics. Keep native mount mismatches as warnings without changing mount setup.
-
-## 1.1.10 — 2026-12-13
-
-- Remove redundant APS/SPHAL-specific boot audits while retaining install-time staging, SELinux labeling, bundled payload integrity and general runtime checks.
-
-## 1.1.9 — 2026-12-13
-
-- Fix ROM compatibility by using dependencies from the installed ROM instead of fixed ROM-specific checksums. Retain bundled payload integrity and mount checks.
-
-## 1.1.8 — 2026-12-13
-
-- Simplify the installer header and mounting requirement message. Add clear installation instructions and a link below the release changelog.
-
-- Stage every declared SPHAL dependency, including both ROM postprocessing HIDL libraries, with verified bytes and labels before mounting. Replace late bind repair with a read-only mount audit, preserve ODM labels in Magisk, and report three-state boot readiness using live Binder/HIDL service checks and process mount views, without opening the camera.
+- Improved custom ROM compatibility by removing ROM-specific library checksum requirements.
+- Retained module integrity and mount verification, with the original APS SELinux compatibility setup and no additional APS audits.
+- Verified Magic Mount and OverlayFS with APatch and Hybrid Mount on the OnePlus 8T.
+- Fixed Polish camera initialization error text and GitHub issue link.
+- Simplified installation messages and updated documentation.
 
 ## 1.1.7 — 2026-12-06
 

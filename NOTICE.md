@@ -4,7 +4,7 @@ This project contains patch instructions, original integration scripts and
 documentation only. It does not redistribute the donor APKs, native
 libraries, model files, OEM framework JAR, firmware or private signing keys.
 All rights in the original software remain with the respective rights
-holders. OnePlus, Qualcomm and Android names are used for
+holders. OnePlus, Qualcomm, Android and DerpFest names are used for
 identification and attribution.
 
 External build tools are downloaded from their respective distributors

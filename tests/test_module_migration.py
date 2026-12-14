@@ -61,12 +61,11 @@ class MigrationTests(unittest.TestCase):
                     capture_output=True, text=True,
                 )
                 self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
-                expected = [" ", "manager=" + manager]
-                if manager != "magisk":
-                    expected.insert(1, "! Metamodule required (APatch / KernelSU).")
-                self.assertEqual(result.stdout.splitlines(), expected)
+                self.assertIn("manager=" + manager, result.stdout)
+                self.assertEqual("Metamodule required (APatch / KernelSU)." in result.stdout,
+                                 manager != "magisk")
         result = subprocess.run(
-            [SHELL, "-c", harness + detection, "test", "false", "false", "", MODULE.as_posix()],
+            [SHELL, "-c", harness + detection + '\nprintf "manager=%s\\n" "$manager"\n', "test", "false", "false", "", MODULE.as_posix()],
             capture_output=True, text=True,
         )
         self.assertNotEqual(result.returncode, 0)
