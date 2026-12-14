@@ -31,22 +31,24 @@ class MigrationTests(unittest.TestCase):
 
     def migrate(self):
         return subprocess.run(
-            [SHELL, SCRIPT.as_posix(), self.root.as_posix()], capture_output=True, text=True,
+            [SHELL, SCRIPT.as_posix(), self.root.as_posix()],
+            capture_output=True,
+            text=True,
         )
 
     @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise manager detection")
     def test_metamodule_reminder_does_not_block_installation(self):
         installer = (MODULE / "customize.sh").read_text(encoding="utf8")
         start = installer.index('if [ "$KSU" = true ]; then')
-        end = installer.index('# Always verify the staged payload', start)
+        end = installer.index("# Verify the extracted ZIP", start)
         detection = installer[start:end]
         self.assertNotIn("/data/adb/metamodule", detection)
         self.assertNotIn("metamount.sh", detection)
         harness = (
             'abort() { printf "%s\\n" "$*"; exit 1; }\n'
             'ui_print() { printf "%s\\n" "$*"; }\n'
-            'APATCH=$1; KSU=$2; MAGISK_VER_CODE=$3; HYBRID_MOUNT=false\n'
-            'MODPATH=$4; device=kebab\n'
+            "APATCH=$1; KSU=$2; MAGISK_VER_CODE=$3; HYBRID_MOUNT=false\n"
+            "MODPATH=$4; device=kebab\n"
         )
         for flags, manager in [
             (("true", "false", ""), "apatch"),
@@ -57,16 +59,35 @@ class MigrationTests(unittest.TestCase):
         ]:
             with self.subTest(manager=manager):
                 result = subprocess.run(
-                    [SHELL, "-c", harness + detection + '\nprintf "manager=%s\\n" "$manager"\n', "test", *flags, MODULE.as_posix()],
-                    capture_output=True, text=True,
+                    [
+                        SHELL,
+                        "-c",
+                        harness + detection + '\nprintf "manager=%s\\n" "$manager"\n',
+                        "test",
+                        *flags,
+                        MODULE.as_posix(),
+                    ],
+                    capture_output=True,
+                    text=True,
                 )
                 self.assertEqual(result.returncode, 0, result.stderr + result.stdout)
                 self.assertIn("manager=" + manager, result.stdout)
-                self.assertEqual("Metamodule required (APatch / KernelSU)." in result.stdout,
-                                 manager != "magisk")
+                self.assertEqual(
+                    "Metamodule required (APatch / KernelSU)." in result.stdout, manager != "magisk"
+                )
         result = subprocess.run(
-            [SHELL, "-c", harness + detection + '\nprintf "manager=%s\\n" "$manager"\n', "test", "false", "false", "", MODULE.as_posix()],
-            capture_output=True, text=True,
+            [
+                SHELL,
+                "-c",
+                harness + detection + '\nprintf "manager=%s\\n" "$manager"\n',
+                "test",
+                "false",
+                "false",
+                "",
+                MODULE.as_posix(),
+            ],
+            capture_output=True,
+            text=True,
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("Unsupported root manager", result.stdout)
@@ -74,26 +95,50 @@ class MigrationTests(unittest.TestCase):
     @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise blob checks")
     def test_replacement_payload_validation(self):
         import hashlib
+
         installer = (MODULE / "customize.sh").read_text(encoding="utf8")
-        start = installer.index("# Always verify the staged payload")
+        start = installer.index("# Verify the extracted ZIP")
         end = installer.index("# Removed duplicates", start)
         block = installer[start:end]
         harness = 'abort() { printf "%s\n" "$*"; exit 1; }\nMODPATH=$1\n'
-        paths = ["vendor/lib64/hw/camera.qcom.so",
-                 "vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
-                 "vendor/lib/rfsa/adsp/libhta_dsp_skel.so",
-                 "odm/lib64/hta_lib/libhta_hexagon_runtime.so",
-                 "vendor/lib64/libarcsoft_mfsr_frt.so"]
+        paths = [
+            "vendor/lib64/hw/camera.qcom.so",
+            "vendor/lib64/camera/components/com.oneplus.node.preview_nv.so",
+            "vendor/lib/rfsa/adsp/libhta_dsp_skel.so",
+            "odm/lib64/hta_lib/libhta_hexagon_runtime.so",
+            "vendor/lib64/libarcsoft_mfsr_frt.so",
+        ]
         for path in paths:
             target = self.root / "system" / path
             target.parent.mkdir(parents=True, exist_ok=True)
             data = path.encode()
             target.write_bytes(data)
-        manifest = self.root / "blob-allowed-hashes.txt"
-        manifest.write_text("".join(f"{p} {hashlib.sha256(p.encode()).hexdigest()} {'b'*64}\n" for p in paths), encoding="ascii")
+        manifest = self.root / "SHA256SUMS.txt"
+        native = self.root / "payload-sha256.txt"
+        native.write_text(
+            "".join(f"{p} {hashlib.sha256(p.encode()).hexdigest()}\n" for p in paths),
+            encoding="ascii",
+        )
+        apk = self.root / "Camera.apk"
+        apk.write_bytes(b"apk")
+        manifest.write_text(
+            "".join(
+                f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.relative_to(self.root).as_posix()}\n"
+                for f in [native, apk, *(self.root / "system" / p for p in paths)]
+            ),
+            encoding="ascii",
+            newline="\n",
+        )
+
         def run():
-            return subprocess.run([SHELL, "-c", harness + block, "test", self.root.as_posix()], capture_output=True, text=True)
-        self.assertEqual(run().returncode, 0)
+            return subprocess.run(
+                [SHELL, "-c", harness + block, "test", self.root.as_posix()],
+                capture_output=True,
+                text=True,
+            )
+
+        result = run()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         for path in paths:
             target = self.root / "system" / path
             target.write_bytes(b"corrupt")
@@ -101,23 +146,31 @@ class MigrationTests(unittest.TestCase):
             target.unlink()
             self.assertNotEqual(run().returncode, 0)
             target.write_bytes(path.encode())
-        self.assertEqual(run().returncode, 0)
+        result = run()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        apk.write_bytes(b"corrupt")
+        self.assertNotEqual(run().returncode, 0)
+        apk.write_bytes(b"apk")
+        result = run()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertNotIn('sha256sum "/$path"', block)
-        self.assertIn('Required ROM files missing or unreadable', installer)
+        self.assertIn("Required ROM files missing or unreadable", installer)
 
     @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise project ID detection")
     def test_camera_project_id(self):
         installer = (MODULE / "customize.sh").read_text(encoding="utf8")
         start = installer.index("valid_project_id() {")
         end = installer.index('set_perm_recursive "$MODPATH"', start)
-        block = installer[start:end].replace("/vendor/etc/camera/projectname 2>/dev/null", "$ROMFILE 2>/dev/null")
+        block = installer[start:end].replace(
+            "/vendor/etc/camera/projectname 2>/dev/null", "$ROMFILE 2>/dev/null"
+        )
         block = block.replace("$ROMFILE 2>/dev/null", '"$ROMFILE" 2>/dev/null')
         mod = self.root / "module"
         dest = mod / "system/vendor/etc/camera/projectname"
         dest.parent.mkdir(parents=True)
         rom = self.root / "rom_projectname"
         harness = (
-            'MODPATH=$1; ROMFILE=$2; BOOT_ID=$3; FALLBACK=$4\n'
+            "MODPATH=$1; ROMFILE=$2; BOOT_ID=$3; FALLBACK=$4\n"
             'getprop() { case "$1" in ro.boot.prjname) printf "%s" "$BOOT_ID" ;; ro.boot.project_name) printf "%s" "$FALLBACK" ;; esac; }\n'
             'ui_print() { printf "%s\\n" "$*"; }\n'
             'abort() { printf "%s\\n" "$*"; exit 1; }\n'
@@ -132,8 +185,21 @@ class MigrationTests(unittest.TestCase):
             with self.subTest(existing=existing, boot=boot, fallback=fallback):
                 rom.write_text(existing, encoding="ascii")
                 dest.unlink(missing_ok=True)
-                res = subprocess.run([SHELL, "-c", harness+block, "test", mod.as_posix(), rom.as_posix(), boot, fallback], capture_output=True, text=True)
-                self.assertEqual(res.returncode, 0, res.stderr+res.stdout)
+                res = subprocess.run(
+                    [
+                        SHELL,
+                        "-c",
+                        harness + block,
+                        "test",
+                        mod.as_posix(),
+                        rom.as_posix(),
+                        boot,
+                        fallback,
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
                 if expected is None:
                     self.assertFalse(dest.exists())
                 else:
@@ -153,14 +219,14 @@ class MigrationTests(unittest.TestCase):
         current = self.module("modules_update", NEW)
         unrelated = self.module("modules", "other")
         original = active / "module.prop"
-        original.write_text("id="+OLD, encoding="utf8")
+        original.write_text("id=" + OLD, encoding="utf8")
         result = self.migrate()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((active / "disable").is_file())
         self.assertTrue((pending / "disable").is_file())
         self.assertFalse((current / "disable").exists())
         self.assertFalse((unrelated / "disable").exists())
-        self.assertEqual(original.read_text(encoding="utf8"), "id="+OLD)
+        self.assertEqual(original.read_text(encoding="utf8"), "id=" + OLD)
         self.assertEqual(self.migrate().stdout, "")
 
     @unittest.skipUnless(SHELL, "A POSIX shell is needed to exercise the installer script")

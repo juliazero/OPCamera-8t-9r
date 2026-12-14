@@ -28,14 +28,10 @@ case "$manager" in
     ;;
 esac
 [ "$device" != lemonades ] || ui_print "! OnePlus 9R: compatibility checks only; hardware testing pending."
-# Always verify the staged payload; replaced ROM files are not preimages.
-[ -s "$MODPATH/blob-allowed-hashes.txt" ] || abort "! Native payload list missing."
-while read -r path expected accepted; do
-  [ -n "$path" ] || continue
-  staged="$MODPATH/system/$path"
-  [ -f "$staged" ] || abort "! Missing staged file: $path"
-  [ "$(sha256sum "$staged" | cut -d ' ' -f1)" = "$expected" ] || abort "! Staged checksum mismatch: $path"
-done < "$MODPATH/blob-allowed-hashes.txt"
+# Verify the extracted ZIP before generating ROM-specific configuration.
+[ -s "$MODPATH/SHA256SUMS.txt" ] || abort "! Package checksum manifest missing."
+(cd "$MODPATH" && sha256sum -c SHA256SUMS.txt >/dev/null) || abort "! Package checksum verification failed."
+[ -s "$MODPATH/payload-sha256.txt" ] || abort "! Native payload list missing."
 # Removed duplicates must exist on the original ROM, even during an upgrade.
 ROM_FILES="$MODPATH/rom-required-files.txt"
 [ -s "$ROM_FILES" ] || abort "! ROM dependency list missing."
@@ -52,15 +48,10 @@ for path in /vendor/lib64/camera/components/com.oneplus.node.preview.so /vendor/
   [ -f "$MODPATH/system$path" ] || [ -f "$path" ] || abort "! Required OEM preview library is missing: $path"
 done
 
-# All declared APS/SPHAL libraries must be present in the payload or target ROM.
+# All APS/SPHAL libraries are now staged, including local ROM dependencies.
 while IFS= read -r path; do
   [ -n "$path" ] || continue
-  case "$path" in
-    /vendor/lib64/vendor.qti.hardware.camera.postproc@1.0.so|/vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so)
-      [ -f "$path" ] || abort "! Required ROM postproc interface missing: $path" ;;
-    *)
-      [ -f "$MODPATH/system$path" ] || grep -Fxq "${path#/}" "$ROM_FILES" || abort "! Required staged or ROM APS file missing: $path" ;;
-  esac
+  [ -f "$MODPATH/system$path" ] || abort "! Required APS file missing: $path"
 done < "$MODPATH/sphal-paths.txt"
 
 # Refuse conflicting split-module installations.
@@ -103,7 +94,7 @@ done
 for name in media_profiles_vendor.xml media_profiles_kona.xml; do
   [ ! -f "$MODPATH/system/vendor/etc/$name" ] || set_perm "$MODPATH/system/vendor/etc/$name" 0 0 0644 u:object_r:vendor_configs_file:s0
 done
-while read -r path expected accepted; do
+while read -r path expected; do
   [ -n "$path" ] || continue
   case "$path" in
     vendor/etc/*|odm/etc/*) context=vendor_configs_file ;;
@@ -111,7 +102,7 @@ while read -r path expected accepted; do
     *) abort "! Unexpected native payload path: $path" ;;
   esac
   set_perm "$MODPATH/system/$path" 0 0 0644 "u:object_r:$context:s0"
-done < "$MODPATH/blob-allowed-hashes.txt"
+done < "$MODPATH/payload-sha256.txt"
 case "$(ls -Zd "$MODPATH/system/vendor/lib64/hw")" in *u:object_r:vendor_hal_file:s0*) ;; *) abort "! HAL directory context mismatch" ;; esac
 case "$(ls -Zd "$MODPATH/system/vendor/etc/camera")" in *u:object_r:vendor_configs_file:s0*) ;; *) abort "! Camera config directory context mismatch" ;; esac
 while IFS= read -r path; do

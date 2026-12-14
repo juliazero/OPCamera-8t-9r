@@ -25,5 +25,16 @@ done < "$LIST"
 echo "Original ROM dependencies found"
 # Generate optional media-profile overlays from the isolated original vendor view.
 if [ "$#" -ge 3 ]; then
+  # Stage only ROM-provided APS dependencies. They must be labeled before
+  # the root manager builds the mount tree inherited by Zygote.
+  # Use this device's own files, never fixed hashes from another ROM.
+  while IFS= read -r path; do
+    [ -n "$path" ] || continue
+    grep -Fxq "/$path" "$3/sphal-paths.txt" || continue
+    dest="$3/system/$path"
+    [ ! -e "$dest" ] || { echo "Unexpected bundled ROM dependency: $path"; exit 1; }
+    mkdir -p "${dest%/*}"
+    cp "$BASE/$path" "$dest"
+  done < "$LIST"
   sh "${0%/*}/stage-aac-profiles.sh" "$BASE/vendor" "$3/system/vendor"
 fi

@@ -29,10 +29,12 @@ while [ "$(getprop sys.boot_completed)" != 1 ]; do
 done
 manager="$(cat "$MODDIR/root-manager" 2>/dev/null)"
 check_file() {
-    [ -f "$1" ] && [ -f "$2" ] && cmp -s "$1" "$2" || fail "Missing or mismatched file: $2"
+    [ -f "$1" ] || fail "Missing staged file: $1"
+    [ -f "$2" ] || fail "Mounted file missing: $2"
+    cmp -s "$1" "$2" || fail "Mounted file differs from module: $2"
 }
-[ -s "$MODDIR/blob-allowed-hashes.txt" ] || fail "Native file list missing"
-while read -r path expected accepted; do
+[ -s "$MODDIR/payload-sha256.txt" ] || fail "Native file list missing"
+while read -r path expected; do
     [ -n "$path" ] || continue
     staged="$MODDIR/system/$path"
     if [ "$manager" = magisk ]; then
@@ -40,7 +42,7 @@ while read -r path expected accepted; do
     fi
     [ "$(sha256sum "$staged" 2>/dev/null | cut -d ' ' -f1)" = "$expected" ] || fail "Staged checksum mismatch: $path"
     check_file "$staged" "/$path"
-done < "$MODDIR/blob-allowed-hashes.txt"
+done < "$MODDIR/payload-sha256.txt"
 [ -s "$MODDIR/rom-required-files.txt" ] || fail "ROM dependency list missing"
 while IFS= read -r path; do
     [ -n "$path" ] || continue

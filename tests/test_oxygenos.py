@@ -18,23 +18,25 @@ class OxygenosTests(unittest.TestCase):
         for row in rows:
             digest = row.get("sha256")
             if "generated_config" in row:
-                digest = build.sha((build.ROOT/row["generated_config"]).read_bytes())
-            for stage in row.get("patches",[]):
-                meta = build.read_json(build.ROOT/stage["path"])
-                self.assertEqual(meta["input_sha256"],digest,row["destination"])
+                digest = build.sha((build.ROOT / row["generated_config"]).read_bytes())
+            for stage in row.get("patches", []):
+                meta = build.read_json(build.ROOT / stage["path"])
+                self.assertEqual(meta["input_sha256"], digest, row["destination"])
                 digest = meta["output_sha256"]
-            self.assertEqual(row["output_sha256"],digest,row["destination"])
-        files = {r["destination"]:r["output_sha256"] for r in rows}
-        self.assertEqual(len(stock_rows()),81)
-        for line in (build.ROOT/"module/blob-allowed-hashes.txt").read_text().splitlines():
-            path,digest,*_ = line.split()
-            self.assertEqual(files["system/"+path],digest)
+            self.assertEqual(row["output_sha256"], digest, row["destination"])
+        files = {r["destination"]: r["output_sha256"] for r in rows}
+        self.assertEqual(len(stock_rows()), 81)
+        for line in (build.ROOT / "module/payload-sha256.txt").read_text().splitlines():
+            path, digest, *_ = line.split()
+            self.assertEqual(files["system/" + path], digest)
 
     def test_outdoor_brightness_is_window_local_and_reversible(self):
         cfg = APKS["system/product/priv-app/OnePlusCamera/OnePlusCamera.apk"]
         spec = cfg["patches"]["classes.dex"]
         meta = build.read_json(build.ROOT / spec["port"])
-        entries = [e for e in meta["files"] if e["path"] == "com/oneplus/camera/CameraActivity.smali"]
+        entries = [
+            e for e in meta["files"] if e["path"] == "com/oneplus/camera/CameraActivity.smali"
+        ]
         self.assertEqual(len(entries), 2)
         self.assertEqual(entries[0]["output_sha256"], entries[1]["input_sha256"])
         self.assertEqual(meta["output_sha256"], cfg["entries"]["classes.dex"])
@@ -65,116 +67,138 @@ class OxygenosTests(unittest.TestCase):
             self.assertEqual(diff.count("if-eqz v3, :port_settings_unavailable_" + name), 2)
             self.assertIn("+:port_settings_unavailable_" + name, diff.replace("+    :", "+:"))
         self.assertNotIn("WRITE_SETTINGS", (build.ROOT / "module/sepolicy.rule").read_text())
-        self.assertNotIn("WRITE_SETTINGS", (build.ROOT / "patches/oxygenos/config/com.oneplus.camera.service.xml").read_text())
+        self.assertNotIn(
+            "WRITE_SETTINGS",
+            (build.ROOT / "patches/oxygenos/config/com.oneplus.camera.service.xml").read_text(),
+        )
 
     def test_self_contained_aps_payload(self):
         packaged = {r["destination"] for r in SPEC["files"]}
-        paths = (build.ROOT/"module/sphal-paths.txt").read_text().splitlines()
-        rom_only = {
-            "/vendor/lib64/vendor.qti.hardware.camera.postproc@1.0.so",
-            "/vendor/lib64/vendor.qti.hardware.camera.postproc@1.0-service-impl.so",
-        }
-        required = (build.ROOT/"module/rom-required-files.txt").read_text().splitlines()
-        self.assertEqual(len(required), 29)
+        paths = (build.ROOT / "module/sphal-paths.txt").read_text().splitlines()
+        required = (build.ROOT / "module/rom-required-files.txt").read_text().splitlines()
+        self.assertEqual(len(required), 31)
         self.assertEqual(len(required), len(set(required)))
         self.assertTrue(all(not any(c.isspace() for c in p) for p in required))
-        self.assertTrue(all("system/"+p not in packaged for p in required))
-        self.assertEqual({p for p in paths if "system"+p not in packaged}, rom_only | {"/"+p for p in required if "/"+p in paths})
+        self.assertTrue(all("system/" + p not in packaged for p in required))
+        self.assertEqual(
+            {p for p in paths if "system" + p not in packaged},
+            {"/" + p for p in required if "/" + p in paths},
+        )
         self.assertIn("/vendor/lib64/camera/CFR_para2_OnePlus_EF017_UW_snapshot.bin", paths)
-        for name in ("libarcsoft_dualcam_refocus_preview.so",
-                     "libarcsoft_hdrplus_hvx_stub.so",
-                     "libarcsoft_high_dynamic_range_v4.so",
-                     "libarcsoft_hta.so"):
-            row = next(r for r in SPEC["files"] if r["destination"] == "system/vendor/lib64/"+name)
+        for name in (
+            "libarcsoft_dualcam_refocus_preview.so",
+            "libarcsoft_hdrplus_hvx_stub.so",
+            "libarcsoft_high_dynamic_range_v4.so",
+            "libarcsoft_hta.so",
+        ):
+            row = next(
+                r for r in SPEC["files"] if r["destination"] == "system/vendor/lib64/" + name
+            )
             self.assertEqual(len(row["patches"]), 1)
-            patch = build.read_json(build.ROOT/row["patches"][0]["path"])
+            patch = build.read_json(build.ROOT / row["patches"][0]["path"])
             self.assertEqual(len(patch["edits"]), 5)
-            self.assertTrue(all(length == 2 and replacement == "0100"
-                                for _, length, replacement in patch["edits"]))
-        self.assertFalse(any(p.startswith("system/framework/") or
-                             p.startswith("system/bin/") for p in packaged))
+            self.assertTrue(
+                all(
+                    length == 2 and replacement == "0100"
+                    for _, length, replacement in patch["edits"]
+                )
+            )
+        self.assertFalse(
+            any(p.startswith("system/framework/") or p.startswith("system/bin/") for p in packaged)
+        )
 
     def test_delta_copy_fill_literal_and_rejection(self):
-        a,b=b"abcdef",b"defZZQab"
-        spec={"input_sha256":hashlib.sha256(a).hexdigest(),
-              "output_sha256":hashlib.sha256(b).hexdigest(),"output_size":len(b),
-              "operations":[["copy",3,3],["fill",90,2],["literal","51"],["copy",0,2]]}
-        self.assertEqual(apply_delta(a,spec),b)
-        with self.assertRaisesRegex(ValueError,"preimage"):
-            apply_delta(b,spec)
-        for op in (["copy",-1,3],["fill",0,100],["invalid",0,1]):
+        a, b = b"abcdef", b"defZZQab"
+        spec = {
+            "input_sha256": hashlib.sha256(a).hexdigest(),
+            "output_sha256": hashlib.sha256(b).hexdigest(),
+            "output_size": len(b),
+            "operations": [["copy", 3, 3], ["fill", 90, 2], ["literal", "51"], ["copy", 0, 2]],
+        }
+        self.assertEqual(apply_delta(a, spec), b)
+        with self.assertRaisesRegex(ValueError, "preimage"):
+            apply_delta(b, spec)
+        for op in (["copy", -1, 3], ["fill", 0, 100], ["invalid", 0, 1]):
             with self.assertRaises(ValueError):
-                apply_delta(a,{**spec,"operations":[op]})
-        with self.assertRaisesRegex(ValueError,"output mismatch"):
-            apply_delta(a,{**spec,"output_sha256":"0"*64})
+                apply_delta(a, {**spec, "operations": [op]})
+        with self.assertRaisesRegex(ValueError, "output mismatch"):
+            apply_delta(a, {**spec, "output_sha256": "0" * 64})
 
     def test_out_of_bounds_http_read(self):
-        reader=HttpRange("https://example.invalid",100)
-        for start,count in ((-1,1),(90,11),(0,0)):
+        reader = HttpRange("https://example.invalid", 100)
+        for start, count in ((-1, 1), (90, 11), (0, 0)):
             with self.assertRaises(ValueError):
-                reader.get(start,count)
+                reader.get(start, count)
 
     def test_stock_apk_patches(self):
-        for dest,cfg in APKS.items():
+        for dest, cfg in APKS.items():
             post_patch = cfg.get("manifest_post_patch")
-            self.assertEqual(bool(post_patch), Path(dest).stem in {"OnePlusCamera", "OnePlusCameraPicProcService"})
+            self.assertEqual(
+                bool(post_patch),
+                Path(dest).stem in {"OnePlusCamera", "OnePlusCameraPicProcService"},
+            )
             expected = dict(cfg["entries"])
             if post_patch:
-                post = build.read_json(build.ROOT/post_patch)
-                self.assertEqual(post["output_sha256"],expected["AndroidManifest.xml"])
+                post = build.read_json(build.ROOT / post_patch)
+                self.assertEqual(post["output_sha256"], expected["AndroidManifest.xml"])
                 expected["AndroidManifest.xml"] = post["input_sha256"]
-            for name,stage in cfg["patches"].items():
+            for name, stage in cfg["patches"].items():
                 if stage["kind"] == "stock-dex":
-                    bridge = build.read_json(build.ROOT/stage["bridge"])
-                    port = build.read_json(build.ROOT/stage["port"])
-                    self.assertEqual(bridge["intermediate_reference_sha256"],port["input_sha256"])
-                    self.assertEqual(port["output_sha256"],expected[name])
-                    self.assertEqual(port["output_sha256"],port["reference_sha256"])
+                    bridge = build.read_json(build.ROOT / stage["bridge"])
+                    port = build.read_json(build.ROOT / stage["port"])
+                    self.assertEqual(bridge["intermediate_reference_sha256"], port["input_sha256"])
+                    self.assertEqual(port["output_sha256"], expected[name])
+                    self.assertEqual(port["output_sha256"], port["reference_sha256"])
                     for edit in bridge["files"] + port["files"]:
-                        self.assertTrue((build.ROOT/edit["patch"]).read_text(encoding="utf8").startswith(
-                            "--- a/"+edit["path"]+"\n+++ b/"+edit["path"]+"\n"))
+                        self.assertTrue(
+                            (build.ROOT / edit["patch"])
+                            .read_text(encoding="utf8")
+                            .startswith("--- a/" + edit["path"] + "\n+++ b/" + edit["path"] + "\n")
+                        )
                 else:
-                    meta = build.read_json(build.ROOT/stage["path"])
-                    self.assertEqual(meta["output_sha256"],expected[name])
+                    meta = build.read_json(build.ROOT / stage["path"])
+                    self.assertEqual(meta["output_sha256"], expected[name])
 
     def test_local_zip_read_and_reject_bad_inputs(self):
         # Minimal manifest with a 4 KiB block size and one stored operation.
         manifest = b"\x18\x80\x20"
-        payload = struct.pack(">4sQQI",b"CrAU",2,len(manifest),0) + manifest + b"data"
+        payload = struct.pack(">4sQQI", b"CrAU", 2, len(manifest), 0) + manifest + b"data"
         with tempfile.TemporaryDirectory() as d:
-            path = Path(d)/"ota.zip"
-            with zipfile.ZipFile(path,"w") as z:
-                z.writestr("payload.bin",payload)
+            path = Path(d) / "ota.zip"
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("payload.bin", payload)
             size = path.stat().st_size
-            with self.assertRaisesRegex(ValueError,"ZIP size"):
-                LocalRange(path,size-1)
-            with LocalRange(path,size) as source:
-                with self.assertRaisesRegex(ValueError,"Unexpected OTA manifest"):
-                    OTA(Path(d),source)
-                with patch.dict(SPEC,manifest_sha256=build.sha(manifest)):
-                    ota = OTA(Path(d),source)
-                self.assertEqual(ota.block,4096)
+            with self.assertRaisesRegex(ValueError, "ZIP size"):
+                LocalRange(path, size - 1)
+            with LocalRange(path, size) as source:
+                with self.assertRaisesRegex(ValueError, "Unexpected OTA manifest"):
+                    OTA(Path(d), source)
+                with patch.dict(SPEC, manifest_sha256=build.sha(manifest)):
+                    ota = OTA(Path(d), source)
+                self.assertEqual(ota.block, 4096)
                 partition = object.__new__(Partition)
                 partition.ota = ota
-                self.assertEqual(partition.raw({2:0,3:4,8:hashlib.sha256(b"data").digest()}),b"data")
-                with self.assertRaisesRegex(ValueError,"operation checksum"):
-                    partition.raw({2:0,3:4,8:bytes(32)})
-                with self.assertRaisesRegex(ValueError,"outside payload"):
-                    partition.raw({2:0,3:5,8:bytes(32)})
+                self.assertEqual(
+                    partition.raw({2: 0, 3: 4, 8: hashlib.sha256(b"data").digest()}), b"data"
+                )
+                with self.assertRaisesRegex(ValueError, "operation checksum"):
+                    partition.raw({2: 0, 3: 4, 8: bytes(32)})
+                with self.assertRaisesRegex(ValueError, "outside payload"):
+                    partition.raw({2: 0, 3: 5, 8: bytes(32)})
 
     def test_stock_support_and_archive_invariants(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            staging = root/"module"
-            shutil.copytree(build.ROOT/"module", staging)
-            (staging/"blob-allowed-hashes.txt").write_text("", encoding="utf8")
-            checks = (staging/"boot-status.sh").read_text(encoding="utf8")
+            staging = root / "module"
+            shutil.copytree(build.ROOT / "module", staging)
+            (staging / "payload-sha256.txt").write_text("", encoding="utf8")
+            checks = (staging / "boot-status.sh").read_text(encoding="utf8")
             self.assertIn("etc/sysconfig/opcamera-hiddenapi.xml", checks)
             self.assertNotIn("opcamera-library.xml", checks)
             self.assertNotIn("opcamera-fwk.jar", checks)
-            unexpected = staging/"system/framework/opcamera-fwk.jar"
-            build.write(unexpected,b"unexpected")
-            with self.assertRaisesRegex(ValueError,"Unexpected framework payload"):
-                build.package(staging,root/"bad.zip")
+            unexpected = staging / "system/framework/opcamera-fwk.jar"
+            build.write(unexpected, b"unexpected")
+            with self.assertRaisesRegex(ValueError, "Unexpected framework payload"):
+                build.package(staging, root / "bad.zip")
             unexpected.unlink()
-            build.package(staging,root/"stock.zip")
+            build.package(staging, root / "stock.zip")
