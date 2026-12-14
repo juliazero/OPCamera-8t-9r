@@ -71,7 +71,7 @@ Disable the module and reboot to restore the ROM's original camera components.
 ## Building from source
 
 The GitHub Actions **Build OPCamera** workflow builds the module for pull requests and manual runs.
-To build locally using the same method, install Python 3.12+ and Java 25 on Windows
+To build locally using the same method, install Python 3.12+ and Java 25 on Linux or Windows
 and run:
 
 ```sh

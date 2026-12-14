@@ -19,3 +19,7 @@ Run `python -m scripts.build_local --online` to populate caches or
 `python -m scripts.build_local` to build offline from verified cached inputs.
 Optional profile fields: `jdk`, `jadx`, `sdk`, `ndk`, `erofs`, `stock`, `cache`.
 Use `--output` to select an unused ZIP path. Do not overwrite a published asset.
+
+GitHub Actions uses Ubuntu 26.04 with Java 25 and the pinned Android NDK
+r29. Local Windows builds remain supported. Native output hashes are
+checked against the same reference on either host.
