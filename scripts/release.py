@@ -15,7 +15,9 @@ MODULE_PROP = ROOT / "module" / "module.prop"
 CHANGELOG = MODULE_PROP.with_name("CHANGELOG.md")
 UPDATE_FEED = MODULE_PROP.with_name("update.json")
 VERSION_PATTERN = r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
-UPDATE_URL = re.compile(r"https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/main/module/update\.json", re.ASCII)
+UPDATE_URL = re.compile(
+    r"https://raw\.githubusercontent\.com/([\w.-]+/[\w.-]+)/main/module/update\.json", re.ASCII
+)
 UNRELEASED = re.compile(r"^## Unreleased[ \t]*$", re.MULTILINE)
 RELEASE_CERT = "2a76a64abdf94dee86ad94d2497643b19d68aba590f2a3ae333ec95f744d206d"
 
@@ -28,7 +30,9 @@ def version_parts(version):
 
 
 def properties(text):
-    return dict(line.split("=", 1) for line in text.splitlines() if "=" in line and not line.startswith("#"))
+    return dict(
+        line.split("=", 1) for line in text.splitlines() if "=" in line and not line.startswith("#")
+    )
 
 
 def version_code(value):
@@ -55,12 +59,15 @@ def release_version(current, code, mode, custom, previous):
     parts = version_parts(current)
     if mode == "custom":
         if version_parts(custom) <= parts:
-            raise ValueError("The custom version must be higher than module.prop. Use current for an edited version.")
+            raise ValueError(
+                "The custom version must be higher than module.prop. Use current for an edited version."
+            )
         version = custom
     elif mode == "current":
         version = current
     else:
-        major, minor, patch = parts
+        # A source rollback must not reuse an already published version.
+        major, minor, patch = max(parts, version_parts(previous[0])) if previous else parts
         version = {
             "patch": f"{major}.{minor}.{patch + 1}",
             "minor": f"{major}.{minor + 1}.0",
@@ -69,7 +76,9 @@ def release_version(current, code, mode, custom, previous):
     if previous is not None:
         previous_version, previous_code = previous
         if version_parts(version) <= version_parts(previous_version):
-            raise ValueError(f"Release v{previous_version} already exists. Choose a higher version.")
+            raise ValueError(
+                f"Release v{previous_version} already exists. Choose a higher version."
+            )
     else:
         previous_code = 0
     if mode != "current":
@@ -86,7 +95,9 @@ def latest_tag_version():
         return None
     latest = max(versions, key=version_parts)
     text = subprocess.check_output(
-        ["git", "show", f"v{latest}:module/module.prop"], cwd=ROOT, encoding="utf8",
+        ["git", "show", f"v{latest}:module/module.prop"],
+        cwd=ROOT,
+        encoding="utf8",
     )
     return latest, version_code(properties(text)["versionCode"])
 
@@ -94,14 +105,18 @@ def latest_tag_version():
 def resolve(mode, custom):
     meta = read_metadata()
     version, code = release_version(
-        meta["version"], version_code(meta["versionCode"]), mode, custom, latest_tag_version(),
+        meta["version"],
+        version_code(meta["versionCode"]),
+        mode,
+        custom,
+        latest_tag_version(),
     )
     # Keep the native root-manager banner in sync, including manually edited versions.
     lines = MODULE_PROP.read_text(encoding="utf8").splitlines()
     values = {"version": version, "versionCode": str(code), "name": f"OPCamera v{version}"}
     for name, value in values.items():
         lines = [f"{name}={value}" if line.startswith(f"{name}=") else line for line in lines]
-    MODULE_PROP.write_text("\n".join(lines)+"\n", encoding="utf8", newline="\n")
+    MODULE_PROP.write_text("\n".join(lines) + "\n", encoding="utf8", newline="\n")
     return version, code
 
 
@@ -116,7 +131,7 @@ def release_notes(changelog, version):
     heading = re.search(rf"^## {re.escape(version)}(?:[ \t]+[^\r\n]*)?$", changelog, re.MULTILINE)
     if heading is None:
         return ""
-    return re.split(r"^## ", changelog[heading.end():], maxsplit=1, flags=re.MULTILINE)[0].strip()
+    return re.split(r"^## ", changelog[heading.end() :], maxsplit=1, flags=re.MULTILINE)[0].strip()
 
 
 def format_release_notes(changes):
@@ -126,10 +141,20 @@ def format_release_notes(changes):
 
 
 def check_key(key, password):
-    cert = subprocess.check_output([
-        "keytool", "-exportcert", "-alias", "opcamera", "-storetype", "PKCS12",
-        "-keystore", str(key), "-storepass:file", str(password),
-    ])
+    cert = subprocess.check_output(
+        [
+            "keytool",
+            "-exportcert",
+            "-alias",
+            "opcamera",
+            "-storetype",
+            "PKCS12",
+            "-keystore",
+            str(key),
+            "-storepass:file",
+            str(password),
+        ]
+    )
     if hashlib.sha256(cert).hexdigest() != RELEASE_CERT:
         raise ValueError("The key does not match the published OPCamera signing certificate.")
 
@@ -149,7 +174,7 @@ def update_data(meta):
 
 
 def write_update(path, data):
-    path.write_text(json.dumps(data, indent=2)+"\n", encoding="utf8", newline="\n")
+    path.write_text(json.dumps(data, indent=2) + "\n", encoding="utf8", newline="\n")
 
 
 def make_assets(directory):
@@ -177,7 +202,9 @@ def sync_feed(tag):
     version = tag[1:]
     version_parts(version)
     text = subprocess.check_output(
-        ["git", "show", f"refs/tags/{tag}:module/module.prop"], cwd=ROOT, encoding="utf8",
+        ["git", "show", f"refs/tags/{tag}:module/module.prop"],
+        cwd=ROOT,
+        encoding="utf8",
     )
     meta = properties(text)
     if meta["version"] != version:
@@ -195,7 +222,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     prepare = commands.add_parser("prepare")
-    prepare.add_argument("--bump", choices=["current", "patch", "minor", "major", "custom"], required=True)
+    prepare.add_argument(
+        "--bump", choices=["current", "patch", "minor", "major", "custom"], required=True
+    )
     prepare.add_argument("--version", default="")
     assets = commands.add_parser("assets")
     assets.add_argument("directory", type=Path)
@@ -224,5 +253,11 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, KeyError, OSError, subprocess.CalledProcessError, zipfile.BadZipFile) as exc:
+    except (
+        ValueError,
+        KeyError,
+        OSError,
+        subprocess.CalledProcessError,
+        zipfile.BadZipFile,
+    ) as exc:
         raise SystemExit(str(exc)) from None

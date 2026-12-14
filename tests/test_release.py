@@ -20,9 +20,15 @@ class ReleaseTests(unittest.TestCase):
         )
         for mode, custom, expected in cases:
             with self.subTest(mode=mode):
-                self.assertEqual(release.release_version("1.0.2", 112, mode, custom, previous), expected)
-        self.assertEqual(release.release_version("1.2.0", 125, "current", "", previous), ("1.2.0", 125))
-        self.assertEqual(release.release_version("1.2.0", 110, "patch", "", previous), ("1.2.1", 113))
+                self.assertEqual(
+                    release.release_version("1.0.2", 112, mode, custom, previous), expected
+                )
+        self.assertEqual(
+            release.release_version("1.2.0", 125, "current", "", previous), ("1.2.0", 125)
+        )
+        self.assertEqual(
+            release.release_version("1.2.0", 110, "patch", "", previous), ("1.2.1", 113)
+        )
         for args in (
             ("1.0.2", 112, "current", "", previous),
             ("1.0.3", 112, "current", "", previous),
@@ -33,15 +39,34 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 release.release_version(*args)
 
+    def test_bump_after_source_rollback(self):
+        previous = ("1.1.10", 127)
+        for mode, expected in (("patch", "1.1.11"), ("minor", "1.2.0"), ("major", "2.0.0")):
+            self.assertEqual(
+                release.release_version("1.1.7", 124, mode, "", previous), (expected, 128)
+            )
+        with self.assertRaises(ValueError):
+            release.release_version("1.1.7", 124, "custom", "1.1.9", previous)
+
     def test_native_header_tracks_release_version(self):
         for mode, expected in (("current", "1.1.6"), ("patch", "1.1.7")):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as tmp:
-                metadata = Path(tmp)/"module.prop"
-                metadata.write_text("id=opcamera_8t_9r\nname=OPCamera v1.0.0\nversion=1.1.6\nversionCode=123\n", encoding="utf8")
-                with patch.object(release, "MODULE_PROP", metadata), patch.object(release, "read_metadata", side_effect=lambda: release.properties(metadata.read_text(encoding="utf8"))), patch.object(release, "latest_tag_version", return_value=None):
+                metadata = Path(tmp) / "module.prop"
+                metadata.write_text(
+                    "id=opcamera_8t_9r\nname=OPCamera v1.0.0\nversion=1.1.6\nversionCode=123\n",
+                    encoding="utf8",
+                )
+                with patch.object(release, "MODULE_PROP", metadata), patch.object(
+                    release,
+                    "read_metadata",
+                    side_effect=lambda: release.properties(metadata.read_text(encoding="utf8")),
+                ), patch.object(release, "latest_tag_version", return_value=None):
                     version, _ = release.resolve(mode, "")
                 self.assertEqual(version, expected)
-                self.assertEqual(release.properties(metadata.read_text(encoding="utf8"))["name"], f"OPCamera v{expected}")
+                self.assertEqual(
+                    release.properties(metadata.read_text(encoding="utf8"))["name"],
+                    f"OPCamera v{expected}",
+                )
 
     def test_artifact_metadata(self):
         meta = release.read_metadata()
@@ -55,10 +80,18 @@ class ReleaseTests(unittest.TestCase):
                 archive.writestr("module.prop", release.MODULE_PROP.read_bytes())
                 archive.writestr("CHANGELOG.md", changelog)
             release.make_assets(folder)
-            self.assertEqual(json.loads((folder / "update.json").read_text(encoding="utf8")), release.update_data(meta))
+            self.assertEqual(
+                json.loads((folder / "update.json").read_text(encoding="utf8")),
+                release.update_data(meta),
+            )
             self.assertEqual((folder / "CHANGELOG.md").read_text(encoding="utf8"), changelog)
-            self.assertEqual((folder / "release-notes.md").read_text(encoding="utf8"), "## Changelog\n\n- Current change\n\n[Installation instructions](https://github.com/juliazero/OPCamera-8t-9r/blob/main/README.md#installation)\n")
-            with patch.object(release, "read_metadata", return_value={**meta, "versionCode": "2147483647"}):
+            self.assertEqual(
+                (folder / "release-notes.md").read_text(encoding="utf8"),
+                "## Changelog\n\n- Current change\n\n[Installation instructions](https://github.com/juliazero/OPCamera-8t-9r/blob/main/README.md#installation)\n",
+            )
+            with patch.object(
+                release, "read_metadata", return_value={**meta, "versionCode": "2147483647"}
+            ):
                 with self.assertRaisesRegex(ValueError, "differs"):
                     release.make_assets(folder)
 
@@ -82,13 +115,19 @@ class ReleaseTests(unittest.TestCase):
             feed = Path(tmp) / "current.json"
             release.write_update(feed, previous)
             setting = f'version=1.0.3\nversionCode=113\nupdateJson={meta["updateJson"]}\n'
-            with patch.object(release, "UPDATE_FEED", feed), patch.object(release.subprocess, "check_output", return_value=setting) as git:
+            with patch.object(release, "UPDATE_FEED", feed), patch.object(
+                release.subprocess, "check_output", return_value=setting
+            ) as git:
                 with self.assertRaisesRegex(ValueError, "differs"):
                     release.sync_feed("v1.0.4")
                 self.assertEqual(json.loads(feed.read_text()), previous)
                 release.sync_feed("v1.0.3")
                 release.sync_feed("v1.0.3")
-                git.assert_called_with(["git", "show", "refs/tags/v1.0.3:module/module.prop"], cwd=release.ROOT, encoding="utf8")
+                git.assert_called_with(
+                    ["git", "show", "refs/tags/v1.0.3:module/module.prop"],
+                    cwd=release.ROOT,
+                    encoding="utf8",
+                )
                 self.assertEqual(json.loads(feed.read_text()), published)
                 git.return_value = setting.replace("1.0.3", "1.0.2").replace("113", "112")
                 with self.assertRaisesRegex(ValueError, "must be newer"):
