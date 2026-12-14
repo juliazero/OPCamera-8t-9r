@@ -1,5 +1,9 @@
 # Build validation
 
+## Historical source-build verification
+
+The records below describe earlier builds, not the current hardware test matrix. See the README for current compatibility.
+
 Reference: OPCamera 1.0.2 (versionCode 112). The source-only project was
 tested locally on Windows 11 x64, Python 3.12.10, Temurin 25.0.3,
 JADX 1.5.7, Android SDK Build Tools 36.0.0 and EROFS tools 1.9.4.

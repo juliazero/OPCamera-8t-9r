@@ -7,7 +7,9 @@ test certificate. Source validation continues to run on pushes and pull requests
 To prepare an official release, open **Actions -> Prepare OPCamera release ->
 Run workflow** on `main`. Choose `patch` (suggested), `minor`, `major`, or
 `custom` with a value such as `1.1.0`. A bump increases `versionCode`
-automatically. If you edit `version` and `versionCode` in
+automatically, using the higher of the source version and the newest release
+tag as the bump base. A source rollback does not roll back the published
+update feed. If you edit `version` and `versionCode` in
 `module/module.prop` yourself, choose `current`.
 
 The workflow builds with the release signing key from the `release`
@@ -29,3 +31,10 @@ The release commit contains `module.prop`, `CHANGELOG.md` and
 `module/update.json`. Both main and the release tag reference that exact
 commit. Magisk, APatch and KernelSU use the feed on main; no separate
 post-publication feed commit is needed.
+
+## Release notes
+
+Keep the `Unreleased` section of `module/CHANGELOG.md` aligned with the
+actual changes. Link the relevant commits using their short hashes as
+Markdown link text and full commit URLs as targets. The release builder
+uses this section and automatically appends the installation link.

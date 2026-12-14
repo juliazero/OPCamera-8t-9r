@@ -45,7 +45,7 @@ ROM-bundled camera components are replaced systemlessly where supported.
 For updates, install the new ZIP over the existing module and reboot.
 Reinstall the module after a ROM update to refresh its ROM-derived configuration.
 
-The installer automatically migrates the old `opcamera_derp17_allinone` module.
+The installer automatically migrates older versions of the module.
 
 ### Module status
 
@@ -55,7 +55,7 @@ The installer automatically migrates the old `opcamera_derp17_allinone` module.
 | [✓] Working | Startup readiness checks passed. |
 | [✗] Not working | An issue was detected. See `status.log`. |
 
-The checks do not open the camera or take a picture.
+The installer verifies the extracted package. Startup checks verify mounted files and camera service readiness, not actual photo capture. ROM dependencies are checked for presence, not fixed hashes.
 
 ## Troubleshooting
 
@@ -82,4 +82,6 @@ The builder fetches the required files from the official OxygenOS 14 (KB2003_14.
 The resulting module ZIP is saved in `dist/`. Use the same signing key
 for updates; CI test builds are not signed with the release key.
 
-[Technical documentation](docs/OXYGENOS-MIGRATION.md) | [Release process](docs/RELEASING.md)
+For a signed local build with an existing key, see [local build configuration](docs/BUILDING.md).
+
+[Technical documentation](docs/OXYGENOS-MIGRATION.md) | [Release process](docs/RELEASING.md) | [Module architecture](docs/MODULE.md)

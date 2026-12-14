@@ -16,7 +16,7 @@ allowlist.
 The builder applies the existing one-byte PDC patch to the official
 `libAlgoProcess.so`, uses the stock `libstblur_capture_api.so` as extracted,
 and changes the stock C++ runtime SONAME to `libstdc++_vendor.so`.
-The installer accepts the previous stable native hashes for upgrades.
+The installer verifies the current package against its own manifest. ROM-provided dependencies are checked for presence; historical native hashes are not accepted as replacement preimages.
 These inputs and patches are listed in `oxygenos-sources.json`.
 
 The equivalent OxygenOS test payload passed APatch startup checks on a

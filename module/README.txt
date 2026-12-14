@@ -19,7 +19,7 @@ Installation
 5. Check the module status, then open Camera.
 
 For updates, install the new ZIP over the existing module and reboot.
-The installer automatically migrates the old `opcamera_derp17_allinone` module.
+The installer automatically migrates older versions of the module.
 
 Module status
 -------------
@@ -27,7 +27,7 @@ Module status
 [✓] Working - startup readiness checks passed.
 [✗] Not working - check status.log in the module directory.
 
-Checks cover native files, OEM support files, effective APKs, SELinux and camera service availability. The checks do not open the camera or take a picture.
+Installation checks package integrity. Startup checks cover native files, OEM support files, effective APKs, SELinux and camera service availability. The checks do not open the camera or take a picture.
 
 Compatibility
 -------------
@@ -39,7 +39,7 @@ OnePlus 9R and VFS still require hardware validation.
 ROM-bundled camera components are replaced systemlessly where supported.
 Disable the module and reboot to restore the ROM's original camera components.
 ROM signature conflicts may require manual resolution.
-ROM-supplied dependencies are checked for presence, not ROM-specific hashes. The original APS SELinux compatibility setup is retained.
+ROM-supplied dependencies are checked for presence, not ROM-specific hashes. Required APS dependencies are staged from the installed ROM and labeled before mounting.
 
 Full instructions:
 https://github.com/juliazero/OPCamera-8t-9r/blob/main/README.md#installation
