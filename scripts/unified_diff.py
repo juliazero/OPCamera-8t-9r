@@ -3,6 +3,7 @@
 No fuzzy matching, offset search, new/deleted paths or external programs.
 The caller also verifies the complete input and output file SHA-256.
 """
+
 import re
 
 HUNK = re.compile(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(?: .*)?\n")

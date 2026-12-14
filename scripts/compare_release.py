@@ -1,4 +1,5 @@
 """Compare two module ZIPs without requiring the same APK signing key."""
+
 import argparse
 import hashlib
 import io
@@ -76,8 +77,10 @@ def main():
     except (OSError, ValueError, zipfile.BadZipFile) as exc:
         print("Comparison failed:", exc, file=sys.stderr)
         return 1
-    print(f"PASS: {apks} APKs, {apk_entries} identical APK entries, "
-          f"{other} identical non-APK payloads; both checksum manifests valid.")
+    print(
+        f"PASS: {apks} APKs, {apk_entries} identical APK entries, "
+        f"{other} identical non-APK payloads; both checksum manifests valid."
+    )
     print("APK signatures are not compared; verify them separately with apksigner.")
     return 0
 

@@ -3,6 +3,7 @@
 The profile is local only. It must not contain key bytes or passwords.
 Run from the repository root: python -m scripts.build_local
 """
+
 import argparse
 from datetime import datetime
 import json
@@ -16,8 +17,12 @@ OPTIONS = {
     "signing_key": "--signing-key",
     "signing_password_file": "--signing-password-file",
     "signing_alias": "--signing-alias",
-    "jdk": "--jdk", "jadx": "--jadx", "sdk": "--sdk",
-    "ndk": "--ndk", "erofs": "--erofs", "stock": "--stock",
+    "jdk": "--jdk",
+    "jadx": "--jadx",
+    "sdk": "--sdk",
+    "ndk": "--ndk",
+    "erofs": "--erofs",
+    "stock": "--stock",
     "cache": "--cache",
 }
 
@@ -28,12 +33,19 @@ def command(profile, output, online=False):
     if any(not isinstance(value, str) or not value.strip() for value in profile.values()):
         raise ValueError("Local profile values must be nonempty strings")
     if not profile.get("signing_key") or not profile.get("signing_password_file"):
-        raise ValueError("Provide the existing key and password-file paths; no automatic test-key fallback")
+        raise ValueError(
+            "Provide the existing key and password-file paths; no automatic test-key fallback"
+        )
     for name in ("signing_key", "signing_password_file"):
         if not (ROOT / profile[name]).is_file():
             raise ValueError("Missing local profile file: " + name)
-    args = [sys.executable, str(ROOT / "build.py"),
-            "--online-zip" if online else "--offline", "--output", str(output)]
+    args = [
+        sys.executable,
+        str(ROOT / "build.py"),
+        "--online-zip" if online else "--offline",
+        "--output",
+        str(output),
+    ]
     for name, flag in OPTIONS.items():
         if name in profile:
             args += [flag, profile[name]]
@@ -44,14 +56,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--profile", type=Path, default=DEFAULT_PROFILE)
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--online", action="store_true", help="Allow official OTA and tool downloads")
+    parser.add_argument(
+        "--online", action="store_true", help="Allow official OTA and tool downloads"
+    )
     args = parser.parse_args()
     try:
         if not args.profile.is_file():
             raise ValueError("Create .keys/local-build.json using the README example first")
         profile = json.loads(args.profile.read_text(encoding="utf-8-sig"))
-        output = args.output or ROOT / "dist" / ("OPCamera-local-8T-9R-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".zip")
-        return subprocess.run(command(profile, output.resolve(), args.online), cwd=ROOT, check=False).returncode
+        output = args.output or ROOT / "dist" / (
+            "OPCamera-local-8T-9R-" + datetime.now().strftime("%Y%m%d-%H%M%S-%f") + ".zip"
+        )
+        return subprocess.run(
+            command(profile, output.resolve(), args.online), cwd=ROOT, check=False
+        ).returncode
     except (ValueError, OSError) as exc:
         print("Local build failed:", exc, file=sys.stderr)
         return 1
