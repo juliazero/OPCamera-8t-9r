@@ -2,11 +2,26 @@
 
 ## Unreleased
 
-- Improved custom ROM compatibility by removing ROM-specific library checksum requirements.
-- Retained module integrity and mount verification, with the original APS SELinux compatibility setup and no additional APS audits.
-- Verified Magic Mount and OverlayFS with APatch and Hybrid Mount on the OnePlus 8T.
-- Fixed Polish camera initialization error text and GitHub issue link.
-- Simplified installation messages and updated documentation.
+- Restore the 1.1.7-based camera compatibility and simplify boot checks. ([edeb255](https://github.com/juliazero/OPCamera-8t-9r/commit/edeb2555e86ae9b67520a14d557128711762e7dc), [a4297b6](https://github.com/juliazero/OPCamera-8t-9r/commit/a4297b622e02dde757e740fb9da865d8f629f581))
+- Fix Polish camera initialization messages and the GitHub issue link. ([a4297b6](https://github.com/juliazero/OPCamera-8t-9r/commit/a4297b622e02dde757e740fb9da865d8f629f581))
+- Fix APS mounting in application namespaces using the installed ROM dependencies, without fixed ROM hashes or additional APS audits. Verify the extracted package and retain effective mount checks. ([dfd9e52](https://github.com/juliazero/OPCamera-8t-9r/commit/dfd9e521b69602efc37061f6bbc31cd0ee3abc7a))
+- Correct update URLs and release version selection after rollback. ([200cbde](https://github.com/juliazero/OPCamera-8t-9r/commit/200cbde136b90712a6c601f83dd750525dfe93b1), [423eff2](https://github.com/juliazero/OPCamera-8t-9r/commit/423eff21d875009ee09b2ba052803f1096b270a4))
+- Standardize Python source formatting. ([a1f87c3](https://github.com/juliazero/OPCamera-8t-9r/commit/a1f87c34f911427f5a24a9e41987c0714e8a2273))
+- Update installation, module architecture and local build documentation. ([1042cef](https://github.com/juliazero/OPCamera-8t-9r/commit/1042ceff8717fa9882273ec88c0fc1a1e9ce5d8b))
+
+## 1.1.10 - 2026-12-13
+
+- Remove redundant APS/SPHAL-specific boot audits while retaining install-time staging, SELinux labeling, bundled payload integrity and general runtime checks.
+
+## 1.1.9 - 2026-12-13
+
+- Fix ROM compatibility by using dependencies from the installed ROM instead of fixed ROM-specific checksums. Retain bundled payload integrity and mount checks.
+
+## 1.1.8 - 2026-12-13
+
+- Simplify the installer header and mounting requirement message. Add clear installation instructions and a link below the release changelog.
+
+- Stage every declared SPHAL dependency, including both ROM postprocessing HIDL libraries, with verified bytes and labels before mounting. Replace late bind repair with a read-only mount audit, preserve ODM labels in Magisk, and report three-state boot readiness using live Binder/HIDL service checks and process mount views, without opening the camera.
 
 ## 1.1.7 — 2026-12-06
 
@@ -57,7 +72,7 @@
 
 ## 1.1.1 — 2026-11-30
 
-- Reuse 29 unchanged camera libraries and tuning files verified against LineageOS, crDroid and the DerpFest donor. Validate original ROM hashes independently of existing module overlays and recheck effective files after reboot. Preserve required SELinux contexts and native compatibility patches.
+- Reuse 29 unchanged camera libraries and tuning files verified against supported custom ROMs. Validate original ROM hashes independently of existing module overlays and recheck effective files after reboot. Preserve required SELinux contexts and native compatibility patches.
 
 - Restore the legacy camera project ID file from the device's actual bootloader project ID when available; verify its effective mount and apply scoped SELinux labeling for DarkSight/HDR project detection.
 - Increase standard ZIP Deflate compression to level 9.
