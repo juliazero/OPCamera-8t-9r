@@ -2,6 +2,12 @@
   "input_sha256": "78aef5f6a0b4f4642be8d8749fdbbf670d2c986ab1daf417010d4ccccff376c0",
   "output_sha256": "ff35cf66093872a80b2796a962aec79c0c41f14688d3e1a9c889c6390ad305da",
   "output_size": 58480,
+  "linux_reference": {
+    "sha256": "135aa17a22af8470e56ef1dcd1da1a01a3739ea8026163c6dc5dfdca3f7931e7",
+    "size": 58328,
+    "reference_comment_extra": "Android (13989888, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)",
+    "reference_build_id_note": "040000001400000003000000474e5500bcaa927a96dd1f6ab997f0fba79aa2d41a0e3325"
+  },
   "ndk_version": "r29",
   "clang_build": "13989888",
   "windows_archive_size": 833850862,

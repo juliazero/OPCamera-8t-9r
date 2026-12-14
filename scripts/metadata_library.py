@@ -193,6 +193,62 @@ def find_ndk(spec, requested=None):
     return root, compiler
 
 
+def canonicalize_output(data, spec):
+    """Restore only the verified Windows reference's ELF metadata on Linux.
+
+    Both NDK r29 outputs have identical program headers, code, runtime data
+    and relocations. The compiler comment and GNU build ID differ. Accept
+    only the pinned whole-file Linux preimage and require the exact original
+    whole-file output, preserving every existing APK entry hash.
+    """
+    digest = hashlib.sha256(data).hexdigest()
+    if len(data) == spec["output_size"] and digest == spec["output_sha256"]:
+        return data
+    linux = spec.get("linux_reference", {})
+    require(
+        len(data) == linux.get("size") and digest == linux.get("sha256"),
+        "AOSP metadata library differs from verified reference: " + digest,
+    )
+    require(data[:6] == b"\x7fELF\x02\x01", "Expected little-endian ELF64 metadata")
+    shoff = struct.unpack_from("<Q", data, 40)[0]
+    entsize, count, string_index = struct.unpack_from("<HHH", data, 58)
+    require(entsize == 64 and 0 < string_index < count, "Unexpected ELF section table")
+    require(shoff + entsize * count == len(data), "Unexpected ELF section table extent")
+    table = bytearray(data[shoff:])
+    sections = [struct.unpack_from("<II4QII2Q", table, i * entsize) for i in range(count)]
+    strings = sections[string_index]
+    names = data[strings[4] : strings[4] + strings[5]]
+    by_name = {names[s[0] :].split(b"\0", 1)[0]: (i, s) for i, s in enumerate(sections)}
+    comment_index, comment = by_name[b".comment"]
+    _, note = by_name[b".note.gnu.build-id"]
+    require(
+        comment[2] == 0x30 and strings[2] == 0 and comment[4] + comment[5] == strings[4]
+        and strings[4] + strings[5] <= shoff and note[4] + note[5] <= comment[4],
+        "Unexpected ELF metadata layout",
+    )
+    reference_note = bytes.fromhex(linux["reference_build_id_note"])
+    require(len(reference_note) == note[5], "Unexpected reference build ID size")
+    old_comment = data[comment[4] : strings[4]]
+    first_end = old_comment.index(b"\0") + 1
+    extra = linux["reference_comment_extra"].encode("ascii") + b"\0"
+    new_comment = old_comment[:first_end] + extra + old_comment[first_end:]
+    result = bytearray(data[: comment[4]])
+    result[note[4] : note[4] + note[5]] = reference_note
+    result.extend(new_comment)
+    string_offset = len(result)
+    result.extend(names)
+    result.extend(b"\0" * (-len(result) % 8))
+    struct.pack_into("<Q", result, 40, len(result))
+    struct.pack_into("<Q", table, comment_index * entsize + 32, len(new_comment))
+    struct.pack_into("<Q", table, string_index * entsize + 24, string_offset)
+    result.extend(table)
+    require(
+        len(result) == spec["output_size"] and hashlib.sha256(result).hexdigest() == spec["output_sha256"],
+        "Canonical metadata ELF differs from verified reference",
+    )
+    return bytes(result)
+
+
 def compile_library(spec, directory, output, ndk=None):
     get_sources(spec, directory)
     root, compiler = find_ndk(spec, ndk)
@@ -224,11 +280,11 @@ def compile_library(spec, directory, output, ndk=None):
         "-o",
         output,
     )
-    require(
-        output.stat().st_size == spec["output_size"]
-        and checked_file(output, spec["output_sha256"]),
-        "AOSP metadata library differs from verified reference",
-    )
+    raw = output.read_bytes()
+    verified = canonicalize_output(raw, spec)
+    if verified != raw:
+        output.write_bytes(verified)
+
 
 
 def rebuild(original, spec, ndk=None):
