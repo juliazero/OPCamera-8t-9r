@@ -2,14 +2,17 @@
 
 ## Unreleased
 
+- Migrate CI and release builds to Ubuntu 26.04. ([95aa81e](https://github.com/juliazero/OPCamera-8t-9r/commit/95aa81e867740a90d83484c8f1148d273d61ed82))
+- Fix Linux metadata library reproducibility while retaining the verified APK contents. ([5ad2939](https://github.com/juliazero/OPCamera-8t-9r/commit/5ad293992ffb6f38ef58d7e4feffb818ed58b879))
+
+## 1.2.0 — 2026-12-14
+
 - Restore the 1.1.7-based camera compatibility and simplify boot checks. ([edeb255](https://github.com/juliazero/OPCamera-8t-9r/commit/edeb2555e86ae9b67520a14d557128711762e7dc), [a4297b6](https://github.com/juliazero/OPCamera-8t-9r/commit/a4297b622e02dde757e740fb9da865d8f629f581))
 - Fix Polish camera initialization messages and the GitHub issue link. ([a4297b6](https://github.com/juliazero/OPCamera-8t-9r/commit/a4297b622e02dde757e740fb9da865d8f629f581))
 - Fix APS mounting in application namespaces using the installed ROM dependencies, without fixed ROM hashes or additional APS audits. Verify the extracted package and retain effective mount checks. ([dfd9e52](https://github.com/juliazero/OPCamera-8t-9r/commit/dfd9e521b69602efc37061f6bbc31cd0ee3abc7a))
 - Correct update URLs and release version selection after rollback. ([200cbde](https://github.com/juliazero/OPCamera-8t-9r/commit/200cbde136b90712a6c601f83dd750525dfe93b1), [423eff2](https://github.com/juliazero/OPCamera-8t-9r/commit/423eff21d875009ee09b2ba052803f1096b270a4))
 - Standardize Python source formatting. ([a1f87c3](https://github.com/juliazero/OPCamera-8t-9r/commit/a1f87c34f911427f5a24a9e41987c0714e8a2273))
 - Update installation, module architecture and local build documentation. ([1042cef](https://github.com/juliazero/OPCamera-8t-9r/commit/1042ceff8717fa9882273ec88c0fc1a1e9ce5d8b))
-- Migrate CI and release builds to Ubuntu 26.04. ([95aa81e](https://github.com/juliazero/OPCamera-8t-9r/commit/95aa81e867740a90d83484c8f1148d273d61ed82))
-- Fix Linux metadata library reproducibility while retaining the verified APK contents. ([5ad2939](https://github.com/juliazero/OPCamera-8t-9r/commit/5ad293992ffb6f38ef58d7e4feffb818ed58b879))
 
 ## 1.1.10 - 2026-12-13
 
