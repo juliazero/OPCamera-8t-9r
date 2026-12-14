@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 — 2026-12-14
 
 - Restore the 1.1.7-based camera compatibility and simplify boot checks. ([edeb255](https://github.com/juliazero/OPCamera-8t-9r/commit/edeb2555e86ae9b67520a14d557128711762e7dc), [a4297b6](https://github.com/juliazero/OPCamera-8t-9r/commit/a4297b622e02dde757e740fb9da865d8f629f581))
 - Fix Polish camera initialization messages and the GitHub issue link. ([a4297b6](https://github.com/juliazero/OPCamera-8t-9r/commit/a4297b622e02dde757e740fb9da865d8f629f581))
