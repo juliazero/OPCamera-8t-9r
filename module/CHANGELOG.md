@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Fix camera handoff between applications by releasing the camera immediately on pause and waiting for system camera availability before reopening the device and starting the preview, replacing the Lens-specific fixed delay.
+
 ## 1.2.1 — 2026-12-17
 
 - Migrate CI and release builds to Ubuntu 26.04. ([95aa81e](https://github.com/juliazero/OPCamera-8t-9r/commit/95aa81e867740a90d83484c8f1148d273d61ed82))

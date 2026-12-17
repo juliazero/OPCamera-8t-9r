@@ -1,7 +1,7 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "ca0f683085558b175c947ca26db005e72b2f73346f8420f445ca6862288489b3",
-  "reference_sha256": "ca0f683085558b175c947ca26db005e72b2f73346f8420f445ca6862288489b3",
+  "output_sha256": "21b0ff98cd645267de5051f39999c825c5e840ac10ace90feac7a9465e6f905c",
+  "reference_sha256": "21b0ff98cd645267de5051f39999c825c5e840ac10ace90feac7a9465e6f905c",
   "files": [
     {
       "path": "com/oneplus/camera/capturemode/AbstractCaptureMode.smali",
@@ -65,9 +65,16 @@
     },
     {
       "path": "com/oneplus/camera/CameraActivity.smali",
+      "patch": "patches/smali/OnePlusCamera/classes/camera-availability-handoff.patch",
       "input_sha256": "b50967069d21a2b0a13b3b6f921aff7345fb194bf3af870ae4c946b7719510da",
-      "output_sha256": "8f4f9894134c46f753f50bd4e2f768d9e38404cfc61d82090ce4fe5b560daa11",
-      "patch": "patches/smali/OnePlusCamera/classes/google-lens-camera-handoff.patch"
+      "output_sha256": "15ed4a068cf1b6b7a87ea6ef6c3ab1941e6244e3df79119ceacf156653add1af"
+    },
+    {
+      "path": "com/oneplus/camera/PortCameraAvailability.smali",
+      "patch": "patches/smali/OnePlusCamera/classes/camera-availability-callback.patch",
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "output_sha256": "4bc9cb96c8be4315b295c300b18652cb7106d1654ccbefebd05b6287cb8a0bca",
+      "new": true
     }
   ]
 }

@@ -25,7 +25,10 @@ def apply_stage(smali, meta, patch_root):
         diff = (ROOT / e["patch"]).resolve()
         if not path.is_relative_to(smali.resolve()) or not diff.is_relative_to(patch_root):
             raise ValueError("Invalid patch path")
-        original = path.read_text(encoding="utf8")
+        is_new = e.get("new", False)
+        if path.exists() == is_new:
+            raise ValueError("Unexpected class presence: " + e["path"])
+        original = "" if is_new else path.read_text(encoding="utf8")
         checked(original.encode(), e["input_sha256"], "Class preimage mismatch: " + e["path"])
         result = unified_diff.apply(original, diff.read_text(encoding="utf8"), e["path"])
         checked(result.encode(), e["output_sha256"], "Class output mismatch: " + e["path"])

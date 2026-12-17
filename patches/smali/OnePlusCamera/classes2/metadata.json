@@ -1,7 +1,7 @@
 {
   "input_sha256": "b72da21821ba36fc5ab30f0d3881f70da10793cec7d6a3df034a2e7de4ad50d8",
-  "output_sha256": "6ef6689eda17f664677dc31fc1bd5e7fdb32884d415d45f5a562a65e0e977896",
-  "reference_sha256": "6ef6689eda17f664677dc31fc1bd5e7fdb32884d415d45f5a562a65e0e977896",
+  "output_sha256": "02a9e437b95654c816d0bd97d595e8207358d91d356e3e1d3fb3f9100bbe128c",
+  "reference_sha256": "02a9e437b95654c816d0bd97d595e8207358d91d356e3e1d3fb3f9100bbe128c",
   "files": [
     {
       "path": "com/oneplus/camera/next/hardware/camera2/Camera2CoreImpl.smali",
@@ -54,7 +54,7 @@
     {
       "path": "com/oneplus/camera/ui/FloatingButtonUI.smali",
       "input_sha256": "1bfde7cd550d9a90c23864a63c17236afdbdf01fd406c34971664193165f0010",
-      "output_sha256": "54e7a75b42b922da342d47b75b109471489a397a8865f64baa5073b5ebc9c67b",
+      "output_sha256": "8624819bf79a86506a2e2f5f196318f2a1653e2af84964a4a11c54513a644ea6",
       "patch": "patches/smali/OnePlusCamera/classes2/google-lens-intent-availability.patch"
     },
     {
