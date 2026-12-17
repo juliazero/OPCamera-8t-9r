@@ -1,7 +1,7 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "630334a81efc0ca2b2d77cb0566ded02b742dae5844684965b21115a87ef8b01",
-  "reference_sha256": "630334a81efc0ca2b2d77cb0566ded02b742dae5844684965b21115a87ef8b01",
+  "output_sha256": "ca0f683085558b175c947ca26db005e72b2f73346f8420f445ca6862288489b3",
+  "reference_sha256": "ca0f683085558b175c947ca26db005e72b2f73346f8420f445ca6862288489b3",
   "files": [
     {
       "path": "com/oneplus/camera/capturemode/AbstractCaptureMode.smali",
@@ -62,6 +62,12 @@
       "input_sha256": "de60db9837890f4f49a9733958c8e2bb4278fea8bdcf81e2be60055e3feceb13",
       "output_sha256": "b50967069d21a2b0a13b3b6f921aff7345fb194bf3af870ae4c946b7719510da",
       "patch": "patches/smali/OnePlusCamera/classes/outdoor-window-brightness.patch"
+    },
+    {
+      "path": "com/oneplus/camera/CameraActivity.smali",
+      "input_sha256": "b50967069d21a2b0a13b3b6f921aff7345fb194bf3af870ae4c946b7719510da",
+      "output_sha256": "8f4f9894134c46f753f50bd4e2f768d9e38404cfc61d82090ce4fe5b560daa11",
+      "patch": "patches/smali/OnePlusCamera/classes/google-lens-camera-handoff.patch"
     }
   ]
 }

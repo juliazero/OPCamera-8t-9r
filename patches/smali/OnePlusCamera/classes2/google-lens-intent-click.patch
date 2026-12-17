@@ -1,0 +1,32 @@
+--- a/com/oneplus/camera/ui/FloatingButtonUI$setupUI$$inlined$let$lambda$1.smali
++++ b/com/oneplus/camera/ui/FloatingButtonUI$setupUI$$inlined$let$lambda$1.smali
+@@ -122,28 +122,7 @@
+ 
+     .line 423
+     iget-object p1, p0, Lcom/oneplus/camera/ui/FloatingButtonUI$setupUI$$inlined$let$lambda$1;->this$0:Lcom/oneplus/camera/ui/FloatingButtonUI;
+-
+-    # invokes: Lcom/oneplus/camera/ui/FloatingButtonUI;->getGoogleLensApi()Lcom/google/lens/sdk/LensApi;
+-    invoke-static {p1}, Lcom/oneplus/camera/ui/FloatingButtonUI;->access$getGoogleLensApi$p(Lcom/oneplus/camera/ui/FloatingButtonUI;)Lcom/google/lens/sdk/LensApi;
+-
+-    move-result-object p1
+-
+-    iget-object v0, p0, Lcom/oneplus/camera/ui/FloatingButtonUI$setupUI$$inlined$let$lambda$1;->this$0:Lcom/oneplus/camera/ui/FloatingButtonUI;
+-
+-    # invokes: Lcom/oneplus/camera/ui/FloatingButtonUI;->getCameraActivity()Lcom/oneplus/camera/CameraActivity;
+-    invoke-static {v0}, Lcom/oneplus/camera/ui/FloatingButtonUI;->access$getCameraActivity$p(Lcom/oneplus/camera/ui/FloatingButtonUI;)Lcom/oneplus/camera/CameraActivity;
+-
+-    move-result-object v0
+-
+-    check-cast v0, Landroid/app/Activity;
+-
+-    new-instance v1, Lcom/oneplus/camera/ui/FloatingButtonUI$setupUI$$inlined$let$lambda$1$1;
+-
+-    invoke-direct {v1, p0}, Lcom/oneplus/camera/ui/FloatingButtonUI$setupUI$$inlined$let$lambda$1$1;-><init>(Lcom/oneplus/camera/ui/FloatingButtonUI$setupUI$$inlined$let$lambda$1;)V
+-
+-    check-cast v1, Lcom/google/lens/sdk/LensApi$LensLaunchStatusCallback;
+-
+-    invoke-virtual {p1, v0, v1}, Lcom/google/lens/sdk/LensApi;->launchLensActivity(Landroid/app/Activity;Lcom/google/lens/sdk/LensApi$LensLaunchStatusCallback;)V
++    invoke-virtual {p1}, Lcom/oneplus/camera/ui/FloatingButtonUI;->portLaunchLens()V
+ 
+     goto :goto_61
+ 

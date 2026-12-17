@@ -1,0 +1,32 @@
+--- a/com/oneplus/camera/ui/FloatingButtonUI$checkGoogleLensButtonAvailabilityOperation$1.smali
++++ b/com/oneplus/camera/ui/FloatingButtonUI$checkGoogleLensButtonAvailabilityOperation$1.smali
+@@ -79,23 +79,12 @@
+ .end method
+ 
+ .method public final invoke()V
+-    .registers 3
+-
+-    .line 108
++    .locals 3
+     iget-object v0, p0, Lcom/oneplus/camera/ui/FloatingButtonUI$checkGoogleLensButtonAvailabilityOperation$1;->this$0:Lcom/oneplus/camera/ui/FloatingButtonUI;
+-
+-    # invokes: Lcom/oneplus/camera/ui/FloatingButtonUI;->getGoogleLensApi()Lcom/google/lens/sdk/LensApi;
+-    invoke-static {v0}, Lcom/oneplus/camera/ui/FloatingButtonUI;->access$getGoogleLensApi$p(Lcom/oneplus/camera/ui/FloatingButtonUI;)Lcom/google/lens/sdk/LensApi;
+-
+-    move-result-object v0
+-
+-    new-instance v1, Lcom/oneplus/camera/ui/FloatingButtonUI$checkGoogleLensButtonAvailabilityOperation$1$1;
+-
+-    invoke-direct {v1, p0}, Lcom/oneplus/camera/ui/FloatingButtonUI$checkGoogleLensButtonAvailabilityOperation$1$1;-><init>(Lcom/oneplus/camera/ui/FloatingButtonUI$checkGoogleLensButtonAvailabilityOperation$1;)V
+-
+-    check-cast v1, Lcom/google/lens/sdk/LensApi$LensAvailabilityCallback;
+-
+-    invoke-virtual {v0, v1}, Lcom/google/lens/sdk/LensApi;->checkLensAvailability(Lcom/google/lens/sdk/LensApi$LensAvailabilityCallback;)V
+-
++    invoke-virtual {v0}, Lcom/oneplus/camera/ui/FloatingButtonUI;->portIsLensAvailable()Z
++    move-result v1
++    invoke-static {v0, v1}, Lcom/oneplus/camera/ui/FloatingButtonUI;->access$setGoogleLensButtonAvailable$p(Lcom/oneplus/camera/ui/FloatingButtonUI;Z)V
++    const-wide/16 v1, 0x100
++    invoke-static {v0, v1, v2}, Lcom/oneplus/camera/ui/FloatingButtonUI;->access$scheduleUpdateUI(Lcom/oneplus/camera/ui/FloatingButtonUI;J)V
+     return-void
+ .end method

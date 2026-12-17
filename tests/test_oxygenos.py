@@ -37,7 +37,7 @@ class OxygenosTests(unittest.TestCase):
         entries = [
             e for e in meta["files"] if e["path"] == "com/oneplus/camera/CameraActivity.smali"
         ]
-        self.assertEqual(len(entries), 2)
+        self.assertGreaterEqual(len(entries), 2)
         self.assertEqual(entries[0]["output_sha256"], entries[1]["input_sha256"])
         self.assertEqual(meta["output_sha256"], cfg["entries"]["classes.dex"])
         diff = (build.ROOT / entries[1]["patch"]).read_text("utf8")
@@ -55,6 +55,44 @@ class OxygenosTests(unittest.TestCase):
         self.assertIn("screenBrightness:F", diff)
         self.assertNotIn("Settings$System;->put", diff)
         self.assertNotIn("setColorMode(I)", diff)
+
+    def test_google_lens_intent_is_optional(self):
+        cfg = APKS["system/product/priv-app/OnePlusCamera/OnePlusCamera.apk"]
+        meta = build.read_json(build.ROOT / cfg["patches"]["classes2.dex"]["port"])
+        entries = [e for e in meta["files"] if "google-lens-intent-" in e["patch"]]
+        self.assertEqual(len(entries), 3)
+        self.assertEqual(meta["output_sha256"], cfg["entries"]["classes2.dex"])
+        changes = {}
+        for entry in entries:
+            diff = (build.ROOT / entry["patch"]).read_text("utf8")
+            changes[Path(entry["patch"]).stem] = (
+                "\n".join(l[1:] for l in diff.splitlines() if l.startswith("+") and not l.startswith("+++")),
+                "\n".join(l[1:] for l in diff.splitlines() if l.startswith("-") and not l.startswith("---")),
+            )
+        availability, removed = changes["google-lens-intent-availability"]
+        self.assertIn("com.google.ar.lens", availability)
+        self.assertIn("com.google.android.googlequicksearchbox", availability)
+        self.assertIn("getLaunchIntentForPackage", availability)
+        self.assertIn("if-eqz v0, :unavailable", availability)
+        self.assertIn("ActivityNotFoundException", availability)
+        self.assertIn("SecurityException", availability)
+        self.assertIn("FEATURE_FORCE_GOOGLE_LENS_BUTTON_VISIBLE", removed)
+        refresh, removed = changes["google-lens-intent-refresh"]
+        self.assertIn("portIsLensAvailable()Z", refresh)
+        self.assertIn("checkLensAvailability", removed)
+        launch, removed = changes["google-lens-intent-click"]
+        self.assertIn("portLaunchLens()V", launch)
+        self.assertIn("launchLensActivity", removed)
+        self.assertNotIn("LensApi;", refresh + launch)
+        self.assertIn("portMarkLensLaunch()V", availability)
+        handoff_meta = build.read_json(build.ROOT / cfg["patches"]["classes.dex"]["port"])
+        handoff = next(e for e in handoff_meta["files"] if e["patch"].endswith("google-lens-camera-handoff.patch"))
+        self.assertEqual(handoff_meta["output_sha256"], cfg["entries"]["classes.dex"])
+        patch = (build.ROOT / handoff["patch"]).read_text("utf8")
+        self.assertIn("portLensLaunchPending:Z", patch)
+        self.assertIn("portBeginLensReturn()V", patch)
+        self.assertIn("portLensReturnDelay()J", patch)
+        self.assertIn("0x5dc", patch)
 
     def test_optional_service_brightness_writes_are_permission_gated(self):
         cfg = APKS["system/product/priv-app/OnePlusCameraService/OnePlusCameraService.apk"]

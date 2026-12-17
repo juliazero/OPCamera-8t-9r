@@ -84,13 +84,17 @@
       "lib/arm64-v8a/libcamera_metadata.so": {
         "kind": "aosp-metadata",
         "path": "patches/oxygenos/metadata/metadata.json"
+      },
+      "res/drawable/icon_google_lens.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/icon_google_lens.json"
       }
     },
     "add": {},
     "entries": {
       "assets/res.dat": "fa80e57e0614c06f0a3042c6bccc322d938233cb6046a6522ea70578cd76fd06",
-      "classes.dex": "630334a81efc0ca2b2d77cb0566ded02b742dae5844684965b21115a87ef8b01",
-      "classes2.dex": "92d339699c077d38e1960f1186c7434ff8465754d3b09ea1944a16b241a6e514",
+      "classes.dex": "ca0f683085558b175c947ca26db005e72b2f73346f8420f445ca6862288489b3",
+      "classes2.dex": "6ef6689eda17f664677dc31fc1bd5e7fdb32884d415d45f5a562a65e0e977896",
       "lib/arm64-v8a/libAncHumBokeh-jni.so": "c6232733808579a1142212b07e34e65e2096baef0dfbb06b18effb81b644ed67",
       "lib/arm64-v8a/libAncHumBokeh.so": "15b5172c98ef5ea23794683a47966d99b42658b53bc6a3cdb494048987a4693a",
       "lib/arm64-v8a/libBokehPre.so": "148e01d8eab4917d097f69fa41c6920ff088e54502f899257047d661255ad476",
@@ -1579,7 +1583,7 @@
       "res/drawable/icon_flash_on_disabled.xml": "3ddd317478ab7acf500e9cea3681838b15aa6c3e32f4108aef92b76cb9fd6f6d",
       "res/drawable/icon_flash_on_enabled.xml": "511872d9cf01913acb096b704c2cdf71b6003845f7d25500100f35785ec268c5",
       "res/drawable/icon_flash_on_selected.xml": "d1e8747310a0464e95c3d3928faab4a2d16c4082e6e8595ad0a570b3fac7bf68",
-      "res/drawable/icon_google_lens.xml": "dbba021879233340548a752471a23f72b4867691bf08e7167e3f8f95f51b0aa1",
+      "res/drawable/icon_google_lens.xml": "9626cc38afaf731307dc56e5ad21b03fb379a5b9aff05bb5ce21ba360808767b",
       "res/drawable/icon_hdr_auto.xml": "5e615fb3f67c305b0e7bfd80b540b5063f23de75d729311aa7aa234b2ad8ab30",
       "res/drawable/icon_hdr_auto_disabled.xml": "dcda65d0f3cbf473ddbe68b73b3624d79eae4b91254a2ad8a8394bd503132865",
       "res/drawable/icon_hdr_auto_enabled.xml": "0442ebade400c3153e91938e47a5fc6cd3749925d54f6bafeb6383030d830d13",
