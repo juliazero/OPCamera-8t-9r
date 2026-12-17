@@ -1,7 +1,7 @@
 id=opcamera_8t_9r
-name=OPCamera v1.2.1
-version=1.2.1
-versionCode=129
+name=OPCamera v1.2.2
+version=1.2.2
+versionCode=130
 author=juliazero
 description=[?] Waiting for reboot
 updateJson=https://raw.githubusercontent.com/juliazero/OPCamera-8t-9r/main/module/update.json

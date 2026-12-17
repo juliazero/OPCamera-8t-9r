@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.2.2 — 2026-12-17
 
 - Fix camera handoff between applications by releasing the camera immediately on pause and waiting for system camera availability before reopening the device and starting the preview, replacing the Lens-specific fixed delay.
+- Include missing commits in release changelogs. ([4412684](https://github.com/juliazero/OPCamera-8t-9r/commit/441268415aee7669b7b62ed70ba48006ee1f227d))
+- Fix camera handoff using system availability callbacks. ([23a6cf0](https://github.com/juliazero/OPCamera-8t-9r/commit/23a6cf0199c8c0f5f0eb18f19a9e1c220ce7ee09))
 
 ## 1.2.1 — 2026-12-17
 
