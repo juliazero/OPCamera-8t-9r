@@ -4,6 +4,7 @@
 
 - Migrate CI and release builds to Ubuntu 26.04. ([95aa81e](https://github.com/juliazero/OPCamera-8t-9r/commit/95aa81e867740a90d83484c8f1148d273d61ed82))
 - Fix Linux metadata library reproducibility while retaining the verified APK contents. ([5ad2939](https://github.com/juliazero/OPCamera-8t-9r/commit/5ad293992ffb6f38ef58d7e4feffb818ed58b879))
+- Restore Google Lens integration with the supported app launcher, hide the icon when required apps are unavailable, fix camera reopening after Lens, and update the monochrome icon. ([d67f3ff](https://github.com/juliazero/OPCamera-8t-9r/commit/d67f3ffc0f5cd58153217ab4539817ac9e008152))
 
 ## 1.2.0 — 2026-12-14
 
