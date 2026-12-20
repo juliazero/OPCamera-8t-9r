@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.3 — 2026-12-20
+
+- Adapt Pro controls and animate orientation changes. ([d0481ab](https://github.com/juliazero/OPCamera-8t-9r/commit/d0481abb383db812a6cc8441244f59549173603c))
+- Modernize camera shortcuts with adaptive Material You icons. ([babc626](https://github.com/juliazero/OPCamera-8t-9r/commit/babc6264a48e1b89725cc68e68bcf2f6fb871e78))
+
 ## 1.2.2 — 2026-12-17
 
 - Fix camera handoff between applications by releasing the camera immediately on pause and waiting for system camera availability before reopening the device and starting the preview, replacing the Lens-specific fixed delay.
