@@ -1,7 +1,7 @@
 {
   "input_sha256": "b72da21821ba36fc5ab30f0d3881f70da10793cec7d6a3df034a2e7de4ad50d8",
-  "output_sha256": "02a9e437b95654c816d0bd97d595e8207358d91d356e3e1d3fb3f9100bbe128c",
-  "reference_sha256": "02a9e437b95654c816d0bd97d595e8207358d91d356e3e1d3fb3f9100bbe128c",
+  "output_sha256": "80bb4a7a491f892f267706d7b0ab73be0e6e97314a6d2add3da98d2cea1dfd1b",
+  "reference_sha256": "80bb4a7a491f892f267706d7b0ab73be0e6e97314a6d2add3da98d2cea1dfd1b",
   "files": [
     {
       "path": "com/oneplus/camera/next/hardware/camera2/Camera2CoreImpl.smali",
@@ -68,6 +68,12 @@
       "input_sha256": "3648705447604e895d85ffffecd1b02d82e0a12203fb73e8ee3519728d2c7ff9",
       "output_sha256": "979d7d1bfdb2c8cd77699c9a449ac172b0a4701c7c6e5a860d1ffa6b7cadff1f",
       "patch": "patches/smali/OnePlusCamera/classes2/google-lens-intent-click.patch"
+    },
+    {
+      "path": "com/oneplus/camera/ui/ManualCaptureControlPanel.smali",
+      "patch": "patches/smali/OnePlusCamera/classes2/pro-adaptive-controls.patch",
+      "input_sha256": "6324e783581389ef7df7e7db499d41d541bcfaf4856a85a84ccb008e11c2a700",
+      "output_sha256": "8db8f4cfa5e63244966b584495163f2e7de87b976312f91cfa836f1d6ef035b4"
     }
   ]
 }

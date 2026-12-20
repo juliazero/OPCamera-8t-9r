@@ -1,7 +1,7 @@
 {
   "input_sha256": "504a112faa59e08d4e8d9241fac6f6c811225b46d5c2914d103f17c0b01c48fa",
-  "output_sha256": "21b0ff98cd645267de5051f39999c825c5e840ac10ace90feac7a9465e6f905c",
-  "reference_sha256": "21b0ff98cd645267de5051f39999c825c5e840ac10ace90feac7a9465e6f905c",
+  "output_sha256": "b787fd8fbd62f6aae43bdd7c40a626606b91026f7b218e7683b16e0f44a71c53",
+  "reference_sha256": "b787fd8fbd62f6aae43bdd7c40a626606b91026f7b218e7683b16e0f44a71c53",
   "files": [
     {
       "path": "com/oneplus/camera/capturemode/AbstractCaptureMode.smali",
@@ -75,6 +75,12 @@
       "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "output_sha256": "4bc9cb96c8be4315b295c300b18652cb7106d1654ccbefebd05b6287cb8a0bca",
       "new": true
+    },
+    {
+      "path": "com/oneplus/camera/capturemode/ManualCaptureMode.smali",
+      "patch": "patches/smali/OnePlusCamera/classes/pro-adaptive-orientation.patch",
+      "input_sha256": "7999746a92762c6191ee1b149296d848f84d7f3308933b5de498095cef434331",
+      "output_sha256": "6cd493b1f73ff46946d58959e78a843682fc760100a635735025e2f0dc3fb0cc"
     }
   ]
 }

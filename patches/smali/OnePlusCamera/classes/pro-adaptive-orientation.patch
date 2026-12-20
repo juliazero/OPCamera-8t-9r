@@ -1,0 +1,23 @@
+--- a/com/oneplus/camera/capturemode/ManualCaptureMode.smali
++++ b/com/oneplus/camera/capturemode/ManualCaptureMode.smali
+@@ -7008,6 +7008,9 @@
+     .line 742
+     :cond_7c
+     iput-object v7, p0, Lcom/oneplus/camera/capturemode/ManualCaptureMode;->manualCaptureControlPanel:Lcom/oneplus/camera/ui/ManualCaptureControlPanel;
++    invoke-virtual {p0},Lcom/oneplus/camera/capturemode/ManualCaptureMode;->getRotation()Lcom/oneplus/base/Rotation;
++    move-result-object v8
++    invoke-virtual {v7,v8},Lcom/oneplus/camera/ui/ManualCaptureControlPanel;->portOrientControls(Lcom/oneplus/base/Rotation;)V
+ 
+     .line 743
+     move-object v8, p0
+@@ -8550,6 +8553,10 @@
+     .line 1122
+     invoke-super {p0, p1, p2}, Lcom/oneplus/camera/capturemode/AbstractPhotoCaptureMode;->onRotationChanged(Lcom/oneplus/base/Rotation;Lcom/oneplus/base/Rotation;)V
+ 
++    iget-object v0,p0,Lcom/oneplus/camera/capturemode/ManualCaptureMode;->manualCaptureControlPanel:Lcom/oneplus/camera/ui/ManualCaptureControlPanel;
++    if-eqz v0,:port_no_panel
++    invoke-virtual {v0,p2},Lcom/oneplus/camera/ui/ManualCaptureControlPanel;->portOrientControls(Lcom/oneplus/base/Rotation;)V
++    :port_no_panel
+     .line 1123
+     invoke-direct {p0, p2}, Lcom/oneplus/camera/capturemode/ManualCaptureMode;->rotateHistogramContainer(Lcom/oneplus/base/Rotation;)V
+ 
