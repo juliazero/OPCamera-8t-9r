@@ -88,6 +88,22 @@
       "res/drawable/icon_google_lens.xml": {
         "kind": "binary",
         "path": "patches/oxygenos/resources/icon_google_lens.json"
+      },
+      "res/drawable/shortcut_selfie.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/shortcut_selfie.json"
+      },
+      "res/drawable/shortcut_bokeh.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/shortcut_bokeh.json"
+      },
+      "res/drawable/shortcut_manual.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/shortcut_manual.json"
+      },
+      "res/drawable/shortcut_video.xml": {
+        "kind": "binary",
+        "path": "patches/oxygenos/resources/shortcut_video.json"
       }
     },
     "add": {},
@@ -2156,10 +2172,10 @@
       "res/drawable/settings_custom_modes_add_enabled.xml": "c72e6a92c0273efcdde07d1f16d680ae3a3e37dc27e2c66d3190f622376f6460",
       "res/drawable/settings_custom_modes_edit.xml": "2ed8f6fbda57e18c8178ea34684c229dbb171c04bed297a8a2513733cfa315e6",
       "res/drawable/settings_custom_modes_remove.xml": "651a0dd96f501389438fcf8740d4a708b6e73dc7f7654f1a1125e5665744d3a7",
-      "res/drawable/shortcut_bokeh.xml": "33070c028bb76793071c00c9f62f9c341cb4921dfcf971d239e791ab3818ab79",
-      "res/drawable/shortcut_manual.xml": "f5d90c649b05587dd602b8871f1e7031b0b4edb369e6616c9755dc651e8976b5",
-      "res/drawable/shortcut_selfie.xml": "6244b7ae8ea38f2b02628ad3961589c1dc9122e1b37d13128730139063f75904",
-      "res/drawable/shortcut_video.xml": "b931fd031139ca61a4ad841ba4070f9fb83439c074536a53dd8c6cff5c261e09",
+      "res/drawable/shortcut_bokeh.xml": "8323b8ef02c38f9fdddcc804546902158b6ea270af15a9e201e755b9dd68076e",
+      "res/drawable/shortcut_manual.xml": "71173b659482508a6162e1edc8863eb26020cd77396ed9a93f895dce05f54554",
+      "res/drawable/shortcut_selfie.xml": "575bec73a4134289c1c84c081c58344243e690db24896cf26dced368add46069",
+      "res/drawable/shortcut_video.xml": "918429b5655ee62211bcc9a3ce84fd3b613380a78faa03b70c525262755214bd",
       "res/drawable/simple_hint_background.xml": "73e654f3b3212a26426df92ad5035294bcb8b07087e7ee306a51152c2b27053f",
       "res/drawable/smart_hint_icon_extra_wide.xml": "475874563501f836d76a3ed301d6b7b408e548b20306689f1830d54782f08f50",
       "res/drawable/smart_hint_toast_background.xml": "6c26af9674a074a91cad0633860d57cdfbad92dda6c15e76c8f713592731bf09",
