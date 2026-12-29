@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.4 — 2026-12-29
+
+- Fix front camera portrait blur by restoring stock SenseTime license. ([07ac6c3](https://github.com/juliazero/OPCamera-8t-9r/commit/07ac6c3ffc35f297740406aaa463a1639477d046))
+
 ## 1.2.3 — 2026-12-20
 
 - Adapt Pro controls and animate orientation changes. ([d0481ab](https://github.com/juliazero/OPCamera-8t-9r/commit/d0481abb383db812a6cc8441244f59549173603c))
