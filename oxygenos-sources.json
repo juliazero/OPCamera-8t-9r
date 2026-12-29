@@ -69,6 +69,13 @@
       "output_sha256": "223d248d8a07d9641d203947a786030929e4e2865201e03d60d51066158e7975"
     },
     {
+      "destination": "system/vendor/etc/camera/license_release.lic",
+      "stock_path": "vendor/etc/camera/license_release.lic",
+      "sha256": "7f5e9ba9a4413c211466fd1eb383c48c5c36c2c72bcb46383bb0479b1b3129e1",
+      "size": 2110,
+      "output_sha256": "7f5e9ba9a4413c211466fd1eb383c48c5c36c2c72bcb46383bb0479b1b3129e1"
+    },
+    {
       "destination": "system/vendor/etc/camera/model.data",
       "stock_path": "vendor/etc/camera/model.data",
       "sha256": "f141c6ed9f322f2aad8e5da281047a6a71d956a70d8fa39f126bc5f3302b9e2d",

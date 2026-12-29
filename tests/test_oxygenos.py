@@ -25,10 +25,20 @@ class OxygenosTests(unittest.TestCase):
                 digest = meta["output_sha256"]
             self.assertEqual(row["output_sha256"], digest, row["destination"])
         files = {r["destination"]: r["output_sha256"] for r in rows}
-        self.assertEqual(len(stock_rows()), 81)
+        self.assertEqual(len(stock_rows()), 82)
         for line in (build.ROOT / "module/payload-sha256.txt").read_text().splitlines():
             path, digest, *_ = line.split()
             self.assertEqual(files["system/" + path], digest)
+
+    def test_front_portrait_uses_unmodified_stock_license(self):
+        path = "vendor/etc/camera/license_release.lic"
+        row = next(r for r in SPEC["files"] if r.get("stock_path") == path)
+        self.assertEqual(row["destination"], "system/" + path)
+        self.assertEqual(row["size"], 2110)
+        self.assertEqual(row["sha256"], row["output_sha256"])
+        self.assertFalse(row.get("patches"))
+        self.assertIn(path + " " + row["sha256"],
+                      (build.ROOT / "module/payload-sha256.txt").read_text().splitlines())
 
     def test_outdoor_brightness_is_window_local_and_reversible(self):
         cfg = APKS["system/product/priv-app/OnePlusCamera/OnePlusCamera.apk"]
